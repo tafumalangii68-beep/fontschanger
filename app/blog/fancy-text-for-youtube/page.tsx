@@ -9,6 +9,9 @@ import { formatPostDate, getPost } from "@/data/blog";
 import { boldScript, doubleStruck, sansBold, smallCaps, vaporwave } from "@/lib/fonts";
 import { blogPostingJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import commentsArt from "@/public/images/blog/youtube-comments.webp";
+import descriptionArt from "@/public/images/blog/youtube-description.webp";
+import placesArt from "@/public/images/blog/youtube-places.webp";
 
 const SLUG = "fancy-text-for-youtube";
 const post = getPost(SLUG);
@@ -44,7 +47,9 @@ function Figure({
         placeholder="blur"
         priority={priority}
         sizes="(min-width: 800px) 768px, 100vw"
-        className="h-auto w-full rounded-[1.25rem] border border-line shadow-[var(--shadow-card)]"
+        // Never stretch a small image past its real size; it would look blurry.
+        style={{ maxWidth: src.width }}
+        className="mx-auto h-auto w-full rounded-[1.25rem] border border-line shadow-[var(--shadow-card)]"
       />
       {caption && (
         <figcaption className="mt-2.5 text-center text-sm text-muted [&_a]:font-semibold [&_a]:text-accent-strong [&_a]:underline [&_a]:underline-offset-2">
@@ -165,8 +170,16 @@ export default function YouTubeFancyTextPost() {
             some places on YouTube should stay plain.
           </p>
 
-          {/* IMAGE: youtube-places.webp goes here (where fancy text works). */}
           <h2 id="where-it-works">Where you can use fancy text on YouTube</h2>
+          <Figure
+            src={placesArt}
+            alt="Four glowing glass cards with gold check marks: a channel profile, a video thumbnail, a description page and a comment bubble"
+            caption={
+              <>
+                Style all four with the <Link href="/social-media/youtube">YouTube font generator</Link>
+              </>
+            }
+          />
           <div className={table}>
             <table className="w-full text-[0.9rem] sm:text-[0.95rem]">
               <thead className="border-b border-line bg-paper">
@@ -207,7 +220,15 @@ export default function YouTubeFancyTextPost() {
           </p>
 
           <h2 id="descriptions">Channel and video descriptions</h2>
-          {/* IMAGE: youtube-description.webp goes here (styled description). */}
+          <Figure
+            src={descriptionArt}
+            alt="A purple description card with a golden heading bar, plain text lines, a row of timestamp chips, a link chip and a hashtag chip"
+            caption={
+              <>
+                Make bold headings with the <Link href="/fonts/bold-text">bold text generator</Link>
+              </>
+            }
+          />
           <p>
             Descriptions are the best place for fancy text. YouTube has no bold or headings in descriptions, so a styled
             line is a simple way to split a long description into clear parts:
@@ -267,7 +288,15 @@ export default function YouTubeFancyTextPost() {
           </p>
 
           <h2 id="comments">Comments: built-in formatting and fancy text</h2>
-          {/* IMAGE: youtube-comments.webp goes here (comment formatting). */}
+          <Figure
+            src={commentsArt}
+            alt="Three purple comment bubbles with bold, slanted and crossed-out text lines, next to a golden asterisk, two golden dashes and pink hearts"
+            caption={
+              <>
+                Cross words out anywhere with the <Link href="/fonts/strikethrough-text">strikethrough text generator</Link>
+              </>
+            }
+          />
           <p>
             YouTube comments have their own simple formatting, just like{" "}
             <Link href="/blog/how-to-format-text-in-whatsapp">WhatsApp formatting</Link>. Put symbols around a word:

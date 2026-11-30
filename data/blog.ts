@@ -6,6 +6,7 @@ import aestheticCover from "@/public/images/blog/aesthetic-cover.webp";
 import fancyFontsCover from "@/public/images/blog/fancy-fonts-cover.webp";
 import gamingCover from "@/public/images/blog/gaming-cover.webp";
 import whatsappCover from "@/public/images/blog/whatsapp-cover.webp";
+import youtubeCover from "@/public/images/blog/youtube-cover.webp";
 
 export type BlogPost = {
   slug: string;
@@ -32,6 +33,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: "2026-11-30",
     readingMinutes: 6,
     tags: ["YouTube", "How to"],
+    cover: youtubeCover,
+    coverAlt:
+      "A purple phone showing a video channel page with a golden banner, next to a video player, a golden comment bubble, a camera, pink hearts and gold stars",
+    shareImage: "/images/blog/youtube-og.jpg",
   },
   {
     slug: "cool-fonts-for-gaming-names",
