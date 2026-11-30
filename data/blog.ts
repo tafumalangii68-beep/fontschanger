@@ -35,7 +35,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ["YouTube", "How to"],
     cover: youtubeCover,
     coverAlt:
-      "A purple phone showing a video channel page with a golden banner, next to a video player, a golden comment bubble, a camera, pink hearts and gold stars",
+      "A phone on a wooden desk showing a video channel page with a sunset banner, next to a laptop playing a lake video, a golden comment bubble and a purple mug",
     shareImage: "/images/blog/youtube-og.jpg",
   },
   {

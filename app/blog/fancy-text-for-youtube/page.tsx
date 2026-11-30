@@ -12,6 +12,7 @@ import { siteConfig } from "@/lib/site-config";
 import commentsArt from "@/public/images/blog/youtube-comments.webp";
 import descriptionArt from "@/public/images/blog/youtube-description.webp";
 import placesArt from "@/public/images/blog/youtube-places.webp";
+import viewerArt from "@/public/images/blog/youtube-viewer.webp";
 
 const SLUG = "fancy-text-for-youtube";
 const post = getPost(SLUG);
@@ -173,7 +174,7 @@ export default function YouTubeFancyTextPost() {
           <h2 id="where-it-works">Where you can use fancy text on YouTube</h2>
           <Figure
             src={placesArt}
-            alt="Four glowing glass cards with gold check marks: a channel profile, a video thumbnail, a description page and a comment bubble"
+            alt="Four glass cards with gold check marks on a desk: a channel profile photo, a video thumbnail, a description page and a comment bubble"
             caption={
               <>
                 Style all four with the <Link href="/social-media/youtube">YouTube font generator</Link>
@@ -222,7 +223,7 @@ export default function YouTubeFancyTextPost() {
           <h2 id="descriptions">Channel and video descriptions</h2>
           <Figure
             src={descriptionArt}
-            alt="A purple description card with a golden heading bar, plain text lines, a row of timestamp chips, a link chip and a hashtag chip"
+            alt="A video description card with a sunset thumbnail, plain text lines, timestamp chips for 0:00, 1:23, 3:45 and 6:20, a link chip and a hashtag chip"
             caption={
               <>
                 Make bold headings with the <Link href="/fonts/bold-text">bold text generator</Link>
@@ -290,7 +291,7 @@ export default function YouTubeFancyTextPost() {
           <h2 id="comments">Comments: built-in formatting and fancy text</h2>
           <Figure
             src={commentsArt}
-            alt="Three purple comment bubbles with bold, slanted and crossed-out text lines, next to a golden asterisk, two golden dashes and pink hearts"
+            alt="Three white comment bubbles with profile photos on a purple background, with pink and gold hearts and a gold star"
             caption={
               <>
                 Cross words out anywhere with the <Link href="/fonts/strikethrough-text">strikethrough text generator</Link>
@@ -336,6 +337,15 @@ export default function YouTubeFancyTextPost() {
           </p>
 
           <h2 id="how-to">How to add fancy text to YouTube, step by step</h2>
+          <Figure
+            src={viewerArt}
+            alt="A smiling woman in a purple sweater sitting on a sofa and typing on her phone"
+            caption={
+              <>
+                Copy styles on your phone with the <Link href="/social-media/youtube">YouTube font generator</Link>
+              </>
+            }
+          />
           <ol>
             <li>
               Open the <Link href="/social-media/youtube">YouTube font generator</Link> and type your text.
