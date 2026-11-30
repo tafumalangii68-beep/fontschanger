@@ -531,6 +531,7 @@ export const fontPages: FontPage[] = [
       },
     ],
     related: ["glitch-text", "small-text", "bold-text"],
+    guide: { label: "fancy text for YouTube comments, titles and channel names", href: "/blog/fancy-text-for-youtube" },
   },
   {
     slug: "old-english-font",

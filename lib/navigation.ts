@@ -150,6 +150,7 @@ export const EXPLORE_GROUPS: NavGroup[] = [
       { label: "WhatsApp Bold, Italic & Strikethrough", href: "/blog/how-to-format-text-in-whatsapp" },
       { label: "Aesthetic Fonts for Names & Bios", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
       { label: "Cool Fonts for Gaming Names", href: "/blog/cool-fonts-for-gaming-names" },
+      { label: "Fancy Text for YouTube", href: "/blog/fancy-text-for-youtube" },
     ],
   },
 ];

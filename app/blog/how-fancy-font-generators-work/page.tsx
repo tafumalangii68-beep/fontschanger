@@ -401,7 +401,7 @@ export default function FancyFontGeneratorsPost() {
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {[
               { href: "/fonts/cursive-fonts", label: "Cursive font generator" },
-              { href: "/fonts/bold-text", label: "Bold text generator" },
+              { href: "/blog/fancy-text-for-youtube", label: "Fancy text for YouTube" },
               { href: "/blog/cool-fonts-for-gaming-names", label: "Cool fonts for gaming names" },
               { href: "/text-decorator", label: "Text Decorator: symbols and frames" },
               { href: "/blog/aesthetic-fonts-for-names-bios-captions", label: "Aesthetic fonts for names and bios" },

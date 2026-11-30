@@ -25,6 +25,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "fancy-text-for-youtube",
+    title: "Fancy Text for YouTube: Stylish Channel Names, Titles and Comments",
+    description:
+      "Where fancy text works on YouTube: channel names, descriptions, titles and comments. Ideas to copy, built-in comment formatting and what to keep plain.",
+    published: "2026-11-30",
+    readingMinutes: 6,
+    tags: ["YouTube", "How to"],
+  },
+  {
     slug: "cool-fonts-for-gaming-names",
     title: "Cool Fonts for Gaming Names: Stylish Nicknames for PUBG, Free Fire and Fortnite",
     description:

@@ -82,7 +82,10 @@ export const SOCIAL_SECTION: LandingSection = {
         { question: "Does fancy text affect my post reach?", answer: "Facebook does not publish a rule about it, but styled words are not matched by search, so people may not find your post by those words." },
       ],
       related: ["whatsapp", "youtube", "twitter-x"],
-      seeAlso: [{ label: "Bio generator", href: "/#bio-generator" }],
+      seeAlso: [
+        { label: "Bio generator", href: "/#bio-generator" },
+        { label: "Fancy text for YouTube", href: "/blog/fancy-text-for-youtube" },
+      ],
     },
     {
       slug: "youtube",
@@ -111,6 +114,7 @@ export const SOCIAL_SECTION: LandingSection = {
         { question: "Can I use fancy text in video titles?", answer: "Titles accept many Unicode characters, but styled words are harder to find in search. Use them sparingly." },
       ],
       related: ["twitter-x", "facebook", "whatsapp"],
+      seeAlso: [{ label: "Fancy text for YouTube", href: "/blog/fancy-text-for-youtube" }],
     },
     {
       slug: "twitter-x",
@@ -135,6 +139,7 @@ export const SOCIAL_SECTION: LandingSection = {
         { question: "Why did my post hit the limit sooner?", answer: "Many styled letters take more storage than normal letters, so they can count as two characters." },
       ],
       related: ["youtube", "linkedin", "facebook"],
+      seeAlso: [{ label: "Fancy text for YouTube", href: "/blog/fancy-text-for-youtube" }],
     },
     {
       slug: "snapchat-telegram",
