@@ -9,6 +9,10 @@ import { formatPostDate, getPost } from "@/data/blog";
 import { bold, boldFraktur, bubbles, script, smallCaps, upsideDown } from "@/lib/fonts";
 import { blogPostingJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import appsArt from "@/public/images/blog/guide-apps.webp";
+import stepsArt from "@/public/images/blog/guide-steps.webp";
+import stylesArt from "@/public/images/blog/guide-styles.webp";
+import toolsArt from "@/public/images/blog/guide-tools.webp";
 
 const SLUG = "fonts-changer-guide";
 const post = getPost(SLUG);
@@ -163,7 +167,15 @@ export default function FontsChangerGuidePost() {
           </p>
 
           <h2 id="basics">The basics in four steps</h2>
-          {/* IMAGE: guide-steps.webp goes here (type, find, copy, paste). */}
+          <Figure
+            src={stepsArt}
+            alt="Four steps on glass panels joined by gold arrows: hands typing on a keyboard, style tiles under a magnifying glass, a finger tapping a copy button with a check mark, and a phone with a paste bubble"
+            caption={
+              <>
+                Try it now in the <Link href="/">font generator</Link>
+              </>
+            }
+          />
           <ol>
             <li>
               <strong>Type your text.</strong> Write a name, a bio line or a short message in the box at the top of the{" "}
@@ -185,6 +197,15 @@ export default function FontsChangerGuidePost() {
             There are more than 50 styles, so the generator gives you a few ways to find the one you want without
             scrolling forever.
           </p>
+          <Figure
+            src={stylesArt}
+            alt="A purple phone showing the word Fonts in gold cursive, white bold, pink bubble and silver gothic styles, with chat, camera, gamepad, video and heart icons around it"
+            caption={
+              <>
+                Browse every style on the <Link href="/fonts">font styles</Link> page
+              </>
+            }
+          />
           <h3>Categories</h3>
           <p>Tap a category above the results to show only that kind of style:</p>
           <div className={table}>
@@ -265,7 +286,16 @@ export default function FontsChangerGuidePost() {
           </p>
 
           <h2 id="more-tools">More tools to make your text look different</h2>
-          {/* IMAGE: guide-tools.webp goes here (decorator, bio, symbols). */}
+          <Figure
+            src={toolsArt}
+            alt="Three floating cards: Aa framed by golden wings and a crown, a profile bio card with stars, hearts and a crown, and three Aa lines framed by stars, hearts and flowers"
+            caption={
+              <>
+                Add frames with the <Link href="/text-decorator">text decorator</Link> and bios with the{" "}
+                <Link href="/#bio-generator">bio generator</Link>
+              </>
+            }
+          />
           <h3>Text decorator</h3>
           <p>
             The <Link href="/text-decorator">text decorator</Link> wraps your text in frames and symbols. Pick from four
@@ -295,7 +325,16 @@ export default function FontsChangerGuidePost() {
           </p>
 
           <h2 id="anywhere">Use it anywhere</h2>
-          {/* IMAGE: guide-apps.webp goes here (one text, many apps). */}
+          <Figure
+            src={appsArt}
+            alt="A golden cursive Aa under a crown in the centre, linked by glowing lines to chat, camera, video, gamepad, music and briefcase icons"
+            caption={
+              <>
+                Styled text for <Link href="/social-media">every app</Link> and{" "}
+                <Link href="/gaming-names">every game</Link>
+              </>
+            }
+          />
           <p>
             Styled text works almost anywhere you can type: bios, names, captions, comments, chats and game profiles.
             Each app has its own rules, so we wrote a guide for the popular ones:

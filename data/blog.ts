@@ -5,6 +5,7 @@ import type { StaticImageData } from "next/image";
 import aestheticCover from "@/public/images/blog/aesthetic-cover.webp";
 import fancyFontsCover from "@/public/images/blog/fancy-fonts-cover.webp";
 import gamingCover from "@/public/images/blog/gaming-cover.webp";
+import guideCover from "@/public/images/blog/guide-cover.webp";
 import whatsappCover from "@/public/images/blog/whatsapp-cover.webp";
 import youtubeCover from "@/public/images/blog/youtube-cover.webp";
 
@@ -33,6 +34,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: "2026-12-04",
     readingMinutes: 7,
     tags: ["Guide", "How to"],
+    cover: guideCover,
+    coverAlt:
+      "A purple phone showing the word Fonts in gold cursive, white bold, pink bubble and silver gothic letters, next to chat, camera, video, gamepad and heart icons",
+    shareImage: "/images/blog/guide-og.jpg",
   },
   {
     slug: "fancy-text-for-youtube",
