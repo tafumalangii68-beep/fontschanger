@@ -125,7 +125,11 @@ export default function AboutPage() {
             >
               how fancy font generators work
             </Link>
-            .
+            . New here? The{" "}
+            <Link href="/blog/fonts-changer-guide" className="font-semibold text-accent underline underline-offset-2 dark:text-accent-strong">
+              Fonts Changer guide
+            </Link>{" "}
+            walks through every tool.
           </p>
           <p className="text-sm text-muted">
             Fonts Changer is not affiliated with or endorsed by Instagram, TikTok, Meta, Discord, X, the Unicode Consortium or

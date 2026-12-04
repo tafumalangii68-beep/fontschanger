@@ -419,7 +419,7 @@ export default function YouTubeFancyTextPost() {
             {[
               { href: "/social-media/youtube", label: "YouTube font generator" },
               { href: "/fonts/bold-text", label: "Bold text generator" },
-              { href: "/text-decorator", label: "Text decorator" },
+              { href: "/blog/fonts-changer-guide", label: "Fonts Changer guide" },
               { href: "/blog/how-to-format-text-in-whatsapp", label: "How to format text in WhatsApp" },
               { href: "/blog/aesthetic-fonts-for-names-bios-captions", label: "Aesthetic fonts for names and bios" },
               { href: "/blog", label: "All blog posts" },

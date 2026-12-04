@@ -26,6 +26,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "fonts-changer-guide",
+    title: "Fonts Changer Guide: How to Make Your Text Look Different Anywhere",
+    description:
+      "A complete guide to Fonts Changer: change your text style, find fonts fast, save favourites, add symbols and bios, and paste styled text into any app.",
+    published: "2026-12-04",
+    readingMinutes: 7,
+    tags: ["Guide", "How to"],
+  },
+  {
     slug: "fancy-text-for-youtube",
     title: "Fancy Text for YouTube: Stylish Channel Names, Titles and Comments",
     description:

@@ -142,6 +142,7 @@ export const EXPLORE_GROUPS: NavGroup[] = [
     href: "/blog",
     description: "How fancy text and Unicode work",
     links: [
+      { label: "Fonts Changer Guide", href: "/blog/fonts-changer-guide" },
       { label: "How Fancy Font Generators Work", href: "/blog/how-fancy-font-generators-work" },
       { label: "What Is Unicode?", href: "/blog/how-fancy-font-generators-work#what-is-unicode" },
       { label: "Look-alike Alphabets", href: "/blog/how-fancy-font-generators-work#lookalike-alphabets" },

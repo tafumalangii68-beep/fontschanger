@@ -421,7 +421,8 @@ export default function HomePage() {
               <a href="https://www.unicode.org/charts/PDF/U1D400.pdf">Mathematical Alphanumeric Symbols</a> block. Because
               these are characters rather than formatting, they stay styled wherever you paste them. Letters with no match,
               such as accented letters and emoji, stay as they are. Want the full story? Read{" "}
-              <Link href="/blog/how-fancy-font-generators-work">how fancy font generators work</Link>.
+              <Link href="/blog/how-fancy-font-generators-work">how fancy font generators work</Link>, or see every tool
+              explained in the <Link href="/blog/fonts-changer-guide">Fonts Changer guide</Link>.
             </p>
           </div>
         </Container>
