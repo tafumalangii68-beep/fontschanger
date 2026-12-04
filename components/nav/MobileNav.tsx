@@ -1,23 +1,29 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, LayoutGrid, Menu, Shuffle, X, Zap, type LucideIcon } from "lucide-react";
+import { ChevronDown, LayoutGrid, Menu, Shuffle, X, type LucideIcon } from "lucide-react";
 import AuthorProfile from "@/components/AuthorProfile";
-import NavLinkItem from "@/components/nav/NavLinkItem";
-import {
-  FONT_LINKS,
-  HEADER_LINKS,
-  POPULAR_TOOLS,
-  TEXT_TOOL_LINKS,
-  isCurrent,
-  liveGroups,
-  liveLinks,
-  type NavLink,
-} from "@/lib/navigation";
+import MegaSection from "@/components/nav/MegaSection";
+import { FONTS_MENU, HEADER_LINKS, TEXT_TOOLS_MENU, isCurrent, type MegaSection as MegaSectionData } from "@/lib/navigation";
 
-function Section({ icon: Icon, title, links, onNavigate }: { icon: LucideIcon; title: string; links: NavLink[]; onNavigate: () => void }) {
+const plainLink = "block rounded-2xl border border-line bg-surface px-4 py-3.5 font-bold text-ink hover:bg-accent-soft";
+
+/** A collapsible menu (Fonts or Text Tools) showing every category and link. Two columns on tablets. */
+function Accordion({
+  icon: Icon,
+  title,
+  sections,
+  onNavigate,
+  idPrefix,
+}: {
+  icon: LucideIcon;
+  title: string;
+  sections: MegaSectionData[];
+  onNavigate: () => void;
+  idPrefix: string;
+}) {
   return (
     <details className="group rounded-2xl border border-line bg-surface">
       <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3.5 font-bold text-ink [&::-webkit-details-marker]:hidden">
@@ -27,21 +33,20 @@ function Section({ icon: Icon, title, links, onNavigate }: { icon: LucideIcon; t
         <span className="flex-1">{title}</span>
         <ChevronDown className="size-5 text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <ul className="space-y-0.5 px-2 pb-3">
-        {links.map((l) => (
-          <li key={l.href + l.label}>
-            <NavLinkItem link={l} onNavigate={onNavigate} />
-          </li>
+      <div className="grid gap-4 px-3 pb-4 pt-1 sm:grid-cols-2">
+        {sections.map((s) => (
+          <MegaSection key={s.id} section={s} onNavigate={onNavigate} idPrefix={idPrefix} />
         ))}
-      </ul>
+      </div>
     </details>
   );
 }
 
-/** Hamburger menu below xl: accordion sections with every menu link. */
+/** Hamburger drawer below xl: Home, Fonts and Text Tools as accordions, then the plain links. */
 export default function MobileNav({ search }: { search: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const baseId = useId();
   const close = () => setOpen(false);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -51,6 +56,8 @@ export default function MobileNav({ search }: { search: ReactNode }) {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+
+  const t = TEXT_TOOLS_MENU;
 
   return (
     <>
@@ -69,7 +76,7 @@ export default function MobileNav({ search }: { search: ReactNode }) {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fc-menu-panel absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-line bg-paper shadow-[var(--shadow-card)] xl:hidden"
+          className="fc-menu-panel absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overflow-x-hidden border-b border-line bg-paper shadow-[var(--shadow-card)] xl:hidden"
         >
           <div className="mx-auto max-w-3xl space-y-2.5 px-4 py-4">
             <div className="flex items-center justify-between gap-3">
@@ -77,49 +84,28 @@ export default function MobileNav({ search }: { search: ReactNode }) {
               <AuthorProfile className="flex sm:hidden" nameFrom="always" />
               <div className="ml-auto">{search}</div>
             </div>
-            {[{ label: "Home", href: "/" }, ...HEADER_LINKS].map((l) => (
+            <Link href="/" onClick={close} aria-current={pathname === "/" ? "page" : undefined} className={plainLink}>
+              Home
+            </Link>
+            <Accordion icon={LayoutGrid} title="Fonts" sections={FONTS_MENU} onNavigate={close} idPrefix={`${baseId}-fonts`} />
+            <Accordion
+              icon={Shuffle}
+              title="Text Tools"
+              sections={[t.generators, t.utilities, t.formatting]}
+              onNavigate={close}
+              idPrefix={`${baseId}-tools`}
+            />
+            {HEADER_LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={close}
                 aria-current={isCurrent(pathname, l.href) ? "page" : undefined}
-                className="block rounded-2xl border border-line bg-surface px-4 py-3.5 font-bold text-ink hover:bg-accent-soft"
+                className={plainLink}
               >
                 {l.label}
               </Link>
             ))}
-            <Section icon={LayoutGrid} title="Fonts" links={liveLinks(FONT_LINKS)} onNavigate={close} />
-            <Section icon={Shuffle} title="Text Tools" links={liveLinks(TEXT_TOOL_LINKS)} onNavigate={close} />
-            {/* Explore categories; only pages that exist are listed. */}
-            {liveGroups().map((g) => (
-              <Section
-                key={g.id}
-                icon={g.icon}
-                title={g.label}
-                links={g.href && !g.hubSoon ? [...g.links, { label: `All ${g.label}`, href: g.href }] : g.links}
-                onNavigate={close}
-              />
-            ))}
-            <div className="rounded-2xl border border-line bg-surface p-3">
-              <p className="mb-2 flex items-center gap-1.5 px-1 text-sm font-bold text-ink">
-                <Zap className="size-4 text-accent dark:text-accent-strong" aria-hidden="true" />
-                Popular Tools
-              </p>
-              <ul className="flex flex-wrap gap-2">
-                {POPULAR_TOOLS.map(({ icon: Icon, ...l }) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      onClick={close}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3.5 py-2 text-sm font-semibold text-ink hover:bg-accent-soft"
-                    >
-                      <Icon className="size-4 text-accent dark:text-accent-strong" aria-hidden="true" />
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </nav>
       )}

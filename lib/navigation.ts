@@ -1,27 +1,21 @@
 /**
- * Header navigation: dropdowns, the Explore mega menu and the Popular Tools bar.
+ * Header navigation: the Fonts and Text Tools mega menus and the plain header links.
+ * EXPLORE_GROUPS, FONT_LINKS and TEXT_TOOL_LINKS are no longer menus; site search still uses them.
  * Every link already has its final URL. Items marked `soon` are pages that are not
  * written yet: menus show them with a "Soon" label and do not link them, so nobody
  * lands on a 404. When a page goes live, delete its `soon: true`.
  */
 import {
-  ArrowUpDown,
   BookOpen,
-  Bold,
-  Crown,
-  Feather,
-  Frame,
   Gamepad2,
   Heart,
-  LayoutGrid,
   type LucideIcon,
-  Shuffle,
+  PenLine,
   Smartphone,
-  Sparkles,
   Type,
   UserRound,
   WandSparkles,
-  Zap,
+  Wrench,
 } from "lucide-react";
 
 export type NavLink = { label: string; href: string; soon?: boolean; description?: string };
@@ -156,29 +150,110 @@ export const EXPLORE_GROUPS: NavGroup[] = [
   },
 ];
 
-export const POPULAR_TOOLS: (NavLink & { icon: LucideIcon })[] = [
-  { label: "Text Decorator", href: "/text-decorator", icon: Frame },
-  { label: "Bio Generator", href: "/#bio-generator", icon: WandSparkles },
-  { label: "Cursive Fonts", href: "/fonts/cursive-fonts", icon: Feather },
-  { label: "Bold Fonts", href: "/fonts/bold-text", icon: Bold },
-  { label: "Aesthetic Fonts", href: "/fonts/aesthetic-fonts", icon: Sparkles },
-  { label: "Upside Down Text", href: "/fonts/upside-down-text", icon: ArrowUpDown },
+/** A titled block of links inside a mega menu. `href` is the optional "View all" hub page. */
+export type MegaSection = { id: string; label: string; icon: LucideIcon; href?: string; links: NavLink[] };
+
+/**
+ * Fonts mega menu: four sections in a two-by-two grid.
+ * Every link points at a page that exists today. Requested items with no page of
+ * their own yet (Gothic Fonts, Tiny Text, Outline Fonts, Emoji Symbols, Blank Names)
+ * are left out rather than pointed at a near match.
+ */
+export const FONTS_MENU: MegaSection[] = [
+  {
+    id: "popular-fonts",
+    label: "Popular Fonts",
+    icon: Type,
+    href: "/fonts",
+    links: [
+      { label: "Bold Text", href: "/fonts/bold-text" },
+      { label: "Cursive Fonts", href: "/fonts/cursive-fonts" },
+      { label: "Old English Font", href: "/fonts/old-english-font" },
+      { label: "Small Fonts", href: "/fonts/small-text" },
+    ],
+  },
+  {
+    id: "social-fonts",
+    label: "Social Media Fonts",
+    icon: Smartphone,
+    href: "/social-media",
+    links: [
+      { label: "Instagram Fonts", href: "/fonts/instagram-fonts" },
+      { label: "Facebook Fonts", href: "/social-media/facebook" },
+      { label: "WhatsApp Fonts", href: "/social-media/whatsapp" },
+      { label: "TikTok Fonts", href: "/#tiktok" },
+      { label: "Snapchat Fonts", href: "/social-media/snapchat-telegram" },
+      { label: "Bio Fonts", href: "/#bio-generator" },
+    ],
+  },
+  {
+    id: "symbols",
+    label: "Symbols",
+    icon: Heart,
+    href: "/symbols",
+    links: [
+      { label: "Heart Symbols", href: "/symbols/hearts" },
+      { label: "Crown Symbols", href: "/symbols/crowns" },
+      { label: "Invisible Characters", href: "/symbols/invisible-character" },
+    ],
+  },
+  {
+    id: "names-gaming",
+    label: "Names & Gaming",
+    icon: Gamepad2,
+    href: "/names",
+    links: [
+      { label: "Stylish Names for Boys", href: "/names/boys" },
+      { label: "Royal Name Style", href: "/names/royal" },
+      { label: "PUBG Name Editor", href: "/gaming-names/pubg-bgmi" },
+      { label: "Gaming Fonts", href: "/gaming-names" },
+    ],
+  },
 ];
 
-/** Icons for the simple dropdowns. */
-export const MENU_ICONS = { fonts: LayoutGrid, tools: Shuffle, explore: Zap, crown: Crown } as const;
+/**
+ * Text Tools mega menu: generators and utilities side by side, formatting across the bottom.
+ * The requested utilities (case converter, text repeater, reverser, space remover,
+ * character and word counters) and separate superscript and small caps pages do not
+ * exist yet, so the utilities column lists the site's existing helper tools instead.
+ */
+export const TEXT_TOOLS_MENU: { generators: MegaSection; utilities: MegaSection; formatting: MegaSection } = {
+  generators: {
+    id: "text-generators",
+    label: "Text Generators",
+    icon: WandSparkles,
+    links: [
+      { label: "Fancy Text Generator", href: "/" },
+      { label: "Bold Text Generator", href: "/fonts/bold-text" },
+      { label: "Cursive Font Generator", href: "/fonts/cursive-fonts" },
+      { label: "Small Text Converter", href: "/fonts/small-text" },
+      { label: "Glitch Text Generator", href: "/fonts/glitch-text" },
+    ],
+  },
+  utilities: {
+    id: "text-utilities",
+    label: "Text Utilities",
+    icon: Wrench,
+    links: [
+      { label: "Symbol Text Generator", href: "/#text-generator" },
+      { label: "Upside Down Text", href: "/fonts/upside-down-text" },
+      { label: "Strikethrough Text", href: "/fonts/strikethrough-text" },
+      { label: "Saved Styles", href: "/#saved" },
+    ],
+  },
+  formatting: {
+    id: "text-formatting",
+    label: "Text Formatting",
+    icon: PenLine,
+    links: [
+      { label: "WhatsApp Bold Text", href: "/blog/how-to-format-text-in-whatsapp#bold" },
+      { label: "WhatsApp Italic Text", href: "/blog/how-to-format-text-in-whatsapp#italic" },
+      { label: "Text Decorator", href: "/text-decorator" },
+    ],
+  },
+};
 
-/** Only links whose page exists. Unwritten pages (`soon`) are hidden from menus entirely. */
-export function liveLinks(links: NavLink[]): NavLink[] {
-  return links.filter((l) => !l.soon);
-}
-
-/** Explore groups that have at least one live page, with their unwritten pages removed. */
-export function liveGroups(groups: NavGroup[] = EXPLORE_GROUPS): NavGroup[] {
-  return groups.map((g) => ({ ...g, links: liveLinks(g.links) })).filter((g) => g.links.length > 0);
-}
-
-/** Plain links in the header bar, after the Explore menu. */
+/** Plain links in the header bar, after the Text Tools menu. */
 export const HEADER_LINKS: NavLink[] = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
