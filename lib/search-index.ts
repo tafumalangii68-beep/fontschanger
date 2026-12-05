@@ -2,6 +2,7 @@
 import type { SearchItem } from "@/components/nav/SiteSearch";
 import { BLOG_POSTS } from "@/data/blog";
 import { fontPages } from "@/data/font-pages";
+import { TEXT_TOOLS, TEXT_TOOLS_BASE } from "@/data/text-tools";
 import { FONT_STYLES } from "@/lib/fonts";
 import { EXPLORE_GROUPS, FONT_LINKS, TEXT_TOOL_LINKS } from "@/lib/navigation";
 
@@ -25,6 +26,8 @@ export function getSearchIndex(): SearchItem[] {
   const items: SearchItem[] = [...PAGES];
 
   for (const l of TEXT_TOOL_LINKS) items.push({ title: l.label, href: l.href, group: "Tool", keywords: l.description });
+  items.push({ title: "Text Tools", href: TEXT_TOOLS_BASE, group: "Tool", keywords: "utilities counter converter" });
+  for (const t of TEXT_TOOLS) items.push({ title: t.name, href: `${TEXT_TOOLS_BASE}/${t.slug}`, group: "Tool", keywords: t.metaTitle });
   for (const p of fontPages) items.push({ title: p.name, href: `/fonts/${p.slug}`, group: "Fonts", keywords: p.metaTitle });
   for (const l of FONT_LINKS) items.push({ title: l.label, href: l.href, group: "Fonts" });
   for (const g of EXPLORE_GROUPS) {
