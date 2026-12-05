@@ -4,6 +4,8 @@ export type Faq = { question: string; answer: string };
 
 export type ContentSection = {
   heading: string;
+  /** Optional anchor id, so menus can link straight to this section. */
+  id?: string;
   paragraphs: string[];
   list?: string[];
 };
@@ -20,6 +22,8 @@ export type FontPage = {
   intro: string;
   /** Generator filter pre-selected on this page. */
   category: FontCategory;
+  /** Style ids shown first in the results, for pages about a few specific styles. */
+  featured?: string[];
   sample: string;
   examples: Example[];
   sections: ContentSection[];

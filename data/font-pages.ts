@@ -318,6 +318,7 @@ export const fontPages: FontPage[] = [
     sections: [
       {
         heading: "Small caps and tiny text are different",
+        id: "small-caps",
         paragraphs: [
           "Small Caps uses capital-shaped letters at roughly the height of lowercase letters (ʜᴇʟʟᴏ). It sits on the normal line, so it reads like regular text with a quieter, refined feel.",
           "Tiny Superscript uses raised letters (ʰᵉˡˡᵒ). These sit near the top of the line, like the ² in a footnote or a math power. They look smaller, but they are also harder to read.",
@@ -667,6 +668,175 @@ export const fontPages: FontPage[] = [
     ],
     related: ["bold-text", "old-english-font", "bubble-letters"],
     guide: { label: "cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+  },
+  {
+    slug: "gothic-fonts",
+    name: "Gothic Fonts",
+    metaTitle: "Gothic Fonts: Copy and Paste Gothic Text Generator",
+    metaDescription:
+      "Make gothic fonts you can copy and paste. Turn your text into dark, blackletter-style gothic letters for names, bios, tattoos ideas and gaming tags.",
+    h1: "Gothic Font Generator",
+    intro:
+      "Type your text and get it in gothic letters: sharp, dark and dramatic, like old manuscripts and metal band logos. The gothic styles are listed first, ready to copy.",
+    category: "fancy",
+    featured: ["old-english-bold", "old-english", "stars", "sniper"],
+    sample: "Dark Knight",
+    examples: [
+      { label: "Gamer tag", plain: "Shadow", styleId: "old-english-bold" },
+      { label: "Profile name", plain: "Raven Black", styleId: "old-english" },
+      { label: "Clan name", plain: "Night Wolves", styleId: "stars" },
+    ],
+    sections: [
+      {
+        heading: "What makes a font gothic?",
+        paragraphs: [
+          "Gothic lettering, also called blackletter, comes from European handwriting of the Middle Ages. Its letters are tall, narrow and built from sharp, broken strokes, which gives text a heavy, dark look.",
+          "Today people use the word gothic for that dramatic style in general: band logos, tattoos, horror titles and gaming names. The gothic styles here use the Fraktur letters in Unicode, so they paste as text anywhere.",
+        ],
+      },
+      {
+        heading: "Gothic vs Old English",
+        paragraphs: [
+          "Old English and gothic usually mean the same blackletter look online. Our Old English font page focuses on the classic, formal side of the style. This page collects the darker uses, with decorated gothic styles such as stars and sniper frames for gaming names.",
+        ],
+      },
+      {
+        heading: "Tips for gothic text",
+        paragraphs: [],
+        list: [
+          "Use it for one or two words, like a name or title. Long gothic sentences are hard to read.",
+          "Bold gothic stands out more on small phone screens than the thin version.",
+          "Pair it with a symbol such as ✠, ☠ or † for a darker feel.",
+          "Keep usernames and hashtags in plain letters so people can still find you.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I use gothic fonts on Instagram and in games?",
+        answer:
+          "Yes, in most places. These are Unicode characters, so they work in bios, captions, chats and many game names. Some games block special characters, so check the name preview first.",
+      },
+      {
+        question: "Why do some letters look different from the rest?",
+        answer:
+          "A few gothic capitals (C, H, I, R and Z) come from an older part of Unicode, so some fonts draw them a little differently.",
+      },
+    ],
+    related: ["old-english-font", "bold-text", "glitch-text"],
+    guide: { label: "cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+  },
+  {
+    slug: "tiny-text",
+    name: "Tiny Text",
+    metaTitle: "Tiny Text Generator: Copy and Paste Superscript Letters",
+    metaDescription:
+      "Make tiny text you can copy and paste. Turn letters into small superscript characters ᵗⁱⁿʸ ᵗᵉˣᵗ for bios, names, captions and cute messages.",
+    h1: "Tiny Text Generator",
+    intro:
+      "Type your text and turn it into tiny letters that sit high on the line, ˡⁱᵏᵉ ᵗʰⁱˢ. The tiny and small styles are listed first, ready to copy.",
+    category: "small",
+    featured: ["tiny-superscript", "small-caps", "spaced-small-caps"],
+    sample: "tiny text",
+    examples: [
+      { label: "Bio extra", plain: "just vibes", styleId: "tiny-superscript" },
+      { label: "Name tag", plain: "Mini", styleId: "tiny-superscript" },
+      { label: "Soft caption", plain: "good morning", styleId: "small-caps" },
+    ],
+    sections: [
+      {
+        heading: "Superscript letters",
+        id: "superscript",
+        paragraphs: [
+          "Tiny text uses superscript letters: small characters that sit near the top of the line, like the ² in x² or the ™ in a brand name. Unicode includes superscript versions of most letters and numbers, so you can write whole words with them.",
+          "Because they are real characters and not formatting, superscript text keeps its look when you paste it into Instagram, TikTok, WhatsApp or a game.",
+        ],
+      },
+      {
+        heading: "Where tiny text looks good",
+        paragraphs: [],
+        list: [
+          "A small extra word after your name, like ᵒᶠᶠⁱᶜⁱᵃˡ or ᵇᵃᶜᵏᵘᵖ.",
+          "A quiet line at the end of a bio or caption.",
+          "Cute replies and whispers in chats.",
+          "Footnote-style asides, like a little ᵖˢ at the end of a post.",
+        ],
+      },
+      {
+        heading: "Why a few letters are missing",
+        paragraphs: [
+          "Unicode has no superscript capital Q and no superscript lowercase q, so those letters fall back to a near match or stay normal. Accented letters and emoji are not changed. For text where every letter must shrink, try Small Caps instead.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is tiny text the same as small caps?",
+        answer:
+          "No. Tiny text uses raised superscript letters (ᵗⁱⁿʸ). Small caps uses capital-shaped letters at lowercase height (ꜱᴍᴀʟʟ) that sit on the normal line, which makes them easier to read.",
+      },
+      {
+        question: "Why is my tiny text hard to read?",
+        answer:
+          "Superscript letters are very small on purpose. Use them for a word or two, not whole sentences, and keep important information in normal text.",
+      },
+    ],
+    related: ["small-text", "aesthetic-fonts", "cursive-fonts"],
+    guide: { label: "aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
+  },
+  {
+    slug: "outline-fonts",
+    name: "Outline Fonts",
+    metaTitle: "Outline Fonts: Copy and Paste Hollow and Outlined Letters",
+    metaDescription:
+      "Make outline fonts you can copy and paste: hollow double-struck letters, circled bubble letters and boxed text for names, bios and titles.",
+    h1: "Outline Font Generator",
+    intro:
+      "Type your text and get it in outlined letters: hollow, circled or boxed. The outline styles are listed first, ready to copy and paste.",
+    category: "fancy",
+    featured: ["double-struck", "bubbles", "squares", "parentheses"],
+    sample: "Outline",
+    examples: [
+      { label: "Hollow title", plain: "STUDIO", styleId: "double-struck" },
+      { label: "Circled name", plain: "Lily", styleId: "bubbles" },
+      { label: "Boxed tag", plain: "NEW", styleId: "squares" },
+    ],
+    sections: [
+      {
+        heading: "Three kinds of outline text",
+        paragraphs: ["Unicode has no true outline font, but three character sets give text an outlined look:"],
+        list: [
+          "Double struck (𝕆𝕦𝕥𝕝𝕚𝕟𝕖): letters with a hollow inner stroke, first used in maths for number sets like ℝ and ℕ.",
+          "Bubble letters (Ⓞⓤⓣⓛⓘⓝⓔ): each letter inside a thin circle.",
+          "Squares (🄾🅄🅃🄻🄸🄽🄴): each letter inside a thin box.",
+        ],
+      },
+      {
+        heading: "Where outline text works best",
+        paragraphs: [
+          "Outline styles are bold and graphic, so they work best for short titles, names and labels. Double struck reads most like normal text. Bubble and square letters are more decorative and look best in capitals.",
+        ],
+      },
+      {
+        heading: "Why some letters fall back",
+        paragraphs: [
+          "Square letters only exist as capitals in Unicode, so lowercase letters are changed to capitals. Double struck digits exist, but some older phones show them in a plain font. Test your text on another device if it matters.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I get outline fonts in Instagram or WhatsApp?",
+        answer:
+          "Yes. Copy a style here and paste it into your bio, caption or chat. The app shows the outlined characters because they are ordinary Unicode text.",
+      },
+      {
+        question: "Why do my square letters look like emoji?",
+        answer:
+          "Some devices draw the boxed capital letters as coloured emoji tiles. That is the device's choice and changes from phone to phone.",
+      },
+    ],
+    related: ["double-struck", "bubble-letters", "bold-text"],
   },
 ];
 

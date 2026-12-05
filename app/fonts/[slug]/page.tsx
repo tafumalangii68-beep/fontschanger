@@ -64,7 +64,7 @@ export default async function FontCategoryPage({ params }: { params: Promise<Par
       />
       <Container className="pt-6">
 
-      <FontGenerator initialFilter={page.category} sample={page.sample} />
+      <FontGenerator initialFilter={page.category} sample={page.sample} featured={page.featured} />
 
       <section aria-labelledby="examples" className="mt-14">
         <h2 id="examples" className="text-2xl font-extrabold tracking-tight text-ink sm:text-[1.75rem]">
@@ -87,7 +87,9 @@ export default async function FontCategoryPage({ params }: { params: Promise<Par
       <article className="prose-fc max-w-3xl">
         {page.sections.map((s) => (
           <section key={s.heading}>
-            <h2>{s.heading}</h2>
+            <h2 id={s.id} className={s.id ? "scroll-mt-24" : undefined}>
+              {s.heading}
+            </h2>
             {s.paragraphs.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}

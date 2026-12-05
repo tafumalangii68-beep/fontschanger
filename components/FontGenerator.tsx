@@ -26,6 +26,8 @@ type Props = {
   initialFilter?: Filter;
   /** Starts the results filtered to a curated collection (cleared when the page unmounts). */
   initialCollection?: CollectionId;
+  /** Style ids listed first (in this order) when sorting by Recommended. */
+  featured?: string[];
   sample?: string;
   inputLabel?: string;
   resultsHeading?: string;
@@ -34,6 +36,7 @@ type Props = {
 export default function FontGenerator({
   initialFilter = "all",
   initialCollection,
+  featured,
   sample = "Fonts Changer",
   inputLabel = "Type the text you want to change",
   resultsHeading = "Your Text in Different Fonts",
@@ -94,8 +97,15 @@ export default function FontGenerator({
       const len = (s: (typeof list)[number]) => Array.from(s.transform(source)).length;
       return [...list].sort((a, b) => len(a) - len(b));
     }
+    if (featured?.length) {
+      const rank = (id: string) => {
+        const i = featured.indexOf(id);
+        return i === -1 ? featured.length : i;
+      };
+      return [...list].sort((a, b) => rank(a.id) - rank(b.id));
+    }
     return list;
-  }, [filter, query, saved, activeCollection, sort, source]);
+  }, [filter, query, saved, activeCollection, sort, source, featured]);
 
   // The full "All" list is long, so show a preview first to keep the page scannable.
   const collapsed =

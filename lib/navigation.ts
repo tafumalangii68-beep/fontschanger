@@ -7,14 +7,17 @@
  */
 import {
   BookOpen,
+  Boxes,
+  CaseSensitive,
   Gamepad2,
   Heart,
   type LucideIcon,
-  PenLine,
+  Palette,
   Smartphone,
+  Star,
   Type,
   UserRound,
-  WandSparkles,
+  UsersRound,
   Wrench,
 } from "lucide-react";
 
@@ -153,30 +156,26 @@ export const EXPLORE_GROUPS: NavGroup[] = [
 /** A titled block of links inside a mega menu. `href` is the optional "View all" hub page. */
 export type MegaSection = { id: string; label: string; icon: LucideIcon; href?: string; links: NavLink[] };
 
-/**
- * Fonts mega menu: four sections in a two-by-two grid.
- * Every link points at a page that exists today. Requested items with no page of
- * their own yet (Gothic Fonts, Tiny Text, Outline Fonts, Emoji Symbols, Blank Names)
- * are left out rather than pointed at a near match.
- */
+/** Fonts mega menu: four sections in a two-by-two grid, matching the design reference. */
 export const FONTS_MENU: MegaSection[] = [
   {
-    id: "popular-fonts",
-    label: "Popular Fonts",
-    icon: Type,
-    href: "/fonts",
+    id: "font-styles",
+    label: "Font Styles",
+    icon: CaseSensitive,
     links: [
       { label: "Bold Text", href: "/fonts/bold-text" },
       { label: "Cursive Fonts", href: "/fonts/cursive-fonts" },
       { label: "Old English Font", href: "/fonts/old-english-font" },
+      { label: "Gothic Fonts", href: "/fonts/gothic-fonts" },
       { label: "Small Fonts", href: "/fonts/small-text" },
+      { label: "Tiny Text", href: "/fonts/tiny-text" },
+      { label: "Outline Fonts", href: "/fonts/outline-fonts" },
     ],
   },
   {
     id: "social-fonts",
     label: "Social Media Fonts",
-    icon: Smartphone,
-    href: "/social-media",
+    icon: UsersRound,
     links: [
       { label: "Instagram Fonts", href: "/fonts/instagram-fonts" },
       { label: "Facebook Fonts", href: "/social-media/facebook" },
@@ -188,20 +187,20 @@ export const FONTS_MENU: MegaSection[] = [
   },
   {
     id: "symbols",
-    label: "Symbols",
-    icon: Heart,
-    href: "/symbols",
+    label: "Symbols & Copy-Paste",
+    icon: Star,
     links: [
       { label: "Heart Symbols", href: "/symbols/hearts" },
       { label: "Crown Symbols", href: "/symbols/crowns" },
+      { label: "Emoji Symbols", href: "/symbols/emoji-symbols" },
       { label: "Invisible Characters", href: "/symbols/invisible-character" },
+      { label: "Blank Names", href: "/symbols/invisible-character#blank-names" },
     ],
   },
   {
-    id: "names-gaming",
-    label: "Names & Gaming",
+    id: "gaming-names",
+    label: "Gaming & Names",
     icon: Gamepad2,
-    href: "/names",
     links: [
       { label: "Stylish Names for Boys", href: "/names/boys" },
       { label: "Royal Name Style", href: "/names/royal" },
@@ -211,43 +210,43 @@ export const FONTS_MENU: MegaSection[] = [
   },
 ];
 
-/**
- * Text Tools mega menu: generators and utilities side by side, formatting across the bottom.
- * The requested utilities (case converter, text repeater, reverser, space remover,
- * character and word counters) and separate superscript and small caps pages do not
- * exist yet, so the utilities column lists the site's existing helper tools instead.
- */
+/** Text Tools mega menu: generators and utilities side by side, formatting below. */
 export const TEXT_TOOLS_MENU: { generators: MegaSection; utilities: MegaSection; formatting: MegaSection } = {
   generators: {
     id: "text-generators",
     label: "Text Generators",
-    icon: WandSparkles,
+    icon: Wrench,
     links: [
-      { label: "Fancy Text Generator", href: "/" },
       { label: "Bold Text Generator", href: "/fonts/bold-text" },
       { label: "Cursive Font Generator", href: "/fonts/cursive-fonts" },
       { label: "Small Text Converter", href: "/fonts/small-text" },
       { label: "Glitch Text Generator", href: "/fonts/glitch-text" },
+      { label: "Fancy Text Generator", href: "/" },
+      { label: "Random Text Generator", href: "/text-tools/random-text-generator" },
     ],
   },
   utilities: {
     id: "text-utilities",
     label: "Text Utilities",
-    icon: Wrench,
+    icon: Boxes,
     links: [
-      { label: "Symbol Text Generator", href: "/#text-generator" },
-      { label: "Upside Down Text", href: "/fonts/upside-down-text" },
-      { label: "Strikethrough Text", href: "/fonts/strikethrough-text" },
-      { label: "Saved Styles", href: "/#saved" },
+      { label: "Case Converter", href: "/text-tools/case-converter" },
+      { label: "Text Repeater", href: "/text-tools/text-repeater" },
+      { label: "Text Reverser", href: "/text-tools/text-reverser" },
+      { label: "Space Remover", href: "/text-tools/space-remover" },
+      { label: "Character Counter", href: "/text-tools/character-counter" },
+      { label: "Word Counter", href: "/text-tools/word-counter" },
     ],
   },
   formatting: {
     id: "text-formatting",
     label: "Text Formatting",
-    icon: PenLine,
+    icon: Palette,
     links: [
       { label: "WhatsApp Bold Text", href: "/blog/how-to-format-text-in-whatsapp#bold" },
       { label: "WhatsApp Italic Text", href: "/blog/how-to-format-text-in-whatsapp#italic" },
+      { label: "Superscript Text", href: "/fonts/tiny-text#superscript" },
+      { label: "Small Caps Generator", href: "/fonts/small-text#small-caps" },
       { label: "Text Decorator", href: "/text-decorator" },
     ],
   },

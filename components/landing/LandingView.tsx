@@ -16,7 +16,9 @@ export function Prose({ sections }: { sections: ContentSection[] }) {
     <div className="prose-fc max-w-3xl">
       {sections.map((s) => (
         <section key={s.heading}>
-          <h2>{s.heading}</h2>
+          <h2 id={s.id} className={s.id ? "scroll-mt-24" : undefined}>
+            {s.heading}
+          </h2>
           {s.paragraphs.map((p) => (
             <p key={p.slice(0, 48)}>{p}</p>
           ))}

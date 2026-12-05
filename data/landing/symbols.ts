@@ -150,6 +150,51 @@ export const SYMBOLS_SECTION: LandingSection = {
       related: ["hearts", "stars-arrows", "invisible-character"],
     },
     {
+      slug: "emoji-symbols",
+      name: "Emoji Symbols",
+      metaTitle: "Emoji Symbols Copy and Paste: Faces, Hearts, Hands and More",
+      metaDescription:
+        "Copy and paste emoji symbols for bios, names, captions and chats: smileys, hearts, hands, nature, sparkles and gaming emoji. Tap any emoji to copy it.",
+      h1: "Emoji Symbols to Copy and Paste",
+      intro: "Tap any emoji to copy it, or copy a whole row at once. Use them to finish a bio, decorate a name or add feeling to a caption.",
+      tool: {
+        type: "symbols",
+        groups: [
+          { title: "Smileys", symbols: S([["😊", "Smiling face"], ["😂", "Tears of joy"], ["🥰", "Smiling with hearts"], ["😎", "Sunglasses"], ["🤩", "Star-struck"], ["😇", "Halo"], ["🥺", "Pleading face"], ["😴", "Sleeping"], ["🤔", "Thinking"], ["😏", "Smirk"], ["🙃", "Upside-down face"], ["😭", "Loudly crying"]]) },
+          { title: "Hearts and love", symbols: S([["❤️", "Red heart"], ["💜", "Purple heart"], ["🤍", "White heart"], ["🖤", "Black heart"], ["💖", "Sparkling heart"], ["💕", "Two hearts"], ["💞", "Revolving hearts"], ["💘", "Heart with arrow"], ["💌", "Love letter"], ["🫶", "Heart hands"], ["😘", "Blowing a kiss"], ["💍", "Ring"]]) },
+          { title: "Hands", symbols: S([["👋", "Waving hand"], ["👍", "Thumbs up"], ["🙌", "Raising hands"], ["👏", "Clapping"], ["🙏", "Folded hands"], ["✌️", "Victory hand"], ["🤞", "Crossed fingers"], ["👌", "OK hand"], ["💪", "Flexed arm"], ["🤝", "Handshake"], ["👉", "Pointing right"], ["✍️", "Writing hand"]]) },
+          { title: "Nature and weather", symbols: S([["🌸", "Cherry blossom"], ["🌷", "Tulip"], ["🌹", "Rose"], ["🌻", "Sunflower"], ["🍀", "Four leaf clover"], ["🦋", "Butterfly"], ["🌙", "Crescent moon"], ["☀️", "Sun"], ["🌈", "Rainbow"], ["❄️", "Snowflake"], ["🔥", "Fire"], ["🌊", "Wave"]]) },
+          { title: "Sparkles and stars", symbols: S([["✨", "Sparkles"], ["⭐", "Star"], ["🌟", "Glowing star"], ["💫", "Dizzy"], ["⚡", "Lightning"], ["💎", "Gem"], ["👑", "Crown"], ["🎀", "Ribbon"], ["🎉", "Party popper"], ["🏆", "Trophy"], ["💯", "Hundred points"], ["✅", "Check mark"]]) },
+          { title: "Gaming and fun", symbols: S([["🎮", "Game controller"], ["🕹️", "Joystick"], ["🎯", "Direct hit"], ["⚔️", "Crossed swords"], ["🛡️", "Shield"], ["💣", "Bomb"], ["💀", "Skull"], ["👻", "Ghost"], ["👾", "Alien monster"], ["🤖", "Robot"], ["🐉", "Dragon"], ["🚀", "Rocket"]]) },
+        ],
+      },
+      sections: [
+        {
+          heading: "Emoji vs text symbols",
+          paragraphs: [
+            "Emoji are colourful pictures that every modern phone and computer can show. Text symbols such as ♡, ★ and ✿ are simpler characters that take the colour of the text around them. Both are Unicode, so both can be copied and pasted.",
+            EMOJI_NOTE,
+          ],
+        },
+        {
+          heading: "Tips for using emoji in names and bios",
+          paragraphs: [],
+          list: [
+            "One or two emoji are enough. Too many make a bio hard to read.",
+            "Put emoji at the start or end of a line, not between letters of your name.",
+            "Many games and usernames do not accept emoji. Use text symbols like ★ or ♛ there instead.",
+            "Emoji count as more than one character in many apps, so they use up bio limits quickly.",
+          ],
+        },
+      ],
+      faqs: [
+        { question: "Why does an emoji look different on my friend's phone?", answer: "Apple, Google, Samsung and others each draw their own emoji designs. The meaning is the same, but the picture changes between devices." },
+        { question: "Why do I see a box instead of an emoji?", answer: "That device is too old to know the emoji. Newer emoji need an up-to-date phone or browser to show." },
+      ],
+      related: ["hearts", "stars-arrows", "kaomoji"],
+      seeAlso: [{ label: "Text decorator", href: "/text-decorator" }],
+    },
+    {
       slug: "invisible-character",
       name: "Invisible Character (Blank Name)",
       metaTitle: "Invisible Character Copy and Paste: Blank Name and Empty Text",
@@ -178,6 +223,17 @@ export const SYMBOLS_SECTION: LandingSection = {
           paragraphs: [
             "Apps often trim normal spaces, so a name made only of spaces is rejected. Characters such as the Hangul filler (U+3164) and the braille blank (U+2800) are real letters or symbols that simply have no visible shape, so some apps and games accept them where a space is not allowed.",
             "Zero width characters take up no space at all and are often removed by apps. Results vary by app and change with updates, so try one character at a time.",
+          ],
+        },
+        {
+          heading: "How to make a blank name",
+          id: "blank-names",
+          paragraphs: ["A blank name is a name made of one invisible character, so it looks empty in a game lobby or chat list. To make one:"],
+          list: [
+            "Tap Hangul filler (U+3164) above to copy it. It is accepted most often.",
+            "Open the name or nickname box in your game or app, delete the old name and paste.",
+            "If the app says the name is too short, paste the character two or three times.",
+            "If it is rejected, go back and try the braille blank (U+2800) instead.",
           ],
         },
         { heading: "Use them fairly", paragraphs: ["Blank names can confuse other players and are not allowed in every game or app. Never use invisible characters to pretend to be someone else or to hide links."] },

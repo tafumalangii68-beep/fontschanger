@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, House } from "lucide-react";
 import MegaSection from "@/components/nav/MegaSection";
 import { FONTS_MENU, HEADER_LINKS, TEXT_TOOLS_MENU, isCurrent } from "@/lib/navigation";
 
@@ -24,10 +24,12 @@ const MENU_PATHS: Record<MenuId, string[]> = {
   tools: Object.values(TEXT_TOOLS_MENU).flatMap((s) => s.links.map((l) => l.href)),
 };
 
-/** A cell in the mega menu grid; dividers come from the borders passed in. */
-function Cell({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <div className={`min-w-0 p-4 ${className}`}>{children}</div>;
+/** One row of the mega menu: two columns with a thin vertical divider between them. */
+function Row({ children }: { children: ReactNode }) {
+  return <div className="grid grid-cols-2 divide-x divide-line [&>*]:min-w-0 [&>*]:px-5 [&>*]:py-4">{children}</div>;
 }
+/** Thin horizontal divider between rows. */
+const RowDivider = () => <hr className="mx-5 border-line" />;
 
 /** Desktop navigation (xl and up): Home, the Fonts and Text Tools mega menus, then plain links. */
 export default function DesktopNav() {
@@ -113,7 +115,9 @@ export default function DesktopNav() {
             // The invisible ::before strip bridges the gap under the trigger so hover is not lost.
             className={`fc-menu-panel absolute left-0 top-[calc(100%+0.75rem)] z-50 ${width} max-w-[calc(100vw-2rem)] before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']`}
           >
-            <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-[1.5rem] border border-line bg-surface p-2 shadow-[0_28px_60px_-22px_rgb(109_40_217/0.45),0_10px_24px_-14px_rgb(124_58_237/0.25)] [scrollbar-width:thin]">
+            {/* Small notch pointing up at the open menu button. */}
+            <span aria-hidden="true" className="absolute -top-[7px] left-10 size-4 rotate-45 rounded-tl-[3px] border-l border-t border-line bg-surface" />
+            <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] border border-line bg-surface py-3 shadow-[0_30px_70px_-24px_rgb(109_40_217/0.5),0_12px_28px_-16px_rgb(124_58_237/0.3)] [scrollbar-width:thin]">
               {content}
             </div>
           </div>
@@ -123,28 +127,31 @@ export default function DesktopNav() {
   };
 
   const t = TEXT_TOOLS_MENU;
+  const id = (menu: MenuId) => `${baseId}-${menu}`;
   const fonts = (
-    <div className="grid grid-cols-2">
-      {FONTS_MENU.map((s, i) => (
-        <Cell key={s.id} className={`${i % 2 ? "border-l border-line" : ""} ${i >= 2 ? "border-t border-line" : ""}`}>
-          <MegaSection section={s} onNavigate={close} idPrefix={`${baseId}-fonts`} />
-        </Cell>
-      ))}
+    <div>
+      <Row>
+        <MegaSection section={FONTS_MENU[0]} onNavigate={close} idPrefix={id("fonts")} />
+        <MegaSection section={FONTS_MENU[1]} onNavigate={close} idPrefix={id("fonts")} />
+      </Row>
+      <RowDivider />
+      <Row>
+        <MegaSection section={FONTS_MENU[2]} onNavigate={close} idPrefix={id("fonts")} />
+        <MegaSection section={FONTS_MENU[3]} onNavigate={close} idPrefix={id("fonts")} />
+      </Row>
     </div>
   );
   const tools = (
     <div>
-      <div className="grid grid-cols-2">
-        <Cell>
-          <MegaSection section={t.generators} onNavigate={close} idPrefix={`${baseId}-tools`} />
-        </Cell>
-        <Cell className="border-l border-line">
-          <MegaSection section={t.utilities} onNavigate={close} idPrefix={`${baseId}-tools`} />
-        </Cell>
+      <Row>
+        <MegaSection section={t.generators} onNavigate={close} idPrefix={id("tools")} />
+        <MegaSection section={t.utilities} onNavigate={close} idPrefix={id("tools")} />
+      </Row>
+      <RowDivider />
+      {/* Formatting sits under the generators, as in the reference; the right side stays open. */}
+      <div className="grid grid-cols-2 [&>*]:min-w-0 [&>*]:px-5 [&>*]:py-4">
+        <MegaSection section={t.formatting} onNavigate={close} idPrefix={id("tools")} />
       </div>
-      <Cell className="border-t border-line">
-        <MegaSection section={t.formatting} onNavigate={close} columns={3} idPrefix={`${baseId}-tools`} />
-      </Cell>
     </div>
   );
 
@@ -155,13 +162,14 @@ export default function DesktopNav() {
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
-            className={`${topLink} ${pathname === "/" ? pillOn : pillOff}`}
+            className={`${topLink} gap-1.5 ${pathname === "/" ? pillOn : pillOff}`}
           >
+            <House className="size-[1.1rem]" aria-hidden="true" />
             Home
           </Link>
         </li>
-        {item("fonts", "Fonts", fonts, "w-[42rem]")}
-        {item("tools", "Text Tools", tools, "w-[40rem]")}
+        {item("fonts", "Fonts", fonts, "w-[46rem]")}
+        {item("tools", "Text Tools", tools, "w-[44rem]")}
         {HEADER_LINKS.map((l) => {
           const current = isCurrent(pathname, l.href);
           return (
