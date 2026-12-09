@@ -27,6 +27,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "cute-couple-names-matching-bios-instagram",
+    title: "Cute Couple Names and Matching Bios for Instagram",
+    description:
+      "Cute couple names and matching Instagram bios to copy: names joined with hearts, his and her bio pairs, anniversary lines and tips to keep it sweet.",
+    published: "2026-12-09",
+    readingMinutes: 6,
+    tags: ["Instagram", "Names"],
+  },
+  {
     slug: "fonts-changer-guide",
     title: "Fonts Changer Guide: How to Make Your Text Look Different Anywhere",
     description:
