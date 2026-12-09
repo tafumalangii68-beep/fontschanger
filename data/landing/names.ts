@@ -129,7 +129,10 @@ export const NAMES_SECTION: LandingSection = {
         { question: "How do I make my name unique?", answer: "Combine a royal style with a symbol nobody else in your group uses, or add your favourite number." },
       ],
       related: ["attitude", "boys", "girls"],
-      seeAlso: [{ label: "Crown symbols", href: "/symbols/crowns" }],
+      seeAlso: [
+        { label: "Crown symbols", href: "/symbols/crowns" },
+        { label: "Cute couple names and matching bios", href: "/blog/cute-couple-names-matching-bios-instagram" },
+      ],
     },
     {
       slug: "couple",
@@ -148,7 +151,10 @@ export const NAMES_SECTION: LandingSection = {
         { question: "Can I swap the order of the names?", answer: "The results already show both orders, so you can pick the one you like." },
       ],
       related: ["girls", "boys", "royal"],
-      seeAlso: [{ label: "Heart symbols", href: "/symbols/hearts" }],
+      seeAlso: [
+        { label: "Heart symbols", href: "/symbols/hearts" },
+        { label: "Cute couple names and matching bios", href: "/blog/cute-couple-names-matching-bios-instagram" },
+      ],
     },
   ],
 };

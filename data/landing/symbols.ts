@@ -52,6 +52,7 @@ export const SYMBOLS_SECTION: LandingSection = {
       seeAlso: [
         { label: "Stylish names for girls", href: "/names/girls" },
         { label: "Aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
+        { label: "Cute couple names and matching bios", href: "/blog/cute-couple-names-matching-bios-instagram" },
       ],
     },
     {

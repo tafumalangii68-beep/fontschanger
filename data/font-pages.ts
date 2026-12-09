@@ -85,6 +85,7 @@ export const fontPages: FontPage[] = [
       },
     ],
     related: ["bold-text", "cursive-fonts", "aesthetic-fonts"],
+    guide: { label: "cute couple names and matching bios for Instagram", href: "/blog/cute-couple-names-matching-bios-instagram" },
   },
   {
     slug: "cursive-fonts",

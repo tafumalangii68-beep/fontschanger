@@ -368,7 +368,7 @@ export default function AestheticFontsPost() {
             {[
               { href: "/fonts/aesthetic-fonts", label: "Aesthetic font generator" },
               { href: "/names/aesthetic-usernames", label: "Aesthetic username generator" },
-              { href: "/blog/fancy-text-for-youtube", label: "Fancy text for YouTube" },
+              { href: "/blog/cute-couple-names-matching-bios-instagram", label: "Cute couple names and matching bios" },
               { href: "/blog/cool-fonts-for-gaming-names", label: "Cool fonts for gaming names" },
               { href: "/blog/how-fancy-font-generators-work", label: "How fancy font generators work" },
               { href: "/blog", label: "All blog posts" },
