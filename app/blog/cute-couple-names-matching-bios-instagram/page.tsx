@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight, CalendarDays, Clock, Heart, Lightbulb, UserRound } from "lucide-react";
@@ -8,6 +9,9 @@ import { formatPostDate, getPost } from "@/data/blog";
 import { boldScript, sansItalic, script, smallCaps, superscript } from "@/lib/fonts";
 import { blogPostingJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import biosArt from "@/public/images/blog/couple-bios.webp";
+import namesArt from "@/public/images/blog/couple-names.webp";
+import symbolsArt from "@/public/images/blog/couple-symbols.webp";
 
 const SLUG = "cute-couple-names-matching-bios-instagram";
 const post = getPost(SLUG);
@@ -22,6 +26,37 @@ export const metadata = post
       image: post.shareImage ? { url: post.shareImage, width: 1200, height: 630, alt: post.coverAlt ?? post.title } : undefined,
     })
   : {};
+
+/** An illustration inside the article, full width of the text column. */
+function Figure({
+  src,
+  alt,
+  priority,
+  caption,
+}: {
+  src: StaticImageData;
+  alt: string;
+  priority?: boolean;
+  caption?: React.ReactNode;
+}) {
+  return (
+    <figure className="not-prose my-7">
+      <Image
+        src={src}
+        alt={alt}
+        placeholder="blur"
+        priority={priority}
+        sizes="(min-width: 800px) 768px, 100vw"
+        className="h-auto w-full rounded-[1.25rem] border border-line shadow-[var(--shadow-card)]"
+      />
+      {caption && (
+        <figcaption className="mt-2.5 text-center text-sm text-muted [&_a]:font-semibold [&_a]:text-accent-strong [&_a]:underline [&_a]:underline-offset-2">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 function Callout({ icon: Icon, title, children }: { icon: typeof Lightbulb; title: string; children: React.ReactNode }) {
   return (
@@ -113,6 +148,7 @@ export default function CoupleNamesPost() {
 
       <Container className="pt-6">
         <article className="prose-fc max-w-3xl">
+          {post.cover && <Figure src={post.cover} alt={post.coverAlt ?? ""} priority />}
           <p>
             Matching profiles are one of the sweetest trends on Instagram. One partner&apos;s bio starts a line and the
             other&apos;s finishes it, or both names sit side by side with a little heart between them. It takes two minutes
@@ -126,6 +162,15 @@ export default function CoupleNamesPost() {
           </Callout>
 
           <h2 id="couple-name-ideas">Cute couple name ideas</h2>
+          <Figure
+            src={namesArt}
+            alt="Three glass name tags, each with two cursive names joined by a different symbol: a pink heart, a gold infinity sign, and a heart lock with a key"
+            caption={
+              <>
+                Join your names in many styles with the <Link href="/names/couple">couple name generator</Link>
+              </>
+            }
+          />
           <p>
             A couple name is usually your two first names (or initials) joined by a symbol. The symbol sets the mood: a
             heart feels sweet, the infinity sign feels serious, and a date makes it personal. Here are five easy patterns:
@@ -171,6 +216,15 @@ export default function CoupleNamesPost() {
           </p>
 
           <h2 id="matching-bios">Matching bios for Instagram</h2>
+          <Figure
+            src={biosArt}
+            alt="Two phone profiles fitting together like puzzle pieces, one bio with a golden sun and the other with a crescent moon, joined by a glowing line and a heart"
+            caption={
+              <>
+                Check your bio length with the <Link href="/text-tools/character-counter">character counter</Link>
+              </>
+            }
+          />
           <p>
             Matching bios work best when each one makes sense alone but feels complete next to the other. Copy a pair, swap
             in your names and keep the same symbol in both.
@@ -200,6 +254,16 @@ export default function CoupleNamesPost() {
           </p>
 
           <h2 id="symbols">Best symbols for couples</h2>
+          <Figure
+            src={symbolsArt}
+            alt="Three glass trays of 3D symbols: pink, red, pearl and gold hearts; a gold infinity sign, heart lock, key and diamond ring; and a golden sun, silver moon and stars"
+            caption={
+              <>
+                Copy <Link href="/symbols/hearts">hearts</Link>, <Link href="/symbols/stars-arrows">stars</Link> and{" "}
+                <Link href="/symbols/emoji-symbols">emoji symbols</Link>
+              </>
+            }
+          />
           <p>
             Symbols are what make a couple name feel finished. Pick one and use it in both profiles, so people can see at a
             glance that you match:
