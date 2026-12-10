@@ -6,7 +6,7 @@ import Container from "@/components/Container";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import { formatPostDate, getPost } from "@/data/blog";
-import { FONT_STYLES, bold, bubbles, doubleStruck, fraktur, italic, script, smallCaps, upsideDown, vaporwave } from "@/lib/fonts";
+import { bold, bubbles, doubleStruck, fraktur, italic, script, smallCaps, upsideDown, vaporwave } from "@/lib/fonts";
 import { blogPostingJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import beforeYouUse from "@/public/images/blog/before-you-use.webp";
@@ -383,7 +383,7 @@ export default function FancyFontGeneratorsPost() {
             Try it yourself
           </p>
           <p className="mt-2 text-white/80">
-            Type your name and see it in {FONT_STYLES.length} styles at once. It all runs in your browser.
+            Type your name and see it in every font style at once. It all runs in your browser.
           </p>
           <Link
             href="/"

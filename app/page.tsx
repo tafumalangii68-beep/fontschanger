@@ -31,10 +31,9 @@ import { FONT_STYLES } from "@/lib/fonts";
 import { buildMetadata, faqJsonLd, organizationJsonLd } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
-const styleCount = FONT_STYLES.length;
 
 const title = "Fonts Changer: Fancy Text Generator to Copy and Paste";
-const description = `Turn your text into ${styleCount} fancy fonts: cursive, bold, aesthetic and more. Copy and paste them into Instagram, TikTok or Discord. Free, no sign-up.`;
+const description = `Turn your text into fancy fonts: cursive, bold, aesthetic, gothic and more. Copy and paste them into Instagram, TikTok or Discord. Free, no sign-up.`;
 
 export const metadata = buildMetadata({ title, description, path: "/", absoluteTitle: true });
 
@@ -67,7 +66,7 @@ const steps: { title: string; text: string }[] = [
 ];
 
 const reasons: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Zap, title: "Results as you type", text: `Every one of the ${styleCount} styles updates instantly. There is no waiting and no extra click.` },
+  { icon: Zap, title: "Results as you type", text: "Every font style updates instantly as you type. There is no waiting and no extra click." },
   { icon: ShieldCheck, title: "Private by design", text: "Conversion happens in your browser. Your text never reaches a server and is never stored." },
   { icon: Heart, title: "Keep your favorites", text: "Tap the heart on a style to save it. Saved styles stay in this browser for your next visit." },
   { icon: Layers, title: "Sorted by mood", text: "Cursive, bold, aesthetic, small, lines and glitch filters help you find a look quickly." },
@@ -152,12 +151,12 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                Turn simple text into stylish, unique fonts in seconds. Choose from {styleCount} styles including bold,
+                Turn simple text into stylish, unique fonts in seconds. Choose from font styles including bold,
                 cursive, aesthetic, small and glitch, then paste them into your bio, captions or chats.
               </p>
               <ul className="mt-6 flex flex-wrap gap-2.5">
                 {[
-                  { icon: Zap, label: `${styleCount} Font Styles` },
+                  { icon: Zap, label: "Fancy Font Styles" },
                   { icon: Layers, label: "Instant Copy" },
                   { icon: ShieldCheck, label: "100% Free" },
                 ].map(({ icon: Icon, label }) => (

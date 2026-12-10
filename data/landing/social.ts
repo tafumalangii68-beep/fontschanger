@@ -30,7 +30,7 @@ export const SOCIAL_SECTION: LandingSection = {
         "Free WhatsApp font generator: copy stylish fonts for chats, your name, About and status, plus WhatsApp's own bold, italic, strikethrough and monospace codes.",
       h1: "WhatsApp Font Generator: Stylish Text for Chats and Profile",
       intro:
-        "Type your text and copy it in cursive, bold, small caps and 50+ other WhatsApp fonts. Paste it into chats, your name, your About line or a status.",
+        "Type your text and copy it in cursive, bold, small caps and many other WhatsApp fonts. Paste it into chats, your name, your About line or a status.",
       tool: { type: "generator", sample: "Good morning", collection: "social" },
       sections: [
         {

@@ -102,8 +102,7 @@ export default function FontStylesBrowser() {
             );
           })}
           <p className="text-muted">
-            Looking for small, line, glitch or upside-down styles? Use the filters above to see every one of the{" "}
-            {FONT_STYLES.length} styles.
+            Looking for small, line, glitch or upside-down styles? Use the filters above to see every font style.
           </p>
         </div>
       ) : (
@@ -113,7 +112,7 @@ export default function FontStylesBrowser() {
           </h2>
           <p className="mb-4 text-sm text-muted">
             {flat.length > 0
-              ? `${flat.length} styles · tap a preview or Copy`
+              ? "Tap a preview or Copy to use a style"
               : filter === "saved" && !q
                 ? "No saved styles yet. Tap the heart on any style to keep it here."
                 : "No styles match. Try another word or choose All."}

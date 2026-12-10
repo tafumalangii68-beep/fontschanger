@@ -10,9 +10,8 @@ import { fontPages } from "@/data/font-pages";
 import { FONT_STYLES } from "@/lib/fonts";
 import { buildMetadata, webPageJsonLd } from "@/lib/seo";
 
-const count = FONT_STYLES.length;
 const title = "All Fancy Font Styles to Copy and Paste";
-const description = `Browse all ${count} fancy font styles in one place: cursive, bold, aesthetic, fancy, small, glitch and upside down. Search, save favorites and copy with one click.`;
+const description = `Browse every fancy font style in one place: cursive, bold, aesthetic, fancy, small, glitch and upside down. Search, save favorites and copy with one click.`;
 
 export const metadata = buildMetadata({ title, description, path: "/fonts" });
 
@@ -30,7 +29,7 @@ export default function FontsIndexPage() {
           { name: "Font Styles", path: "/fonts" },
         ]}
         title="Explore All Fancy Font Styles"
-        intro={`Browse ${count} stylish font styles and find the perfect look for your text. Copy with one click and use it anywhere.`}
+        intro={`Browse stylish font styles and find the perfect look for your text. Copy with one click and use it anywhere.`}
         illustration={<Artwork art={ART.fontStyles} sizes="(min-width: 1024px) 336px, 288px" />}
         illustrationClassName="w-72 lg:w-[21rem]"
       />

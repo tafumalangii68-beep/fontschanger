@@ -161,6 +161,18 @@ export const bubbles = enclosed(0x24b6, 0x24d0, "⓪", 0x2460);
 export const vaporwave = fullwidth;
 const asian = lookup("卂乃匚ᗪ乇千Ꮆ卄丨ﾌҜㄥ爪几ㄖ卩Ɋ尺丂ㄒㄩᐯ山乂ㄚ乙");
 
+/**
+ * Regional indicator letters (🇦 🇧 …). A zero width space goes between them,
+ * otherwise two letters in a row would join into a country flag.
+ */
+const regional: Transform = (t) =>
+  Array.from(t)
+    .map((ch) => {
+      const c = ch.toUpperCase().charCodeAt(0);
+      return c >= 65 && c <= 90 ? cp(0x1f1e6 + c - 65) + "​" : ch;
+    })
+    .join("");
+
 type StyleDef = [name: string, categories: string, transform: Transform];
 
 const DEFS: StyleDef[] = [
@@ -195,6 +207,14 @@ const DEFS: StyleDef[] = [
   ["Faux Cyrillic", "fancy", lookup("ДБҀↁЄFБНІЈЌLМИФРQЯЅГЦVЩЖЧZ")],
   ["Dotted", "fancy", lookup("äḅċḋëḟġḧïjḳḷṁṅöṗqṛṡẗüṿẅẍÿż", "ÄḄĊḊЁḞĠḦЇJḲḶṀṄÖṖQṚṠṪÜṾẄẌŸŻ")],
   ["Currency", "fancy", lookup("₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ₴₮ɄV₩ӾɎⱫ")],
+  ["Canadian Style", "popular fancy", lookup("ᗩᗷᑕᗪᗴᖴǤᕼIᒍᛕᒪᗰᑎOᑭᑫᖇՏTᑌᐯᗯ᙭Yᘔ")],
+  ["Runic Style", "fancy", lookup("ᚨᛒᚲᛞᛖᚠᚷᚺᛁᛃᚲᛚᛗᚾᛟᛈᛩᚱᛋᛏᚢᚡᚹᛪᚤᛉ")],
+  ["Ethiopic Style", "aesthetic", lookup("ልጌርዕቿቻኗዘጎጋጕረጠክዐየዒዪነፕሁሀሠሸሃጊ")],
+  ["Hooked", "aesthetic", lookup("ąɓçɖɛʄɠɧıʝƙɭɱŋơ℘զཞʂɬųѵῳҳყʑ")],
+  ["Armenian Style", "aesthetic", lookup("ąҍçժҽƒցհìʝҟӀʍղօքզɾʂէմѵա×վՀ")],
+  ["Accented", "aesthetic", lookup("áƀćďéƒǵȟíǰǩĺḿńőṕɋŕśťúʋẃẍýź", "ÁɃĆĎÉƑǴȞÍJǨĹḾŃŐṔɊŔŚŤÚVẂẌÝŹ")],
+  ["Squiggle", "aesthetic", lookup("ꪖ᥇ᥴᦔꫀᠻᧁꫝ꠸꠹ᛕꪶꪑꪀꪮρꪇ᥅ᦓꪻꪊꪜ᭙᥊ꪗƺ")],
+  ["Regional Letters", "fancy enclosed", regional],
   ["Asian Wings", "aesthetic decorated", wrap("꧁ ", " ꧂", asian)],
   ["Vaporwave Brackets", "aesthetic decorated", wrap("【 ", " 】", fullwidth)],
   ["Flowers", "aesthetic decorated", wrap("✿ ", " ✿", script)],
@@ -206,6 +226,17 @@ const DEFS: StyleDef[] = [
   ["Crown", "fancy decorated", wrap("♛ ", " ♛", boldItalic)],
   ["Waves", "fancy decorated", wrap("˜”*°•.˜”*°• ", " •°*”˜.•°*”˜", boldScript)],
   ["Corner Brackets", "fancy decorated", wrap("『 ", " 』", sansBold)],
+  ["Butterfly", "aesthetic decorated", wrap("Ƹ̵̡Ӝ̵̨̄Ʒ ", " Ƹ̵̡Ӝ̵̨̄Ʒ", script)],
+  ["Moon and Stars", "aesthetic decorated", wrap("☾ ", " ⋆｡˚", sansItalic)],
+  ["Kawaii", "aesthetic decorated", wrap("(っ◔◡◔)っ ♥ ", " ♥")],
+  ["Quote Brackets", "aesthetic decorated", wrap("「 ", " 」", smallCaps)],
+  ["Fire", "popular fancy decorated", wrap("🔥 ", " 🔥", sansBold)],
+  ["Lightning", "fancy decorated", wrap("ϟ ", " ϟ", boldFraktur)],
+  ["Arrows", "fancy decorated", wrap("➵ ", " ➵", boldItalic)],
+  ["Skulls", "fancy decorated", wrap("☠ ", " ☠", fraktur)],
+  ["Swords", "fancy decorated", wrap("⚔ ", " ⚔", doubleStruck)],
+  ["Dots Between", "aesthetic decorated", joinWith("•")],
+  ["Sparkle Between", "aesthetic decorated", joinWith("✧")],
   ["Strikethrough", "lines", combining("̶")],
   ["Underline", "lines", combining("̲")],
   ["Double Underline", "lines", combining("̳")],
@@ -213,6 +244,9 @@ const DEFS: StyleDef[] = [
   ["Slashed", "lines", combining("̸")],
   ["Wavy Underline", "lines", combining("̰")],
   ["Crossed Out", "lines", combining("̽")],
+  ["Dot Below", "lines", combining("̣")],
+  ["Tilde Above", "lines", combining("̃")],
+  ["Arrow Below", "lines", combining("͢")],
   ["Light Glitch", "glitch", glitch(2)],
   ["Glitch", "glitch", glitch(4)],
   ["Heavy Glitch", "glitch", glitch(9)],

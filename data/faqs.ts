@@ -88,7 +88,7 @@ export const generalFaqs: Faq[] = [
 ];
 
 /** Opening questions for the FAQ page, ahead of the usage and general lists. */
-export const introFaqs = (styleCount: number): Faq[] => [
+export const introFaqs: Faq[] = [
   {
     question: "What is Fonts Changer?",
     answer:
@@ -115,6 +115,6 @@ export const introFaqs = (styleCount: number): Faq[] => [
   },
   {
     question: "How many font styles are available?",
-    answer: `There are currently ${styleCount} styles, grouped into cursive, bold, aesthetic, fancy, small, line, glitch and upside-down categories. The Text Decorator adds dozens of symbol frames on top of those.`,
+    answer: `There are many font styles, grouped into cursive, bold, aesthetic, fancy, small, line, glitch and upside-down categories. The Text Decorator adds dozens of symbol frames on top of those.`,
   },
 ];

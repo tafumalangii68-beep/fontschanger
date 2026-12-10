@@ -133,7 +133,7 @@ export default async function FontCategoryPage({ params }: { params: Promise<Par
           <Link href="/" className="text-accent-strong underline underline-offset-2">
             full Fonts Changer generator
           </Link>{" "}
-          with all {FONT_STYLES.length} styles, or browse every{" "}
+          with every font style, or browse every{" "}
           <Link href="/fonts" className="text-accent-strong underline underline-offset-2">
             font style category
           </Link>

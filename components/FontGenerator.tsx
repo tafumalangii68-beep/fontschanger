@@ -318,7 +318,7 @@ export default function FontGenerator({
 
         <p className="mb-4 text-sm text-muted">
           {visible.length > 0
-            ? `${visible.length} ${filter === "all" ? "" : CATEGORY_LABELS[filter].toLowerCase() + " "}styles · tap a preview or Copy`
+            ? `${filter === "all" ? "Font" : CATEGORY_LABELS[filter]} styles · tap a preview or Copy`
             : emptyMessage}
         </p>
 
@@ -353,7 +353,7 @@ export default function FontGenerator({
               className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-bold text-ink shadow-sm transition-colors hover:border-accent hover:bg-accent-soft"
             >
               <LayoutGrid className="size-4 text-accent dark:text-accent-strong" aria-hidden="true" />
-              Show all {visible.length} styles
+              Show all font styles
             </button>
           </div>
         )}

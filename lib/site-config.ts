@@ -11,7 +11,7 @@ export const siteConfig = {
   author: "Ali Khan",
   tagline: "Change your text into fancy fonts you can copy and paste",
   description:
-    "Fonts Changer turns plain text into 50+ fancy Unicode font styles (cursive, bold, aesthetic, small text and more) that you can copy and paste into Instagram, TikTok, WhatsApp, Discord and other apps.",
+    "Fonts Changer turns plain text into fancy Unicode font styles (cursive, bold, aesthetic, small text and more) that you can copy and paste into Instagram, TikTok, WhatsApp, Discord and other apps.",
   language: "en",
   locale: "en_US",
   /**

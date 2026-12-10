@@ -4,10 +4,8 @@ import Image from "next/image";
 import InfoPage from "@/components/InfoPage";
 import Artwork from "@/components/Artwork";
 import { ART } from "@/lib/art";
-import { FONT_STYLES } from "@/lib/fonts";
 import { buildMetadata } from "@/lib/seo";
 
-const count = FONT_STYLES.length;
 const title = "About Fonts Changer";
 const description =
   "Learn what Fonts Changer is, why we built it, how the text generator works in your browser and what makes it different.";
@@ -16,7 +14,7 @@ const description =
 export const metadata = buildMetadata({ title: "About Us", description, path: "/about" });
 
 const different = [
-  `${count} stylish font styles`,
+  "A big collection of stylish font styles",
   "Works instantly in your browser",
   "No account or sign-up required",
   "100% free to use",

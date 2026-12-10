@@ -17,7 +17,7 @@ export const fontPages: FontPage[] = [
     name: "Instagram Fonts",
     metaTitle: "Instagram Fonts: IG Font Generator to Copy and Paste",
     metaDescription:
-      "Free Instagram fonts generator: type once, see 50+ IG fonts and copy one for your bio, name and captions. Cursive, bold, aesthetic and more. No sign-up.",
+      "Free Instagram fonts generator: type once, see every IG font and copy one for your bio, name and captions. Cursive, bold, aesthetic and more. No sign-up.",
     h1: "Instagram Fonts for Your Bio, Name and Captions",
     intro:
       "Instagram does not let you pick a font for your bio or captions. You can still stand out by pasting text made from special Unicode characters. Type below, then copy a style.",

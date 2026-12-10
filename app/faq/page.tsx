@@ -7,7 +7,6 @@ import PageHero from "@/components/PageHero";
 import Artwork from "@/components/Artwork";
 import { ART } from "@/lib/art";
 import { generalFaqs, homeFaqs, introFaqs } from "@/data/faqs";
-import { FONT_STYLES } from "@/lib/fonts";
 import { buildMetadata, faqJsonLd, webPageJsonLd } from "@/lib/seo";
 
 const title = "Frequently Asked Questions";
@@ -19,7 +18,7 @@ export const metadata = buildMetadata({ title, description, path });
 
 // The intro list already covers "is it free" and "do you store my text", so skip those duplicates.
 const SKIP = new Set(["Is Fonts Changer free?", "Do you see or store the text I type?"]);
-const faqs = [...introFaqs(FONT_STYLES.length), ...homeFaqs.filter((f) => !SKIP.has(f.question)), ...generalFaqs];
+const faqs = [...introFaqs, ...homeFaqs.filter((f) => !SKIP.has(f.question)), ...generalFaqs];
 
 export default function FaqPage() {
   return (
