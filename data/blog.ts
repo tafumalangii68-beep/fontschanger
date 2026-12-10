@@ -4,6 +4,7 @@
 import type { StaticImageData } from "next/image";
 import aestheticCover from "@/public/images/blog/aesthetic-cover.webp";
 import coupleCover from "@/public/images/blog/couple-cover.webp";
+import freeFireCover from "@/public/images/blog/freefire-cover.webp";
 import fancyFontsCover from "@/public/images/blog/fancy-fonts-cover.webp";
 import gamingCover from "@/public/images/blog/gaming-cover.webp";
 import guideCover from "@/public/images/blog/guide-cover.webp";
@@ -35,6 +36,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: "2026-12-11",
     readingMinutes: 6,
     tags: ["Free Fire", "How to"],
+    cover: freeFireCover,
+    coverAlt:
+      "A phone showing a game profile with a glowing pencil edit icon next to an empty name bar, surrounded by a gold crown, a skull, a crossed-swords shield and blue diamonds",
+    shareImage: "/images/blog/freefire-og.jpg",
   },
   {
     slug: "cute-couple-names-matching-bios-instagram",

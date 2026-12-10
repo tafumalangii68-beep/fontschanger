@@ -155,7 +155,7 @@ export const fontPages: FontPage[] = [
           "Script capitals are designed with large swashes. They take up more width, which is normal for this style.",
       },
     ],
-    related: ["bold-text", "instagram-fonts", "aesthetic-fonts"],
+    related: ["bold-text", "italic-text", "instagram-fonts", "aesthetic-fonts"],
     guide: { label: "aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
   },
   {
@@ -226,7 +226,7 @@ export const fontPages: FontPage[] = [
           "On your own website, use the HTML strong element or CSS for bold instead. Styled Unicode letters are not read as the normal word by search engines or assistive technology.",
       },
     ],
-    related: ["instagram-fonts", "cursive-fonts", "glitch-text"],
+    related: ["instagram-fonts", "cursive-fonts", "italic-text", "glitch-text"],
     guide: { label: "cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
   },
   {
@@ -904,7 +904,7 @@ export const fontPages: FontPage[] = [
     name: "Underline Text",
     metaTitle: "Underline Text Generator: Copy and Paste Underlined Text",
     metaDescription:
-      "Free underline text generator: add a line under your text (u̲n̲d̲e̲r̲l̲i̲n̲e̲) to copy and paste into WhatsApp, Instagram, Facebook and bios with no underline button.",
+      "Free underline text generator: add a line under your text (u̲n̲d̲e̲r̲l̲i̲n̲e̲) and paste it into WhatsApp, Instagram and Facebook, which have no underline button.",
     h1: "Underline Text Generator",
     intro:
       "Type your text and copy it with a line underneath, a double line, a wavy line or a line on top. Paste it anywhere, even in apps with no underline option.",

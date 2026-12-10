@@ -159,7 +159,10 @@ export const GAMING_SECTION: LandingSection = {
         { question: "Will friends still find me after a name change?", answer: "Friends you already have stay on your list, but people searching for your old name will not find you." },
       ],
       related: ["free-fire", "pubg-bgmi", "cod-valorant"],
-      seeAlso: [{ label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" }],
+      seeAlso: [
+        { label: "Discord fonts", href: "/social-media/discord" },
+        { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+      ],
     },
     {
       slug: "minecraft",
@@ -188,7 +191,10 @@ export const GAMING_SECTION: LandingSection = {
         { question: "Where does styled text work in Minecraft?", answer: "It depends on the server. Nicknames, books and signs sometimes accept it. Try it, and if you see boxes, the game font does not include those characters." },
       ],
       related: ["roblox", "fortnite", "free-fire"],
-      seeAlso: [{ label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" }],
+      seeAlso: [
+        { label: "Discord fonts", href: "/social-media/discord" },
+        { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+      ],
     },
     {
       slug: "cod-valorant",
@@ -217,7 +223,10 @@ export const GAMING_SECTION: LandingSection = {
         { question: "Can I use the same tag in COD and Valorant?", answer: "Yes, if both accept the characters you used. Keeping one tag across games helps friends find you." },
       ],
       related: ["pubg-bgmi", "free-fire", "fortnite"],
-      seeAlso: [{ label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" }],
+      seeAlso: [
+        { label: "Discord fonts", href: "/social-media/discord" },
+        { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+      ],
     },
   ],
 };

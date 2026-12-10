@@ -405,7 +405,7 @@ export default function GamingNamesPost() {
               { href: "/gaming-names/pubg-bgmi", label: "PUBG and BGMI names" },
               { href: "/gaming-names/free-fire", label: "Free Fire stylish names" },
               { href: "/gaming-names/fortnite", label: "Fortnite usernames" },
-              { href: "/names/attitude", label: "Attitude names" },
+              { href: "/blog/how-to-change-free-fire-name", label: "How to change your Free Fire name" },
               { href: "/blog/fonts-changer-guide", label: "Fonts Changer guide" },
               { href: "/blog", label: "All blog posts" },
             ].map((l) => (

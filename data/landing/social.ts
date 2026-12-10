@@ -89,9 +89,10 @@ export const SOCIAL_SECTION: LandingSection = {
         { question: "Can I change the text colour in WhatsApp?", answer: "No. WhatsApp chats have no text colour option, and copied text keeps the chat's normal colour. Coloured emoji are the only way to add colour." },
         { question: "Can the other person see my fancy text?", answer: "Yes, as long as their phone has a font for those characters. Bold, italic and cursive styles are the most widely supported." },
       ],
-      related: ["snapchat-telegram", "facebook", "linkedin"],
+      related: ["tiktok", "snapchat-telegram", "facebook", "linkedin"],
       seeAlso: [
         { label: "Bold text generator", href: "/fonts/bold-text" },
+        { label: "Italic text generator", href: "/fonts/italic-text" },
         { label: "Underline text for WhatsApp", href: "/fonts/underline-text" },
         { label: "How to format text in WhatsApp", href: "/blog/how-to-format-text-in-whatsapp" },
       ],
@@ -173,7 +174,7 @@ export const SOCIAL_SECTION: LandingSection = {
         { question: "Will a fancy channel name hurt search?", answer: "People usually search with normal letters, which do not match styled characters. Keep your channel name searchable and style your description instead." },
         { question: "Can I use fancy text in video titles?", answer: "Titles accept many Unicode characters, but styled words are harder to find in search. Use them sparingly." },
       ],
-      related: ["twitter-x", "facebook", "whatsapp"],
+      related: ["twitter-x", "facebook", "whatsapp", "tiktok"],
       seeAlso: [{ label: "Fancy text for YouTube", href: "/blog/fancy-text-for-youtube" }],
     },
     {
@@ -198,7 +199,7 @@ export const SOCIAL_SECTION: LandingSection = {
         { question: "Can I style my @handle?", answer: "No. Handles only accept letters, numbers and underscores. Style your display name instead." },
         { question: "Why did my post hit the limit sooner?", answer: "Many styled letters take more storage than normal letters, so they can count as two characters." },
       ],
-      related: ["youtube", "linkedin", "facebook"],
+      related: ["youtube", "linkedin", "facebook", "discord"],
       seeAlso: [{ label: "Fancy text for YouTube", href: "/blog/fancy-text-for-youtube" }],
     },
     {
@@ -228,7 +229,7 @@ export const SOCIAL_SECTION: LandingSection = {
         { question: "Why can't I style my Snapchat username?", answer: "Usernames only allow basic characters. Use styled text in your display name, which is what friends see." },
         { question: "How do I make bold text in Telegram?", answer: "Select the text in the message box, open the formatting menu and choose Bold. No copy and paste needed." },
       ],
-      related: ["whatsapp", "twitter-x", "facebook"],
+      related: ["whatsapp", "twitter-x", "facebook", "tiktok"],
     },
     {
       slug: "linkedin",
@@ -253,7 +254,10 @@ export const SOCIAL_SECTION: LandingSection = {
         { question: "Why does my bold text look different on another device?", answer: "Each device draws the characters with its own fonts, so the exact look can vary slightly." },
       ],
       related: ["twitter-x", "facebook", "whatsapp"],
-      seeAlso: [{ label: "Bold text generator", href: "/fonts/bold-text" }],
+      seeAlso: [
+        { label: "Bold text generator", href: "/fonts/bold-text" },
+        { label: "Italic text generator", href: "/fonts/italic-text" },
+      ],
     },
     {
       slug: "tiktok",

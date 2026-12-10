@@ -80,7 +80,7 @@ export const SYMBOLS_SECTION: LandingSection = {
         { question: "How do I copy a heart symbol?", answer: "Tap any heart on this page and it is copied straight away. Then long-press in your app and choose Paste." },
         { question: "Why does my heart show as a box?", answer: "The device you are viewing it on has no font that includes that heart. ♡ and ♥ are the safest choices because almost every device supports them." },
       ],
-      related: ["crowns", "butterflies-flowers", "kaomoji"],
+      related: ["crowns", "butterflies-flowers", "kaomoji", "music-symbols"],
       seeAlso: [
         { label: "Stylish names for girls", href: "/names/girls" },
         { label: "Aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
@@ -141,7 +141,7 @@ export const SYMBOLS_SECTION: LandingSection = {
         { question: "Is there a crown symbol that is not an emoji?", answer: "Yes. ♔ ♕ ♚ ♛ are text symbols, not emoji, so they stay the colour of your text." },
         { question: "How do I copy a crown symbol?", answer: "Tap any crown on this page and it is copied. Then paste it into your name, bio or message." },
       ],
-      related: ["hearts", "stars-arrows", "kaomoji"],
+      related: ["hearts", "stars-arrows", "kaomoji", "name-symbols"],
       seeAlso: [
         { label: "Royal names", href: "/names/royal" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
@@ -166,7 +166,7 @@ export const SYMBOLS_SECTION: LandingSection = {
         { question: "Why does ⭐ look different from ★?", answer: "⭐ is an emoji with colour; ★ is a text symbol that follows your text colour." },
         { question: "Which arrow is best for bios?", answer: "↳ and ➜ are popular because they are clear and widely supported." },
       ],
-      related: ["hearts", "crowns", "butterflies-flowers"],
+      related: ["hearts", "crowns", "butterflies-flowers", "music-symbols"],
       seeAlso: [{ label: "Aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" }],
     },
     {
@@ -258,7 +258,7 @@ export const SYMBOLS_SECTION: LandingSection = {
         { question: "Why does an emoji look different on my friend's phone?", answer: "Apple, Google, Samsung and others each draw their own emoji designs. The meaning is the same, but the picture changes between devices." },
         { question: "Why do I see a box instead of an emoji?", answer: "That device is too old to know the emoji. Newer emoji need an up-to-date phone or browser to show." },
       ],
-      related: ["hearts", "stars-arrows", "kaomoji"],
+      related: ["hearts", "stars-arrows", "kaomoji", "music-symbols"],
       seeAlso: [{ label: "Text decorator", href: "/text-decorator" }],
     },
     {
@@ -330,7 +330,10 @@ export const SYMBOLS_SECTION: LandingSection = {
         { question: "Which invisible character works best for a blank name?", answer: "Try the Hangul filler (U+3164) first; it is accepted most often. If the app rejects it, try the braille blank (U+2800)." },
       ],
       related: ["kaomoji", "hearts", "stars-arrows"],
-      seeAlso: [{ label: "How fancy text works", href: "/blog/how-fancy-font-generators-work" }],
+      seeAlso: [
+        { label: "How to change your Free Fire name", href: "/blog/how-to-change-free-fire-name" },
+        { label: "How fancy text works", href: "/blog/how-fancy-font-generators-work" },
+      ],
     },
     {
       slug: "name-symbols",
@@ -401,6 +404,7 @@ export const SYMBOLS_SECTION: LandingSection = {
       seeAlso: [
         { label: "Free Fire stylish names", href: "/gaming-names/free-fire" },
         { label: "PUBG / BGMI names", href: "/gaming-names/pubg-bgmi" },
+        { label: "How to change your Free Fire name", href: "/blog/how-to-change-free-fire-name" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
       ],
     },

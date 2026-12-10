@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight, CalendarDays, Clock, Gamepad2, Lightbulb, UserRound } from "lucide-react";
@@ -8,6 +9,9 @@ import { formatPostDate, getPost } from "@/data/blog";
 import { boldFraktur, boldScript, doubleStruck, smallCaps, superscript } from "@/lib/fonts";
 import { blogPostingJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import costArt from "@/public/images/blog/freefire-cost.webp";
+import stepsArt from "@/public/images/blog/freefire-steps.webp";
+import symbolsArt from "@/public/images/blog/freefire-symbols.webp";
 
 const SLUG = "how-to-change-free-fire-name";
 const post = getPost(SLUG);
@@ -22,6 +26,39 @@ export const metadata = post
       image: post.shareImage ? { url: post.shareImage, width: 1200, height: 630, alt: post.coverAlt ?? post.title } : undefined,
     })
   : {};
+
+/** An illustration inside the article, full width of the text column. */
+function Figure({
+  src,
+  alt,
+  priority,
+  caption,
+}: {
+  src: StaticImageData;
+  alt: string;
+  priority?: boolean;
+  caption?: React.ReactNode;
+}) {
+  return (
+    <figure className="not-prose my-7">
+      <Image
+        src={src}
+        alt={alt}
+        placeholder="blur"
+        priority={priority}
+        sizes="(min-width: 800px) 768px, 100vw"
+        // Never stretch a small image past its real size; it would look blurry.
+        style={{ maxWidth: src.width }}
+        className="mx-auto h-auto w-full rounded-[1.25rem] border border-line shadow-[var(--shadow-card)]"
+      />
+      {caption && (
+        <figcaption className="mt-2.5 text-center text-sm text-muted [&_a]:font-semibold [&_a]:text-accent-strong [&_a]:underline [&_a]:underline-offset-2">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 function Callout({ icon: Icon, title, children }: { icon: typeof Lightbulb; title: string; children: React.ReactNode }) {
   return (
@@ -106,6 +143,7 @@ export default function FreeFireNamePost() {
 
       <Container className="pt-6">
         <article className="prose-fc max-w-3xl">
+          {post.cover && <Figure src={post.cover} alt={post.coverAlt ?? ""} priority />}
           <p>
             Your nickname is the first thing other players see in the lobby, the kill feed and your guild list. A plain name
             is easy to forget. A name with a cool font and the right symbol, like ꧁༒ {boldFraktur("Shadow")} ༒꧂, gets
@@ -119,6 +157,15 @@ export default function FreeFireNamePost() {
           </Callout>
 
           <h2 id="how-to-change">How to change your Free Fire name, step by step</h2>
+          <Figure
+            src={stepsArt}
+            alt="Three phone screens showing the Free Fire name change steps: tap your profile, tap the pencil edit icon, then confirm with diamonds"
+            caption={
+              <>
+                Make your new name first with the <Link href="/gaming-names/free-fire">Free Fire name generator</Link>
+              </>
+            }
+          />
           <ol>
             <li>Open Free Fire and wait for the lobby to load.</li>
             <li>Tap your profile picture or banner in the top-left corner.</li>
@@ -133,6 +180,10 @@ export default function FreeFireNamePost() {
           </p>
 
           <h2 id="cost">How much does a name change cost?</h2>
+          <Figure
+            src={costArt}
+            alt="A gold Free Fire name change card with a pencil icon next to a pile of blue diamonds on a purple stand"
+          />
           <p>
             Without a card, a name change costs diamonds. At the time of writing, the price is usually around{" "}
             <strong>390 diamonds</strong>, but Garena can change it, so check the price on the confirm screen before you
@@ -204,6 +255,16 @@ export default function FreeFireNamePost() {
           </p>
 
           <h2 id="symbols">Best symbols for Free Fire names</h2>
+          <Figure
+            src={symbolsArt}
+            alt="Three glass trays of symbols for Free Fire names: gold wing frames, a skull with crossed swords, lightning and a star, and gold and silver crowns"
+            caption={
+              <>
+                Copy <Link href="/symbols/name-symbols">name symbols ꧁꧂</Link> and{" "}
+                <Link href="/symbols/crowns">crown symbols ♛</Link>
+              </>
+            }
+          />
           <ul>
             <li>
               Frames: ꧁ ꧂ ༺ ༻ 『 』. See all <Link href="/symbols/name-symbols">name symbols</Link>.

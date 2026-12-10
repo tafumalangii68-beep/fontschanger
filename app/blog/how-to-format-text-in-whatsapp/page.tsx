@@ -302,9 +302,9 @@ export default function WhatsAppFormattingPost() {
           </h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {[
-              { href: "/social-media/whatsapp", label: "WhatsApp stylish text" },
-              { href: "/blog/fancy-text-for-youtube", label: "Fancy text for YouTube" },
-              { href: "/blog/cool-fonts-for-gaming-names", label: "Cool fonts for gaming names" },
+              { href: "/social-media/whatsapp", label: "WhatsApp fonts" },
+              { href: "/fonts/italic-text", label: "Italic text generator" },
+              { href: "/fonts/underline-text", label: "Underline text generator" },
               { href: "/blog/aesthetic-fonts-for-names-bios-captions", label: "Aesthetic fonts for names and bios" },
               { href: "/blog/how-fancy-font-generators-work", label: "How fancy font generators work" },
               { href: "/blog", label: "All blog posts" },
