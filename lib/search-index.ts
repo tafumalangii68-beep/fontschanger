@@ -6,6 +6,23 @@ import { TEXT_TOOLS, TEXT_TOOLS_BASE } from "@/data/text-tools";
 import { FONT_STYLES } from "@/lib/fonts";
 import { EXPLORE_GROUPS, FONT_LINKS, TEXT_TOOL_LINKS } from "@/lib/navigation";
 
+/** Styles whose best page is not their first category page. */
+const STYLE_PAGES: Record<string, string> = {
+  fire: "/",
+  swords: "/",
+  arrows: "/",
+  "canadian-style": "/",
+  "regional-letters": "/",
+  butterfly: "/fonts/aesthetic-fonts",
+  "moon-and-stars": "/fonts/aesthetic-fonts",
+  kawaii: "/fonts/aesthetic-fonts",
+  "sparkle-between": "/fonts/aesthetic-fonts",
+  "dots-between": "/fonts/aesthetic-fonts",
+  "quote-brackets": "/fonts/aesthetic-fonts",
+  "dot-below": "/fonts/strikethrough-text",
+  "tilde-above": "/fonts/strikethrough-text",
+};
+
 const PAGES: SearchItem[] = [
   { title: "Font Generator", href: "/", group: "Tool", keywords: "fancy text home generate fonts copy paste" },
   { title: "All Font Styles", href: "/fonts", group: "Page", keywords: "styles categories browse" },
@@ -36,10 +53,12 @@ export function getSearchIndex(): SearchItem[] {
   }
   for (const p of BLOG_POSTS) items.push({ title: p.title, href: `/blog/${p.slug}`, group: "Blog", keywords: p.tags.join(" ") });
 
-  // Each font style points to the category page that features it.
+  // Each font style points to the page that features it: a page that lists it first,
+  // a hand-picked page from STYLE_PAGES, or else the first page of its category.
   for (const s of FONT_STYLES) {
-    const page = fontPages.find((p) => s.categories.includes(p.category));
-    items.push({ title: s.name, href: page ? `/fonts/${page.slug}` : "/fonts", group: "Font style", keywords: s.categories.join(" ") });
+    const page = fontPages.find((p) => p.featured?.includes(s.id)) ?? fontPages.find((p) => s.categories.includes(p.category));
+    const href = STYLE_PAGES[s.id] ?? (page ? `/fonts/${page.slug}` : "/fonts");
+    items.push({ title: s.name, href, group: "Font style", keywords: `${s.name.toLowerCase()} font text generator ${s.categories.join(" ")}` });
   }
 
   // Drop duplicates (same title and link).

@@ -115,6 +115,6 @@ export const introFaqs: Faq[] = [
   },
   {
     question: "How many font styles are available?",
-    answer: `There are many font styles, grouped into cursive, bold, aesthetic, fancy, small, line, glitch and upside-down categories. The Text Decorator adds dozens of symbol frames on top of those.`,
+    answer: `There are many font styles, and new ones are added over time. They are grouped into cursive, bold, aesthetic, fancy, decorated, enclosed, small, line, glitch and upside-down categories. The Text Decorator adds dozens of symbol frames on top of those.`,
   },
 ];

@@ -279,6 +279,17 @@ export const fontPages: FontPage[] = [
           "Short captions for photos with a calm or vintage feel.",
         ],
       },
+      {
+        heading: "More aesthetic styles to try",
+        paragraphs: ["Beyond cursive and wide text, these styles add a soft, cute or dreamy touch:"],
+        list: [
+          "Butterfly: cursive letters between two text butterflies, Ƹ̵̡Ӝ̵̨̄Ʒ 𝓁𝓊𝓃𝒶 Ƹ̵̡Ӝ̵̨̄Ʒ.",
+          "Moon and Stars: soft italic with a moon, ☾ 𝘥𝘳𝘦𝘢𝘮 ⋆｡˚.",
+          "Kawaii: a cute hug face before your text, (っ◔◡◔)っ ♥ hi ♥.",
+          "Sparkle Between: a tiny sparkle between letters, l✧u✧n✧a.",
+          "Hooked and Accented: Latin letters with hooks and accents, like ɭųŋą and ĺúńá.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -520,6 +531,15 @@ export const fontPages: FontPage[] = [
           "WhatsApp chats use ~text~ and YouTube comments use -text- for strikethrough. Use those in chats, and this generator everywhere else.",
         ],
       },
+      {
+        heading: "More line styles",
+        paragraphs: ["The generator also has lighter line effects that use other combining marks:"],
+        list: [
+          "Dot Below: a small dot under each letter, ḍọṭ.",
+          "Tilde Above: a wavy mark over each letter, ñõẽ.",
+          "Arrow Below: a thin arrow under each letter, a͢r͢r͢o͢w͢.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -680,7 +700,7 @@ export const fontPages: FontPage[] = [
     intro:
       "Type your text and get it in gothic letters: sharp, dark and dramatic, like old manuscripts and metal band logos. The gothic styles are listed first, ready to copy.",
     category: "fancy",
-    featured: ["old-english-bold", "old-english", "stars", "sniper"],
+    featured: ["old-english-bold", "old-english", "skulls", "lightning", "runic-style", "stars", "sniper"],
     sample: "Dark Knight",
     examples: [
       { label: "Gamer tag", plain: "Shadow", styleId: "old-english-bold" },
@@ -707,7 +727,8 @@ export const fontPages: FontPage[] = [
         list: [
           "Use it for one or two words, like a name or title. Long gothic sentences are hard to read.",
           "Bold gothic stands out more on small phone screens than the thin version.",
-          "Pair it with a symbol such as ✠, ☠ or † for a darker feel.",
+          "Pair it with a symbol such as ✠, ☠ or † for a darker feel, or try the ready-made Skulls (☠ 𝔇𝔞𝔯𝔨 ☠) and Lightning (ϟ 𝕯𝖆𝖗𝖐 ϟ) styles.",
+          "For a Viking or fantasy look, try Runic Style (ᚱᚢᚾᛖ), built from old runic letters.",
           "Keep usernames and hashtags in plain letters so people can still find you.",
         ],
       },
@@ -909,7 +930,7 @@ export const fontPages: FontPage[] = [
     intro:
       "Type your text and copy it with a line underneath, a double line, a wavy line or a line on top. Paste it anywhere, even in apps with no underline option.",
     category: "lines",
-    featured: ["underline", "double-underline", "wavy-underline", "overline"],
+    featured: ["underline", "double-underline", "wavy-underline", "arrow-below", "dot-below", "overline"],
     sample: "underline",
     examples: [
       { label: "Heading", plain: "My links", styleId: "underline" },
