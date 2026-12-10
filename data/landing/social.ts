@@ -24,33 +24,69 @@ export const SOCIAL_SECTION: LandingSection = {
   pages: [
     {
       slug: "whatsapp",
-      name: "WhatsApp Stylish Text",
-      metaTitle: "WhatsApp Stylish Text: Bold, Italic and Fancy Fonts",
-      metaDescription: "Write bold, italic and strikethrough text in WhatsApp, and copy fancy fonts for your name, about and status. Simple steps with examples.",
-      h1: "WhatsApp Stylish Text and Fonts",
-      intro: "Use WhatsApp's own formatting for messages, or copy fancy text for your name, about line and status.",
+      name: "WhatsApp Fonts",
+      metaTitle: "WhatsApp Fonts: Stylish Text Generator to Copy and Paste",
+      metaDescription:
+        "Free WhatsApp font generator: copy stylish fonts for chats, your name, About and status, plus WhatsApp's own bold, italic, strikethrough and monospace codes.",
+      h1: "WhatsApp Font Generator: Stylish Text for Chats and Profile",
+      intro:
+        "Type your text and copy it in cursive, bold, small caps and 50+ other WhatsApp fonts. Paste it into chats, your name, your About line or a status.",
       tool: { type: "generator", sample: "Good morning", collection: "social" },
       sections: [
         {
-          heading: "WhatsApp's built-in formatting",
-          paragraphs: ["WhatsApp formats messages when you wrap words in these symbols. It only works in chats, not in your name or about."],
+          heading: "Two ways to change your font in WhatsApp",
+          paragraphs: [
+            "WhatsApp has no font menu for chats, but there are two ways to make your text look different:",
+          ],
+          list: [
+            "WhatsApp's own formatting codes, like *bold* and _italic_. They are quick, but only work in chat messages.",
+            "Stylish fonts from the generator above, like 𝓒𝓾𝓻𝓼𝓲𝓿𝓮 or ꜱᴍᴀʟʟ ᴄᴀᴘꜱ. They work in chats and also in your name, About and status.",
+          ],
+        },
+        {
+          heading: "WhatsApp's built-in formatting codes",
+          paragraphs: ["WhatsApp formats a message when you type these marks around your words. It only works in chats, not in your name or About."],
           list: [
             "*bold* gives bold text.",
             "_italic_ gives italic text.",
             "~strikethrough~ draws a line through text.",
             "```monospace``` (three backticks on each side) gives a typewriter look.",
+            "`inline code` (one backtick on each side) highlights a word.",
+            "Start a line with * or - for a bullet list, 1. for a numbered list, or > for a quote.",
           ],
         },
         {
-          heading: "Fancy text for your name, about and status",
+          heading: "Best WhatsApp fonts for chats and profiles",
+          paragraphs: [],
+          list: [
+            "Cursive: soft and stylish for your name and greetings, like 𝒢𝑜𝑜𝒹 𝓂𝑜𝓇𝓃𝒾𝓃𝑔.",
+            "Bold sans: strong and easy to read on small screens.",
+            "Small caps: neat and calm for your About line.",
+            "Underline: WhatsApp has no underline code, so copy u̲n̲d̲e̲r̲l̲i̲n̲e̲d̲ text from our underline generator.",
+            "Bubble letters: playful for birthday wishes and fun chats.",
+          ],
+        },
+        {
+          heading: "Stylish WhatsApp name and About",
+          id: "name-and-about",
           paragraphs: [
-            "Your WhatsApp name, about line and status do not support the symbols above, but they do accept Unicode characters. Copy a style from the generator and paste it in Settings, under your profile.",
+            "Open WhatsApp, tap Settings (or You), then tap your name or About. Paste a style from the generator and save. Your name can be up to 25 characters and your About up to 139, and some styled letters count as two.",
+            "Keep your name easy to recognise. Friends who have saved your number see their own contact name for you, but people who have not saved you see the name you set.",
+          ],
+        },
+        {
+          heading: "Fonts in WhatsApp status",
+          paragraphs: [
+            "For a text status, WhatsApp has its own fonts: tap the T button while writing to switch between them. To use a style that WhatsApp does not offer, copy it from the generator and paste it into the status text instead.",
             LIMITS,
           ],
         },
       ],
       faqs: [
+        { question: "How do I change the font in WhatsApp?", answer: "For one message, use formatting codes like *bold* or _italic_. For any other style, copy it from the WhatsApp font generator on this page and paste it into your chat, name, About or status." },
         { question: "Why don't the * and _ symbols work in my WhatsApp name?", answer: "That formatting only works in chat messages. For your name or about, paste styled Unicode text instead." },
+        { question: "Can I underline text in WhatsApp?", answer: "WhatsApp has no underline code. Copy underlined text from our underline text generator and paste it into your chat." },
+        { question: "Can I change the text colour in WhatsApp?", answer: "No. WhatsApp chats have no text colour option, and copied text keeps the chat's normal colour. Coloured emoji are the only way to add colour." },
         { question: "Can the other person see my fancy text?", answer: "Yes, as long as their phone has a font for those characters. Bold, italic and cursive styles are the most widely supported." },
       ],
       related: ["snapchat-telegram", "facebook", "linkedin"],

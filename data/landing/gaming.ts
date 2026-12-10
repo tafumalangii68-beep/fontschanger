@@ -68,6 +68,7 @@ export const GAMING_SECTION: LandingSection = {
       seeAlso: [
         { label: "Text Decorator", href: "/text-decorator" },
         { label: "Name symbols ꧁꧂ ༒ ࿐", href: "/symbols/name-symbols" },
+        { label: "How to change your Free Fire name", href: "/blog/how-to-change-free-fire-name" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
       ],
     },

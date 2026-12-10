@@ -28,6 +28,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-change-free-fire-name",
+    title: "How to Change Your Free Fire Name (and Make It Stylish)",
+    description:
+      "Step-by-step guide to changing your Free Fire name with a Name Change Card or diamonds, plus stylish name ideas, symbols and fixes when a name is rejected.",
+    published: "2026-12-11",
+    readingMinutes: 6,
+    tags: ["Free Fire", "How to"],
+  },
+  {
     slug: "cute-couple-names-matching-bios-instagram",
     title: "Cute Couple Names and Matching Bios for Instagram",
     description:

@@ -75,7 +75,7 @@ export const SOCIAL: NavGroup = {
   href: "/social-media",
   description: "Fonts for every app you post on",
   links: [
-    { label: "WhatsApp Stylish Text", href: "/social-media/whatsapp" },
+    { label: "WhatsApp Fonts", href: "/social-media/whatsapp" },
     { label: "Facebook Fonts & Bio", href: "/social-media/facebook" },
     { label: "YouTube Channel Fonts", href: "/social-media/youtube" },
     { label: "Twitter (X) Fonts", href: "/social-media/twitter-x" },
@@ -135,6 +135,7 @@ export const EXPLORE_GROUPS: NavGroup[] = [
       { label: "Kaomoji (Text Faces)", href: "/symbols/kaomoji" },
       { label: "Invisible Character (Blank Name)", href: "/symbols/invisible-character" },
       { label: "Name Symbols ꧁꧂", href: "/symbols/name-symbols" },
+      { label: "Music Symbols ♫", href: "/symbols/music-symbols" },
     ],
   },
   {
@@ -153,6 +154,7 @@ export const EXPLORE_GROUPS: NavGroup[] = [
       { label: "WhatsApp Bold, Italic & Strikethrough", href: "/blog/how-to-format-text-in-whatsapp" },
       { label: "Aesthetic Fonts for Names & Bios", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
       { label: "Cool Fonts for Gaming Names", href: "/blog/cool-fonts-for-gaming-names" },
+      { label: "How to Change Your Free Fire Name", href: "/blog/how-to-change-free-fire-name" },
       { label: "Fancy Text for YouTube", href: "/blog/fancy-text-for-youtube" },
     ],
   },
@@ -200,6 +202,7 @@ export const FONTS_MENU: MegaSection[] = [
       { label: "Heart Symbols", href: "/symbols/hearts" },
       { label: "Crown Symbols", href: "/symbols/crowns" },
       { label: "Name Symbols ꧁꧂", href: "/symbols/name-symbols" },
+      { label: "Music Symbols ♫", href: "/symbols/music-symbols" },
       { label: "Emoji Symbols", href: "/symbols/emoji-symbols" },
       { label: "Invisible Characters", href: "/symbols/invisible-character" },
       { label: "Blank Names", href: "/symbols/invisible-character#blank-names" },

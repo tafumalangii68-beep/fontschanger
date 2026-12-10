@@ -404,5 +404,78 @@ export const SYMBOLS_SECTION: LandingSection = {
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
       ],
     },
+    {
+      slug: "music-symbols",
+      name: "Music Symbols",
+      metaTitle: "Music Symbols Copy and Paste: ♪ ♫ ♬ 𝄞 🎵 Notes and More",
+      metaDescription:
+        "Copy and paste music symbols in one tap: music notes ♪ ♫ ♬ ♩, treble clef 𝄞, sharps and flats ♯ ♭, music emoji 🎵 🎧 and “now playing” bars for bios.",
+      h1: "Music Symbols to Copy and Paste",
+      intro:
+        "Tap any symbol to copy it. Music notes, clefs, instrument emoji and aesthetic “now playing” bars for bios, captions, playlists and song lyrics.",
+      tool: {
+        type: "symbols",
+        groups: [
+          {
+            title: "Music notes",
+            symbols: S([["♪", "Eighth note"], ["♫", "Beamed eighth notes"], ["♬", "Beamed sixteenth notes"], ["♩", "Quarter note"], ["𝅘𝅥𝅮", "Musical eighth note"], ["𝅗𝅥", "Half note"], ["𝅝", "Whole note"], ["♭", "Flat"], ["♮", "Natural"], ["♯", "Sharp"], ["𝄞", "Treble clef"], ["𝄢", "Bass clef"]]),
+          },
+          {
+            title: "Music emoji",
+            symbols: S([["🎵", "Musical note"], ["🎶", "Musical notes"], ["🎧", "Headphones"], ["🎤", "Microphone"], ["🎼", "Musical score"], ["🎸", "Guitar"], ["🎹", "Piano"], ["🎻", "Violin"], ["🎷", "Saxophone"], ["🎺", "Trumpet"], ["🥁", "Drum"], ["📻", "Radio"]]),
+          },
+          {
+            title: "Player buttons",
+            symbols: S([["▶", "Play"], ["❚❚", "Pause"], ["■", "Stop"], ["⏮", "Previous"], ["⏭", "Next"], ["⇆", "Shuffle"], ["↻", "Repeat"], ["◁", "Back"], ["▷", "Forward"], ["🔊", "Speaker loud"], ["🔉", "Speaker"], ["♡", "Like"]]),
+          },
+          {
+            title: "Now playing bars",
+            symbols: S([
+              ["▶ ●━━━━━━─────── 1:24 / 3:45", "Progress bar"],
+              ["⇆ ◁ ❚❚ ▷ ↻", "Player controls"],
+              ["0:42 ━━━━●────── 3:15", "Song timer"],
+              ["ılıılıılıılıılıılı", "Sound wave"],
+              ["♪ ♫ ♬ ♪ ♫ ♬", "Notes row"],
+              ["🎧 now playing ♪", "Now playing"],
+            ]),
+          },
+        ],
+      },
+      sections: [
+        {
+          heading: "Ideas for music symbols",
+          paragraphs: [],
+          list: [
+            "Put ♪ or 🎧 next to your name if you make or love music: ♪ Ayan ♪.",
+            "Add a “now playing” bar under a song quote in your bio or story.",
+            "Use ♫ at the start and end of lyrics in a caption.",
+            "Name a playlist with notes, like ♬ late night drives ♬.",
+          ],
+        },
+        {
+          heading: "Text music notes vs music emoji",
+          paragraphs: [
+            "♪ ♫ ♬ ♩ are text symbols. They follow your text colour and fit neatly between letters, so they work well in names and game tags. 🎵 🎶 🎧 are emoji: colourful, but their look changes between devices and some games do not accept them.",
+            "Musical symbols like 𝄞 and 𝅘𝅥𝅮 come from a special Unicode block for sheet music. Older phones may show them as boxes, so use ♪ and ♫ when it matters.",
+          ],
+        },
+        {
+          heading: "Where music symbols work",
+          paragraphs: [
+            "Instagram and TikTok bios, WhatsApp About and status, YouTube descriptions, Discord names and Spotify or YouTube Music playlist names all accept these symbols, because they are ordinary Unicode text.",
+          ],
+        },
+      ],
+      faqs: [
+        { question: "How do I type a music note symbol?", answer: "The easiest way is to tap one on this page to copy it. On a phone, the emoji keyboard has 🎵 and 🎶. On many Windows PCs, Alt+13 on the number pad types ♪ and Alt+14 types ♫." },
+        { question: "What is the difference between ♪ and ♫?", answer: "♪ is a single eighth note. ♫ is two eighth notes joined by a beam. Both are widely supported." },
+        { question: "Why does the treble clef show as a box?", answer: "𝄞 is in a less common part of Unicode, and some devices have no font for it. Use ♪ or ♫ instead if your friends see boxes." },
+      ],
+      related: ["hearts", "stars-arrows", "emoji-symbols"],
+      seeAlso: [
+        { label: "Aesthetic fonts", href: "/fonts/aesthetic-fonts" },
+        { label: "Instagram fonts", href: "/fonts/instagram-fonts" },
+      ],
+    },
   ],
 };
