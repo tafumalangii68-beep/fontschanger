@@ -56,7 +56,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "fonts-changer-guide",
-    title: "Fonts Changer Guide: How to Make Your Text Look Different Anywhere",
+    title: "Fonts Changer Guide: Make Your Text Look Different Anywhere",
     description:
       "A complete guide to Fonts Changer: change your text style, find fonts fast, save favourites, add symbols and bios, and paste styled text into any app.",
     published: "2026-12-04",
@@ -69,7 +69,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "fancy-text-for-youtube",
-    title: "Fancy Text for YouTube: Stylish Channel Names, Titles and Comments",
+    title: "Fancy Text for YouTube: Channel Names, Titles and Comments",
     description:
       "Where fancy text works on YouTube: channel names, descriptions, titles and comments. Ideas to copy, built-in comment formatting and what to keep plain.",
     published: "2026-11-30",
@@ -82,7 +82,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "cool-fonts-for-gaming-names",
-    title: "Cool Fonts for Gaming Names: Stylish Nicknames for PUBG, Free Fire and Fortnite",
+    title: "Cool Fonts for Gaming Names: PUBG, Free Fire and Fortnite",
     description:
       "Make a stylish gaming name with cool fonts and symbols. Name ideas to copy for PUBG, BGMI, Free Fire and Fortnite, plus fixes when a name won't work.",
     published: "2026-11-27",
@@ -121,7 +121,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "how-fancy-font-generators-work",
-    title: "How Do Fancy Font Generators Work? (Unicode Explained Simply)",
+    title: "How Fancy Font Generators Work (Unicode Explained Simply)",
     description:
       "Fancy text is not a font. Learn how generators swap letters for Unicode characters, why the style survives copy and paste, and why boxes appear.",
     published: "2026-11-15",

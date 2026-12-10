@@ -15,7 +15,7 @@ export const fontPages: FontPage[] = [
   {
     slug: "instagram-fonts",
     name: "Instagram Fonts",
-    metaTitle: "Instagram Fonts Generator: IG Fonts to Copy and Paste for Bio",
+    metaTitle: "Instagram Fonts: IG Font Generator to Copy and Paste",
     metaDescription:
       "Free Instagram fonts generator: type once, see 50+ IG fonts and copy one for your bio, name and captions. Cursive, bold, aesthetic and more. No sign-up.",
     h1: "Instagram Fonts for Your Bio, Name and Captions",
@@ -84,7 +84,7 @@ export const fontPages: FontPage[] = [
           "No. You can only paste styled characters into text fields. The rest of the app's interface always uses Instagram's own font.",
       },
     ],
-    related: ["bold-text", "cursive-fonts", "aesthetic-fonts"],
+    related: ["bold-text", "cursive-fonts", "aesthetic-fonts", "tiny-text", "outline-fonts"],
     guide: { label: "cute couple names and matching bios for Instagram", href: "/blog/cute-couple-names-matching-bios-instagram" },
   },
   {
@@ -226,7 +226,7 @@ export const fontPages: FontPage[] = [
           "On your own website, use the HTML strong element or CSS for bold instead. Styled Unicode letters are not read as the normal word by search engines or assistive technology.",
       },
     ],
-    related: ["instagram-fonts", "cursive-fonts", "italic-text", "glitch-text"],
+    related: ["instagram-fonts", "cursive-fonts", "italic-text", "double-struck", "strikethrough-text"],
     guide: { label: "cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
   },
   {
@@ -297,7 +297,7 @@ export const fontPages: FontPage[] = [
           "Symbols such as ✿ or ★ are drawn by your device's fonts. Some phones show them as colorful emoji and others as plain black symbols.",
       },
     ],
-    related: ["small-text", "instagram-fonts", "cursive-fonts"],
+    related: ["small-text", "tiny-text", "bubble-letters", "instagram-fonts", "cursive-fonts"],
     guide: { label: "aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
   },
   {
@@ -362,7 +362,7 @@ export const fontPages: FontPage[] = [
           "No. Plain text has no size. These are different characters that are drawn smaller, so they look small anywhere you paste them.",
       },
     ],
-    related: ["aesthetic-fonts", "upside-down-text", "instagram-fonts"],
+    related: ["tiny-text", "aesthetic-fonts", "upside-down-text", "instagram-fonts"],
     guide: { label: "aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
   },
   {
@@ -424,7 +424,7 @@ export const fontPages: FontPage[] = [
           "Copy your original words instead. Inside the generator, the plain text you typed is always kept, so you can switch to another style at any time.",
       },
     ],
-    related: ["upside-down-text", "bold-text", "aesthetic-fonts"],
+    related: ["upside-down-text", "gothic-fonts", "bold-text", "aesthetic-fonts"],
   },
   {
     slug: "upside-down-text",
@@ -479,7 +479,7 @@ export const fontPages: FontPage[] = [
         answer: "Yes. Digits are flipped using similar-looking characters, for example 7 becomes ㄥ and 6 becomes 9.",
       },
     ],
-    related: ["glitch-text", "small-text", "bold-text"],
+    related: ["glitch-text", "small-text", "strikethrough-text", "bold-text"],
   },
   {
     slug: "strikethrough-text",
@@ -580,7 +580,7 @@ export const fontPages: FontPage[] = [
         answer: "Blackletter is harder to read, especially bold. Keep it to a word or two.",
       },
     ],
-    related: ["bold-text", "cursive-fonts", "glitch-text"],
+    related: ["gothic-fonts", "bold-text", "cursive-fonts", "glitch-text"],
     guide: { label: "cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
   },
   {
@@ -626,7 +626,7 @@ export const fontPages: FontPage[] = [
         answer: "Yes. Type numbers and the Bubbles style converts digits as well.",
       },
     ],
-    related: ["aesthetic-fonts", "small-text", "upside-down-text"],
+    related: ["outline-fonts", "double-struck", "aesthetic-fonts", "small-text"],
   },
   {
     slug: "double-struck",
@@ -667,7 +667,7 @@ export const fontPages: FontPage[] = [
         answer: "Yes. Digits 0 to 9 have double struck versions too.",
       },
     ],
-    related: ["bold-text", "old-english-font", "bubble-letters"],
+    related: ["outline-fonts", "bold-text", "old-english-font", "bubble-letters"],
     guide: { label: "cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
   },
   {

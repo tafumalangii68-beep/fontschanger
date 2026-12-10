@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const title = "Contact Us";
 const description =
-  "Contact Fonts Changer with questions, bug reports, font style suggestions or privacy requests.";
+  "Contact the Fonts Changer team with questions, bug reports, new font style ideas or privacy requests. Send us a message using the form on this page.";
 
 export const metadata = buildMetadata({ title, description, path: "/contact" });
 

@@ -58,7 +58,7 @@ export const TEXT_TOOLS: TextToolPage[] = [
       { question: "Does the case converter change fancy fonts?", answer: "It changes normal letters only. Styled Unicode letters, such as bold or cursive text, have no separate capital version here, so they stay as they are." },
       { question: "Is my text saved?", answer: "No. The conversion happens in your browser, and the text is gone when you leave or reload the page." },
     ],
-    related: ["word-counter", "space-remover", "text-reverser"],
+    related: ["word-counter", "space-remover", "text-reverser", "text-repeater"],
   },
   {
     slug: "text-repeater",
@@ -163,7 +163,7 @@ export const TEXT_TOOLS: TextToolPage[] = [
     slug: "character-counter",
     kind: "characters",
     name: "Character Counter",
-    metaTitle: "Character Counter: Count Characters for Bios, Posts and Tweets",
+    metaTitle: "Character Counter: Count Characters for Bios and Posts",
     metaDescription:
       "Count characters with and without spaces as you type, and check your text against Instagram, TikTok, X and meta description limits. Free character counter.",
     h1: "Character Counter",
@@ -226,7 +226,7 @@ export const TEXT_TOOLS: TextToolPage[] = [
       { question: "Is there a word limit?", answer: "No fixed limit. Very long texts (over a few hundred thousand words) may make your browser slower." },
       { question: "Does it work in other languages?", answer: "Yes for languages that put spaces between words. Languages written without spaces, such as Chinese or Japanese, are not counted accurately." },
     ],
-    related: ["character-counter", "case-converter", "space-remover"],
+    related: ["character-counter", "case-converter", "space-remover", "random-text-generator"],
   },
   {
     slug: "random-text-generator",

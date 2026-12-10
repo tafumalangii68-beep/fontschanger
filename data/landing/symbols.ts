@@ -12,7 +12,7 @@ export const SYMBOLS_SECTION: LandingSection = {
   basePath: "/symbols",
   name: "Symbols & Characters",
   hubTitle: "Symbols to Copy and Paste",
-  hubMetaTitle: "Symbols Copy and Paste: Hearts, Crowns, Stars, Kaomoji and More",
+  hubMetaTitle: "Symbols Copy and Paste: Hearts, Crowns, Stars and More",
   hubDescription:
     "Copy and paste symbols for names, bios and chats: hearts, crowns, stars, arrows, butterflies, flowers, kaomoji text faces and invisible characters.",
   hubIntro: "Tap any symbol to copy it. Use them to decorate names, bios, captions and messages.",
@@ -151,7 +151,7 @@ export const SYMBOLS_SECTION: LandingSection = {
       slug: "stars-arrows",
       name: "Star & Arrow Symbols",
       metaTitle: "Star and Arrow Symbols Copy and Paste: ★ ✦ ➜ ⇢ and More",
-      metaDescription: "Copy star symbols ★ ☆ ✦ ✧ and arrow symbols ➜ ⇢ ↳ ➤ for bios, lists and names. Tap any symbol to copy it.",
+      metaDescription: "Copy and paste star symbols ★ ☆ ✦ ✧ ⋆ and arrow symbols ➜ ⇢ ↳ ➤ in one tap. Text stars, star emoji and arrows for bios, lists, names and captions.",
       h1: "Star and Arrow Symbols",
       intro: "Stars for decoration and arrows for bios and lists. Tap any symbol to copy it.",
       tool: {
@@ -188,7 +188,7 @@ export const SYMBOLS_SECTION: LandingSection = {
         { question: "Is there a butterfly that is not an emoji?", answer: "Unicode has no plain butterfly symbol, so people build one from letters and marks, like Ƹ̵̡Ӝ̵̨̄Ʒ. Some apps may display it unevenly." },
         { question: "Which flowers look the same on every phone?", answer: "Text flowers like ✿ ❀ ❁ follow your text colour and look more consistent than emoji flowers." },
       ],
-      related: ["hearts", "stars-arrows", "kaomoji"],
+      related: ["hearts", "stars-arrows", "kaomoji", "emoji-symbols"],
       seeAlso: [
         { label: "Aesthetic usernames", href: "/names/aesthetic-usernames" },
         { label: "Aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
@@ -214,7 +214,7 @@ export const SYMBOLS_SECTION: LandingSection = {
         { question: "Why do some kaomoji look broken?", answer: "They use characters from different alphabets. If your device or font is missing one, part of the face may show as a box." },
         { question: "How do I type the shrug?", answer: "Tap it above to copy ¯\\_(ツ)_/¯. In some chat apps the backslash disappears; add a second backslash if that happens." },
       ],
-      related: ["hearts", "stars-arrows", "invisible-character"],
+      related: ["hearts", "stars-arrows", "emoji-symbols", "invisible-character"],
     },
     {
       slug: "emoji-symbols",
@@ -264,7 +264,7 @@ export const SYMBOLS_SECTION: LandingSection = {
     {
       slug: "invisible-character",
       name: "Invisible Character (Blank Name)",
-      metaTitle: "Invisible Character Copy and Paste: Blank, Empty Text and Name",
+      metaTitle: "Invisible Character Copy and Paste (Blank Name, Empty Text)",
       metaDescription: "Copy an invisible character ( ㅤ ) in one tap for a blank name, empty message or invisible text. Hangul filler, braille blank and other empty characters.",
       h1: "Invisible Character Copy and Paste",
       intro: "Tap a button to copy an invisible character, also called an empty or blank character. Use it for a blank name, an empty message or extra spacing. The character itself has no visible shape.",

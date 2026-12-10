@@ -102,7 +102,7 @@ export const GAMING_SECTION: LandingSection = {
         { question: "Do the same names work in PUBG Mobile and BGMI?", answer: "The games are closely related, so most styles behave the same, but always check the preview in the game you are renaming in." },
         { question: "Can I use symbols in my clan name?", answer: "Often yes, but clan names can have their own length and character rules. Test the name before you confirm." },
       ],
-      related: ["free-fire", "cod-valorant", "fortnite"],
+      related: ["free-fire", "cod-valorant", "fortnite", "minecraft"],
       seeAlso: [
         { label: "Name symbols ꧁꧂ ༒ ࿐", href: "/symbols/name-symbols" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
@@ -158,7 +158,7 @@ export const GAMING_SECTION: LandingSection = {
         { question: "How often can I change my Fortnite name?", answer: "Epic only lets you change your display name after a waiting period. Check your Epic account settings for the current rule." },
         { question: "Will friends still find me after a name change?", answer: "Friends you already have stay on your list, but people searching for your old name will not find you." },
       ],
-      related: ["free-fire", "pubg-bgmi", "cod-valorant"],
+      related: ["free-fire", "pubg-bgmi", "roblox", "minecraft"],
       seeAlso: [
         { label: "Discord fonts", href: "/social-media/discord" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
@@ -222,7 +222,7 @@ export const GAMING_SECTION: LandingSection = {
         { question: "Why are my fancy letters replaced or rejected?", answer: "These games filter characters they do not support. Try a simpler style or plain letters with one symbol." },
         { question: "Can I use the same tag in COD and Valorant?", answer: "Yes, if both accept the characters you used. Keeping one tag across games helps friends find you." },
       ],
-      related: ["pubg-bgmi", "free-fire", "fortnite"],
+      related: ["pubg-bgmi", "free-fire", "fortnite", "roblox"],
       seeAlso: [
         { label: "Discord fonts", href: "/social-media/discord" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },

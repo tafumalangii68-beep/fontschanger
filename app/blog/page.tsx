@@ -10,7 +10,7 @@ import { ART } from "@/lib/art";
 import { buildMetadata, webPageJsonLd } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-config";
 
-const title = "Blog: Fancy Text, Fonts and Unicode Explained";
+const title = "Blog: Fancy Fonts and Unicode Explained";
 const description =
   "Guides from Fonts Changer about fancy text, copy-and-paste fonts and Unicode: how they work, where to use them and what to watch out for.";
 const path = "/blog";
@@ -57,7 +57,7 @@ export default function BlogIndexPage() {
                 {post.cover && (
                   <Image
                     src={post.cover}
-                    alt=""
+                    alt={post.coverAlt ?? ""}
                     placeholder="blur"
                     sizes="(min-width: 768px) 540px, 100vw"
                     className="mb-5 h-auto w-full rounded-xl"
