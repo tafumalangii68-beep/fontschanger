@@ -67,6 +67,7 @@ export const GAMING_SECTION: LandingSection = {
       related: ["pubg-bgmi", "cod-valorant", "fortnite"],
       seeAlso: [
         { label: "Text Decorator", href: "/text-decorator" },
+        { label: "Name symbols ꧁꧂ ༒ ࿐", href: "/symbols/name-symbols" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
       ],
     },
@@ -101,7 +102,10 @@ export const GAMING_SECTION: LandingSection = {
         { question: "Can I use symbols in my clan name?", answer: "Often yes, but clan names can have their own length and character rules. Test the name before you confirm." },
       ],
       related: ["free-fire", "cod-valorant", "fortnite"],
-      seeAlso: [{ label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" }],
+      seeAlso: [
+        { label: "Name symbols ꧁꧂ ༒ ࿐", href: "/symbols/name-symbols" },
+        { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+      ],
     },
     {
       slug: "roblox",

@@ -532,7 +532,7 @@ export const fontPages: FontPage[] = [
         answer: "No. The generator skips spaces, so words stay separated and easy to read.",
       },
     ],
-    related: ["glitch-text", "small-text", "bold-text"],
+    related: ["underline-text", "glitch-text", "bold-text"],
     guide: { label: "fancy text for YouTube comments, titles and channel names", href: "/blog/fancy-text-for-youtube" },
   },
   {
@@ -838,6 +838,125 @@ export const fontPages: FontPage[] = [
       },
     ],
     related: ["double-struck", "bubble-letters", "bold-text"],
+  },
+  {
+    slug: "italic-text",
+    name: "Italic Text",
+    metaTitle: "Italic Text Generator: Copy and Paste Italic Font",
+    metaDescription:
+      "Free italic text generator: turn words into 𝘪𝘵𝘢𝘭𝘪𝘤 letters you can copy and paste into Instagram, Facebook, X and bios that have no italic button.",
+    h1: "Italic Text Generator",
+    intro:
+      "Most apps have no italic button. Type below and copy slanted italic letters that keep their style wherever you paste them.",
+    category: "cursive",
+    featured: ["sans-italic", "italic", "bold-italic", "sans-bold-italic"],
+    sample: "italic text",
+    examples: [
+      { label: "Quote", plain: "less is more", styleId: "sans-italic" },
+      { label: "Book title", plain: "The Little Prince", styleId: "italic" },
+      { label: "Strong emphasis", plain: "do not miss this", styleId: "bold-italic" },
+    ],
+    sections: [
+      {
+        heading: "Four italic styles",
+        paragraphs: [],
+        list: [
+          "Sans italic (𝘪𝘵𝘢𝘭𝘪𝘤): clean and modern, the easiest to read.",
+          "Serif italic (𝑖𝑡𝑎𝑙𝑖𝑐): classic, like italics in a printed book.",
+          "Bold italic (𝒊𝒕𝒂𝒍𝒊𝒄): slanted and heavy for strong emphasis.",
+          "Sans bold italic (𝙞𝙩𝙖𝙡𝙞𝙘): bold, modern and eye-catching.",
+        ],
+      },
+      {
+        heading: "When to use italic text",
+        paragraphs: [],
+        list: [
+          "Quotes and song lyrics in a caption.",
+          "Titles of books, films and shows.",
+          "A soft emphasis on one word, when bold feels too loud.",
+          "A calm, elegant line in a bio.",
+        ],
+      },
+      {
+        heading: "Apps with their own italic",
+        paragraphs: [
+          "WhatsApp makes text italic when you put underscores around it, like _hello_. Discord and Telegram also have built-in italics. Use those in chats, and this generator for Instagram, Facebook, X, TikTok and LinkedIn, which have no italic option.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why does one letter look different in serif italic?",
+        answer:
+          "Unicode has no serif italic small h in the same block as the other letters, so the generator uses the Planck constant symbol ℎ, which looks almost the same.",
+      },
+      {
+        question: "Is italic text the same as cursive?",
+        answer:
+          "Not quite. Italic letters are slanted versions of normal letters. Cursive (script) letters are joined-up handwriting shapes. Try the cursive font generator for that look.",
+      },
+    ],
+    related: ["cursive-fonts", "bold-text", "underline-text"],
+    guide: { label: "how to format text in WhatsApp", href: "/blog/how-to-format-text-in-whatsapp" },
+  },
+  {
+    slug: "underline-text",
+    name: "Underline Text",
+    metaTitle: "Underline Text Generator: Copy and Paste Underlined Text",
+    metaDescription:
+      "Free underline text generator: add a line under your text (u̲n̲d̲e̲r̲l̲i̲n̲e̲) to copy and paste into WhatsApp, Instagram, Facebook and bios with no underline button.",
+    h1: "Underline Text Generator",
+    intro:
+      "Type your text and copy it with a line underneath, a double line, a wavy line or a line on top. Paste it anywhere, even in apps with no underline option.",
+    category: "lines",
+    featured: ["underline", "double-underline", "wavy-underline", "overline"],
+    sample: "underline",
+    examples: [
+      { label: "Heading", plain: "My links", styleId: "underline" },
+      { label: "Important", plain: "read this", styleId: "double-underline" },
+      { label: "Playful", plain: "so cute", styleId: "wavy-underline" },
+    ],
+    sections: [
+      {
+        heading: "How to underline text in WhatsApp",
+        paragraphs: [
+          "WhatsApp has bold, italic, strikethrough and monospace formatting, but no underline. To underline a word, type it in the generator above, copy the underlined version and paste it into your chat.",
+        ],
+      },
+      {
+        heading: "How underline text works",
+        paragraphs: [
+          "Unicode has combining marks that draw on the character before them. The underline style adds a low line (U+0332) after every letter, so a line appears under the whole word. Double, wavy and overline styles use other combining marks.",
+          "Because the line is part of the text, it stays when you copy and paste.",
+        ],
+      },
+      {
+        heading: "Where to use underlined text",
+        paragraphs: [],
+        list: [
+          "A heading in a bio, like a̲b̲o̲u̲t̲ m̲e̲.",
+          "The most important words in a long caption or message.",
+          "A label in a plain-text list or note.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why is the underline broken between letters?",
+        answer:
+          "Each letter gets its own short line. Some fonts leave small gaps between them, so the line can look dashed on some phones.",
+      },
+      {
+        question: "Can I underline text on Instagram?",
+        answer: "Instagram has no underline button, but you can paste underlined text from this generator into your bio, captions and comments.",
+      },
+      {
+        question: "Which apps have a real underline option?",
+        answer: "Discord (__text__) and Telegram (Format menu) have built-in underline. WhatsApp, Instagram, Facebook and TikTok do not.",
+      },
+    ],
+    related: ["strikethrough-text", "italic-text", "bold-text"],
+    guide: { label: "how to format text in WhatsApp", href: "/blog/how-to-format-text-in-whatsapp" },
   },
 ];
 

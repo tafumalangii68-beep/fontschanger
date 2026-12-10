@@ -81,6 +81,8 @@ export const SOCIAL: NavGroup = {
     { label: "Twitter (X) Fonts", href: "/social-media/twitter-x" },
     { label: "Snapchat & Telegram Fonts", href: "/social-media/snapchat-telegram" },
     { label: "LinkedIn Bold & Italic Text", href: "/social-media/linkedin" },
+    { label: "TikTok Fonts", href: "/social-media/tiktok" },
+    { label: "Discord Fonts", href: "/social-media/discord" },
   ],
 };
 
@@ -100,6 +102,8 @@ export const EXPLORE_GROUPS: NavGroup[] = [
       { label: "Double Struck Letters", href: "/fonts/double-struck" },
       { label: "Small Caps Generator", href: "/fonts/small-text" },
       { label: "Zalgo & Glitch Text", href: "/fonts/glitch-text" },
+      { label: "Italic Text Generator", href: "/fonts/italic-text" },
+      { label: "Underline Text Generator", href: "/fonts/underline-text" },
     ],
   },
   {
@@ -130,6 +134,7 @@ export const EXPLORE_GROUPS: NavGroup[] = [
       { label: "Butterfly & Flower Symbols", href: "/symbols/butterflies-flowers" },
       { label: "Kaomoji (Text Faces)", href: "/symbols/kaomoji" },
       { label: "Invisible Character (Blank Name)", href: "/symbols/invisible-character" },
+      { label: "Name Symbols ꧁꧂", href: "/symbols/name-symbols" },
     ],
   },
   {
@@ -164,6 +169,7 @@ export const FONTS_MENU: MegaSection[] = [
     icon: CaseSensitive,
     links: [
       { label: "Bold Text", href: "/fonts/bold-text" },
+      { label: "Italic Text", href: "/fonts/italic-text" },
       { label: "Cursive Fonts", href: "/fonts/cursive-fonts" },
       { label: "Old English Font", href: "/fonts/old-english-font" },
       { label: "Gothic Fonts", href: "/fonts/gothic-fonts" },
@@ -180,7 +186,8 @@ export const FONTS_MENU: MegaSection[] = [
       { label: "Instagram Fonts", href: "/fonts/instagram-fonts" },
       { label: "Facebook Fonts", href: "/social-media/facebook" },
       { label: "WhatsApp Fonts", href: "/social-media/whatsapp" },
-      { label: "TikTok Fonts", href: "/#tiktok" },
+      { label: "TikTok Fonts", href: "/social-media/tiktok" },
+      { label: "Discord Fonts", href: "/social-media/discord" },
       { label: "Snapchat Fonts", href: "/social-media/snapchat-telegram" },
       { label: "Bio Fonts", href: "/#bio-generator" },
     ],
@@ -192,6 +199,7 @@ export const FONTS_MENU: MegaSection[] = [
     links: [
       { label: "Heart Symbols", href: "/symbols/hearts" },
       { label: "Crown Symbols", href: "/symbols/crowns" },
+      { label: "Name Symbols ꧁꧂", href: "/symbols/name-symbols" },
       { label: "Emoji Symbols", href: "/symbols/emoji-symbols" },
       { label: "Invisible Characters", href: "/symbols/invisible-character" },
       { label: "Blank Names", href: "/symbols/invisible-character#blank-names" },
@@ -245,6 +253,8 @@ export const TEXT_TOOLS_MENU: { generators: MegaSection; utilities: MegaSection;
     links: [
       { label: "WhatsApp Bold Text", href: "/blog/how-to-format-text-in-whatsapp#bold" },
       { label: "WhatsApp Italic Text", href: "/blog/how-to-format-text-in-whatsapp#italic" },
+      { label: "Italic Text Generator", href: "/fonts/italic-text" },
+      { label: "Underline Text Generator", href: "/fonts/underline-text" },
       { label: "Superscript Text", href: "/fonts/tiny-text#superscript" },
       { label: "Small Caps Generator", href: "/fonts/small-text#small-caps" },
       { label: "Text Decorator", href: "/text-decorator" },

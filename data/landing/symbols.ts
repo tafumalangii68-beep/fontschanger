@@ -332,5 +332,77 @@ export const SYMBOLS_SECTION: LandingSection = {
       related: ["kaomoji", "hearts", "stars-arrows"],
       seeAlso: [{ label: "How fancy text works", href: "/blog/how-fancy-font-generators-work" }],
     },
+    {
+      slug: "name-symbols",
+      name: "Name Symbols ꧁꧂",
+      metaTitle: "Name Symbols Copy and Paste: ꧁꧂ ༒ ࿐ for Stylish Names",
+      metaDescription:
+        "Copy stylish name symbols like ꧁꧂ ༺༻ ༒ ࿐ ☬ 彡 for Free Fire, PUBG and Instagram names. Side decorations, gaming symbols and ready frames in one tap.",
+      h1: "Name Symbols to Copy and Paste ꧁꧂",
+      intro:
+        "The symbols behind stylish gaming and Instagram names. Tap to copy a side decoration, a gaming symbol or a ready-made frame, then put your name in the middle.",
+      tool: {
+        type: "symbols",
+        groups: [
+          {
+            title: "Side decorations",
+            symbols: S([["꧁", "Javanese left ornament"], ["꧂", "Javanese right ornament"], ["༺", "Tibetan left ornament"], ["༻", "Tibetan right ornament"], ["『", "White corner bracket left"], ["』", "White corner bracket right"], ["【", "Black lenticular left"], ["】", "Black lenticular right"], ["«", "Left guillemet"], ["»", "Right guillemet"], ["⫷", "Double left angle"], ["⫸", "Double right angle"]]),
+          },
+          {
+            title: "Popular name symbols",
+            symbols: S([["༒", "Tibetan mark"], ["࿐", "Tibetan swirl"], ["ꦿ", "Javanese sign"], ["☬", "Khanda"], ["彡", "Hair strokes"], ["乂", "Cross"], ["ツ", "Smile"], ["亗", "Pray"], ["♆", "Trident"], ["✿", "Flower"], ["★", "Star"], ["✰", "Shadowed star"]]),
+          },
+          {
+            title: "Gaming symbols",
+            symbols: S([["☠", "Skull and crossbones"], ["⚔", "Crossed swords"], ["✪", "Circled star"], ["⚡", "Lightning"], ["♛", "Queen crown"], ["♚", "King crown"], ["✞", "Cross"], ["☯", "Yin yang"], ["⚜", "Fleur-de-lis"], ["ᶜʳᵃᶻʸ", "Tiny crazy"], ["ᴳᵒᵈ", "Tiny God"], ["ᴾᴿᴼ", "Tiny PRO"]]),
+          },
+          {
+            title: "Ready frames (put your name in the middle)",
+            symbols: S([["꧁ ꧂", "Javanese frame"], ["꧁༒ ༒꧂", "Royal frame"], ["꧁☬ ☬꧂", "Khanda frame"], ["༺ ༻", "Tibetan frame"], ["★彡 彡★", "Star frame"], ["乂 乂", "Cross frame"], ["『 』", "Bracket frame"], ["࿐ ࿐", "Swirl frame"], ["☠ ☠", "Skull frame"], ["⚔ ⚔", "Sword frame"]]),
+          },
+        ],
+      },
+      sections: [
+        {
+          heading: "How to make a stylish name with symbols",
+          paragraphs: [],
+          list: [
+            "Copy a ready frame, such as ꧁༒ ༒꧂.",
+            "Paste it into the name box in your game or app.",
+            "Put the cursor in the space in the middle and type your name.",
+            "For an extra touch, style your name first in the font generator, then paste it inside the frame: ꧁༒ 𝓢𝓱𝓪𝓭𝓸𝔀 ༒꧂.",
+          ],
+        },
+        {
+          heading: "Name ideas to copy",
+          paragraphs: [],
+          list: ["꧁༒☬ Shadow ☬༒꧂", "★彡 Lucky 彡★", "乂 KillerX 乂", "『 Noor 』", "࿐ Ayan ࿐", "☠ Venom ☠", "ᴾᴿᴼ Ali ツ"],
+        },
+        {
+          heading: "Where do these symbols come from?",
+          paragraphs: [
+            "Most of them are letters and marks from real writing systems. ꧁ and ꧂ come from Javanese script, ༒ and ࿐ from Tibetan, and 彡 and 乂 from Chinese and Japanese characters. Players borrowed them because they look like wings, swirls and frames.",
+            "Because they come from less common scripts, a few of them can show as empty boxes on older phones or in some games. If that happens, choose a simpler symbol like ★ or ♛.",
+          ],
+        },
+        {
+          heading: "Name length limits",
+          paragraphs: [
+            "Game names are short. Free Fire and PUBG Mobile allow only a small number of characters, and each symbol uses up part of that limit. Keep frames simple and check the in-game preview before you pay for a name change.",
+          ],
+        },
+      ],
+      faqs: [
+        { question: "Do these symbols work in Free Fire and PUBG?", answer: "Many of them do, especially ꧁꧂, ༒, ☬ and 彡. Games update their rules, so always check the name preview before confirming." },
+        { question: "Why does a symbol show as a box?", answer: "That device or game has no font for the symbol. Try a more common symbol such as ★, ♛ or ✿." },
+        { question: "Can I use name symbols on Instagram?", answer: "Yes, in your Name field and bio. Your @username only accepts letters, numbers, dots and underscores, so symbols cannot go there." },
+      ],
+      related: ["crowns", "stars-arrows", "invisible-character"],
+      seeAlso: [
+        { label: "Free Fire stylish names", href: "/gaming-names/free-fire" },
+        { label: "PUBG / BGMI names", href: "/gaming-names/pubg-bgmi" },
+        { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+      ],
+    },
   ],
 };

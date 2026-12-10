@@ -56,6 +56,7 @@ export const SOCIAL_SECTION: LandingSection = {
       related: ["snapchat-telegram", "facebook", "linkedin"],
       seeAlso: [
         { label: "Bold text generator", href: "/fonts/bold-text" },
+        { label: "Underline text for WhatsApp", href: "/fonts/underline-text" },
         { label: "How to format text in WhatsApp", href: "/blog/how-to-format-text-in-whatsapp" },
       ],
     },
@@ -217,6 +218,117 @@ export const SOCIAL_SECTION: LandingSection = {
       ],
       related: ["twitter-x", "facebook", "whatsapp"],
       seeAlso: [{ label: "Bold text generator", href: "/fonts/bold-text" }],
+    },
+    {
+      slug: "tiktok",
+      name: "TikTok Fonts",
+      metaTitle: "TikTok Fonts: Copy and Paste Fonts for Your Bio and Name",
+      metaDescription:
+        "Free TikTok font generator: type once and copy stylish fonts for your TikTok bio, name, comments and captions. Cursive, bold, aesthetic and more.",
+      h1: "TikTok Font Generator",
+      intro:
+        "TikTok has no font option for your bio or name. Type below, copy a style and paste it into your profile, captions or comments.",
+      tool: { type: "generator", sample: "follow for more", collection: "social" },
+      sections: [
+        {
+          heading: "Where fancy fonts work on TikTok",
+          paragraphs: ["Styled letters are ordinary Unicode text, so TikTok shows them in most places you can type:"],
+          list: [
+            "Bio: the best place for a styled line. TikTok bios are limited to 80 characters.",
+            "Name: the bold name on your profile. This is not your @username.",
+            "Captions and comments: style one short hook line and keep the rest plain.",
+          ],
+        },
+        {
+          heading: "TikTok video text vs pasted fonts",
+          paragraphs: [
+            "When you add text on top of a video, TikTok offers its own fonts such as Classic, Typewriter and Neon. Those only exist inside the video editor. For your bio, name, captions and comments, paste styled text from this generator instead.",
+          ],
+        },
+        {
+          heading: "How to change your TikTok bio font",
+          paragraphs: [],
+          list: [
+            "Type your bio line in the generator above and copy a style.",
+            "In TikTok, open Profile and tap Edit profile.",
+            "Tap Bio (or Name), paste, and save.",
+          ],
+        },
+        {
+          heading: "Tips for TikTok profiles",
+          paragraphs: [],
+          list: [
+            "Styled letters and emoji can count as two characters, so a styled bio fills the 80 character limit faster. Check it with the character counter.",
+            "Keep your @username plain: it only accepts letters, numbers, underscores and periods.",
+            "Write hashtags in plain letters, or they will not link to the normal tag.",
+            LIMITS,
+          ],
+        },
+      ],
+      faqs: [
+        { question: "Can I change the font of my TikTok username?", answer: "No. The @username only accepts plain letters, numbers, underscores and periods. You can style your Name and bio instead." },
+        { question: "Why does my TikTok bio say it is too long?", answer: "Some styled letters and emoji count as two characters. Shorten the styled part or keep some words plain." },
+        { question: "Will fancy fonts show on every phone?", answer: "Most styles do. A few rare styles can show as boxes on older phones, so the bold, italic and cursive styles are the safest." },
+      ],
+      related: ["whatsapp", "snapchat-telegram", "youtube"],
+      seeAlso: [
+        { label: "Character counter", href: "/text-tools/character-counter" },
+        { label: "Aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
+      ],
+    },
+    {
+      slug: "discord",
+      name: "Discord Fonts",
+      metaTitle: "Discord Fonts: Stylish Text for Names, Bios and Messages",
+      metaDescription:
+        "Copy stylish Discord fonts for your display name, server nickname and About Me, and learn Discord's own bold, italic, underline and heading formatting.",
+      h1: "Discord Font Generator",
+      intro:
+        "Make your Discord name and About Me stand out with fancy text, and use Discord's built-in formatting for messages.",
+      tool: { type: "generator", sample: "gg everyone", collection: "gaming" },
+      sections: [
+        {
+          heading: "Where fancy text works on Discord",
+          paragraphs: [],
+          list: [
+            "Display name: the name people see in chats. It accepts styled letters and symbols.",
+            "Server nickname: a different name for each server, also styleable.",
+            "About Me: your profile bio, a good place for a styled line.",
+            "Messages and channel topics: styled text works, but built-in formatting is easier to read.",
+          ],
+        },
+        {
+          heading: "Discord's built-in text formatting",
+          paragraphs: ["In messages you can format text without copying anything. Type the marks around your words:"],
+          list: [
+            "**bold** for bold",
+            "*italic* for italic",
+            "__underline__ for underline",
+            "~~strikethrough~~ for crossed-out text",
+            "`code` for monospace text",
+            "||spoiler|| to hide text until clicked",
+            "# Heading at the start of a line for big text, and -# for small grey text",
+            "> at the start of a line for a quote",
+          ],
+        },
+        {
+          heading: "Username vs display name",
+          paragraphs: [
+            "Your Discord username is plain: lowercase letters, numbers, underscores and periods. Your display name and server nicknames are where fancy fonts go.",
+            "Some servers have rules about names that are hard to read or mention, so keep at least part of your name in plain letters.",
+          ],
+        },
+      ],
+      faqs: [
+        { question: "How do I change my font on Discord?", answer: "Discord has no font menu. Copy styled text from this page and paste it into your display name, nickname or About Me. In messages, use Discord's formatting marks like **bold**." },
+        { question: "Why can't people mention my fancy name?", answer: "Styled letters are different characters from normal ones, so typing @ and your name in plain letters may not find you. Mentions still work by picking you from the member list." },
+        { question: "How do I make big text on Discord?", answer: "Start a message line with # and a space for a big heading, ## for a smaller one, or ### for smaller still." },
+      ],
+      related: ["twitter-x", "youtube", "tiktok"],
+      seeAlso: [
+        { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "Gaming names", href: "/gaming-names" },
+      ],
     },
   ],
 };
