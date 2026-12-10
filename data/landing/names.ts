@@ -137,10 +137,10 @@ export const NAMES_SECTION: LandingSection = {
     {
       slug: "couple",
       name: "Couple Name Generator",
-      metaTitle: "Couple Name Generator: Stylish Couple Names with Hearts",
-      metaDescription: "Couple name generator: type two names and get stylish couple names joined with hearts and symbols. Copy for bios, statuses and games.",
-      h1: "Couple Name Generator",
-      intro: "Type two names and get them joined with hearts and symbols in different styles.",
+      metaTitle: "Couple Name Generator: Stylish Couple Name Maker with Hearts",
+      metaDescription: "Free stylish couple name maker: type two names and get cute couple names joined with hearts ♡ and symbols ∞. Copy for Instagram bios, statuses and games.",
+      h1: "Couple Name Generator: Stylish Couple Name Maker",
+      intro: "Type two names and get them joined with hearts and symbols in different styles. Copy your favourite for bios, statuses and matching profiles.",
       tool: { type: "names", recipeSet: "couple", examples: [], couple: true },
       sections: [
         { heading: "Ideas for couple names", paragraphs: [], list: ["Use both first names with ♡ in the middle.", "Try the infinity sign ∞ for a forever theme.", "Put your anniversary date after the names."] },
@@ -149,6 +149,7 @@ export const NAMES_SECTION: LandingSection = {
       faqs: [
         { question: "Does it save the names I type?", answer: "No. Everything runs in your browser and nothing is stored." },
         { question: "Can I swap the order of the names?", answer: "The results already show both orders, so you can pick the one you like." },
+        { question: "Can I use a couple name on Instagram?", answer: "Yes. Paste it into the Name field or your bio. Your @username only accepts plain letters, numbers, dots and underscores, so keep that part simple, like ali.and.sara." },
       ],
       related: ["girls", "boys", "royal"],
       seeAlso: [

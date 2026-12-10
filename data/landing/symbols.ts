@@ -29,10 +29,10 @@ export const SYMBOLS_SECTION: LandingSection = {
     {
       slug: "hearts",
       name: "Heart Symbols",
-      metaTitle: "Heart Symbols Copy and Paste: ♡ ♥ ❤ ❥ and More",
-      metaDescription: "Copy and paste heart symbols like ♡ ♥ ❤ ❥ ❣ and decorative hearts for names, bios and messages. Tap any heart to copy it.",
-      h1: "Heart Symbols to Copy and Paste",
-      intro: "Tap any heart to copy it. Plain text hearts, decorative hearts and heart combinations for names and bios.",
+      metaTitle: "Heart Symbol Copy and Paste ♡ ♥ ❤: Text Hearts and Emoji",
+      metaDescription: "Copy and paste heart symbols ♡ ♥ ❤ ❥ ❣ ღ in one tap: text hearts, heart emoji and cute heart combos for names, bios, captions and messages.",
+      h1: "Heart Symbol Copy and Paste",
+      intro: "Tap any heart to copy it. Text hearts like ♡ and ♥, colourful heart emoji, and ready-made heart combinations for names, bios and messages.",
       tool: {
         type: "symbols",
         groups: [
@@ -43,10 +43,42 @@ export const SYMBOLS_SECTION: LandingSection = {
       },
       sections: [
         { heading: "Using heart symbols", paragraphs: ["Put a heart on each side of a name, like ♡ Sara ♡, or use one at the end of a bio line. Text hearts (♡ ♥) look the same as your text colour; emoji hearts are coloured.", EMOJI_NOTE] },
+        {
+          heading: "Text hearts vs heart emoji",
+          paragraphs: [
+            "Text hearts such as ♡, ♥, ❥ and ღ are simple characters. They take the colour and size of the text around them, so they look neat in names, game tags and minimal bios.",
+            "Heart emoji such as ❤️, 💕 and 🫶 are small coloured pictures. They stand out more in captions and chats, but many games and username fields do not accept them.",
+          ],
+        },
+        {
+          heading: "Popular heart symbols and their names",
+          paragraphs: [],
+          list: [
+            "♡ White heart: an outline heart, soft and minimal.",
+            "♥ Black heart suit: the solid heart from playing cards.",
+            "❤ Heavy black heart: often shown as a red emoji ❤️.",
+            "❥ Rotated heavy heart bullet: a heart with a tail, nice before a name.",
+            "❣ Heart exclamation: a heart with a dot below it.",
+            "ღ Georgian letter “ghani”: not a heart in Unicode, but widely used as one because of its shape.",
+          ],
+        },
+        {
+          heading: "Heart ideas for names and bios",
+          paragraphs: ["Copy one of these and swap in your own words:"],
+          list: ["♡ Sara ♡", "❥ Ali", "ღ always smiling ღ", "♥︎ love you to the moon ☾", "Sara ♡ Ali (for couples)"],
+        },
+        {
+          heading: "How to type a heart symbol",
+          paragraphs: [
+            "The quickest way is to copy one from this page. On many Windows PCs you can also hold Alt and press 3 on the number pad to type ♥. On a phone, the emoji keyboard has coloured hearts, and some keyboards turn <3 into ❤️ as you type.",
+          ],
+        },
       ],
       faqs: [
         { question: "What is the difference between ♡ and ❤?", answer: "♡ is an outline heart and ♥ is a solid one; both follow your text colour. ❤ often turns into a red emoji, depending on the app." },
         { question: "Can I add hearts to my name in games?", answer: "Many games accept ♡ and ♥ in display names. Check the preview before you confirm." },
+        { question: "How do I copy a heart symbol?", answer: "Tap any heart on this page and it is copied straight away. Then long-press in your app and choose Paste." },
+        { question: "Why does my heart show as a box?", answer: "The device you are viewing it on has no font that includes that heart. ♡ and ♥ are the safest choices because almost every device supports them." },
       ],
       related: ["crowns", "butterflies-flowers", "kaomoji"],
       seeAlso: [
@@ -58,10 +90,10 @@ export const SYMBOLS_SECTION: LandingSection = {
     {
       slug: "crowns",
       name: "Crown Symbols",
-      metaTitle: "Crown Symbols Copy and Paste: ♛ ♚ ♔ 👑 and More",
-      metaDescription: "Copy crown symbols ♛ ♚ ♔ ♕ 👑 and royal symbols like ⚜ for stylish names and bios. Tap any symbol to copy.",
-      h1: "Crown Symbols to Copy and Paste",
-      intro: "Crowns and royal symbols for king and queen names. Tap any symbol to copy it.",
+      metaTitle: "Crown Symbol Copy and Paste: ♔ ♕ ♚ ♛ 👑 King & Queen",
+      metaDescription: "Copy and paste crown symbols ♔ ♕ ♚ ♛ 👑 in one tap. King and queen crown text symbols, crown emoji and royal symbols like ⚜ for names, bios and games.",
+      h1: "Crown Symbol Copy and Paste",
+      intro: "Tap any crown to copy it. King and queen crown symbols that work as text, the 👑 emoji, and royal symbols for stylish names and bios.",
       tool: {
         type: "symbols",
         groups: [
@@ -70,10 +102,44 @@ export const SYMBOLS_SECTION: LandingSection = {
           { title: "Crown combos", symbols: S([["♛ ♛", "Twin crowns"], ["꧁♛꧂", "Winged crown"], ["『♚』", "Framed king"], ["★彡♛彡★", "Star crown"], ["⚜ ♕ ⚜", "Royal queen"], ["👑⃝", "Circled crown"]]) },
         ],
       },
-      sections: [{ heading: "King and queen symbols", paragraphs: ["The chess symbols ♔ ♕ ♚ ♛ are the most widely supported crowns and look consistent across phones. 👑 is an emoji, so its look depends on your device.", EMOJI_NOTE] }],
+      sections: [
+        {
+          heading: "King and queen crown symbols",
+          paragraphs: [
+            "The crown symbols ♔ ♕ ♚ ♛ come from chess, where they mark the king and the queen. They are the most widely supported crowns and look much the same on every phone.",
+          ],
+          list: [
+            "♔ White king: an outline crown.",
+            "♚ Black king: a solid crown, the most popular choice for names.",
+            "♕ White queen: an outline queen crown.",
+            "♛ Black queen: a solid queen crown.",
+          ],
+        },
+        {
+          heading: "Crown text symbol vs crown emoji",
+          paragraphs: [
+            "♔ ♕ ♚ ♛ are text symbols, so they follow your text colour and fit neatly next to letters. They work in more places, including many game names.",
+            "👑 is an emoji. It is gold and colourful, but its look changes from device to device, and some games and username fields do not accept emoji.",
+            EMOJI_NOTE,
+          ],
+        },
+        {
+          heading: "Crown name ideas",
+          paragraphs: ["Copy one and replace the name with yours:"],
+          list: ["♚ King ♚", "♛ Queen Sara ♛", "꧁♔ Ali ♔꧂", "『♚』Shadow", "👑 Royal Noor 👑"],
+        },
+        {
+          heading: "How to type a crown symbol",
+          paragraphs: [
+            "Most keyboards have no crown key, so the easiest way is to copy one from this page. On a phone, 👑 is in the emoji keyboard. In Microsoft Word you can type 265A and press Alt+X to get ♚. On a Mac, press Control+Command+Space and search for “crown” or “chess”.",
+          ],
+        },
+      ],
       faqs: [
         { question: "Which crown is for a king and which for a queen?", answer: "♔ and ♚ are kings; ♕ and ♛ are queens. Most people use them interchangeably as crowns." },
-        { question: "Will crowns work in Free Fire or PUBG names?", answer: "Often yes. Test the name preview in the game before confirming." },
+        { question: "Will crowns work in Free Fire or PUBG names?", answer: "Often yes. Text crowns like ♚ are accepted more often than 👑. Test the name preview in the game before confirming." },
+        { question: "Is there a crown symbol that is not an emoji?", answer: "Yes. ♔ ♕ ♚ ♛ are text symbols, not emoji, so they stay the colour of your text." },
+        { question: "How do I copy a crown symbol?", answer: "Tap any crown on this page and it is copied. Then paste it into your name, bio or message." },
       ],
       related: ["hearts", "stars-arrows", "kaomoji"],
       seeAlso: [
@@ -198,10 +264,10 @@ export const SYMBOLS_SECTION: LandingSection = {
     {
       slug: "invisible-character",
       name: "Invisible Character (Blank Name)",
-      metaTitle: "Invisible Character Copy and Paste: Blank Name and Empty Text",
-      metaDescription: "Copy invisible characters for a blank name or empty message, such as the Hangul filler (U+3164) and braille blank (U+2800). Learn where they work.",
-      h1: "Invisible Character (Blank Name)",
-      intro: "Copy a character that looks empty, for blank names or spacing. Tap a button to copy it; the character itself is invisible.",
+      metaTitle: "Invisible Character Copy and Paste: Blank, Empty Text and Name",
+      metaDescription: "Copy an invisible character ( ㅤ ) in one tap for a blank name, empty message or invisible text. Hangul filler, braille blank and other empty characters.",
+      h1: "Invisible Character Copy and Paste",
+      intro: "Tap a button to copy an invisible character, also called an empty or blank character. Use it for a blank name, an empty message or extra spacing. The character itself has no visible shape.",
       tool: {
         type: "symbols",
         groups: [
@@ -219,6 +285,23 @@ export const SYMBOLS_SECTION: LandingSection = {
         ],
       },
       sections: [
+        {
+          heading: "Invisible character, empty character, blank text: what's the difference?",
+          paragraphs: [
+            "They are all names for the same idea: a character you can copy and paste that shows nothing on screen. People search for it as invisible character, empty character, blank character, invisible text, invisible letter or blank space. Every button on this page copies one of them.",
+            "Unlike a normal space, these are real Unicode characters, so apps are less likely to delete them when you save.",
+          ],
+        },
+        {
+          heading: "Where people use invisible text",
+          paragraphs: [],
+          list: [
+            "A blank or invisible name in games such as Free Fire, PUBG or Among Us, where the game allows it.",
+            "An empty-looking message in chat apps.",
+            "Extra space or an empty line in an Instagram bio or caption, where normal spaces get removed.",
+            "Spacing out a styled name, like ♡ㅤSaraㅤ♡.",
+          ],
+        },
         {
           heading: "Which one should I use?",
           paragraphs: [
@@ -242,6 +325,9 @@ export const SYMBOLS_SECTION: LandingSection = {
       faqs: [
         { question: "Why was my blank name rejected?", answer: "The app removes or blocks that character. Try a different one from the list, for example U+2800 instead of U+3164." },
         { question: "Can I send an empty WhatsApp message?", answer: "Some people paste a braille blank (U+2800) to do this. Whether it sends depends on the app version." },
+        { question: "How do I copy something I can't see?", answer: "Tap a button on this page. The button shows the character's name and code, and tapping it copies the invisible character itself. Paste it and the cursor moves, even though nothing appears." },
+        { question: "Is an invisible character the same as a space?", answer: "No. A space is often trimmed or blocked by apps, especially at the start or end of a name. Invisible characters like U+3164 count as letters or symbols, so they are kept more often." },
+        { question: "Which invisible character works best for a blank name?", answer: "Try the Hangul filler (U+3164) first; it is accepted most often. If the app rejects it, try the braille blank (U+2800)." },
       ],
       related: ["kaomoji", "hearts", "stars-arrows"],
       seeAlso: [{ label: "How fancy text works", href: "/blog/how-fancy-font-generators-work" }],

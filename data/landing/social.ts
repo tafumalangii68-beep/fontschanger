@@ -62,9 +62,9 @@ export const SOCIAL_SECTION: LandingSection = {
     {
       slug: "facebook",
       name: "Facebook Fonts & Bio",
-      metaTitle: "Facebook Fonts: Stylish Text for Posts, Bio and Comments",
-      metaDescription: "Copy stylish fonts for Facebook posts, comments and your bio. Learn where Facebook accepts fancy text and why profile names have stricter rules.",
-      h1: "Facebook Fonts and Stylish Bio Text",
+      metaTitle: "Facebook Font Generator: FB Fonts and Stylish Text to Copy",
+      metaDescription: "Free Facebook font generator: type once and copy stylish FB fonts (bold, cursive, small caps and more) for posts, comments and your bio. No app needed.",
+      h1: "Facebook Font Generator (FB Fonts)",
       intro: "Facebook has no bold or italic button for normal posts. Copy styled text for posts, comments and your bio instead.",
       tool: { type: "generator", sample: "Weekend vibes", collection: "social" },
       sections: [
@@ -75,9 +75,32 @@ export const SOCIAL_SECTION: LandingSection = {
             "Profile names follow Facebook's name rules, which do not allow symbols or unusual characters. Keep your name plain and use styled text in your intro instead.",
           ],
         },
+        {
+          heading: "How to change your font on Facebook",
+          paragraphs: ["Facebook has no font menu, but you can paste styled text in a few seconds:"],
+          list: [
+            "Type your text in the Facebook font generator above.",
+            "Tap copy on the style you like.",
+            "Open Facebook, start a post, comment or edit your intro (bio), then paste.",
+            "Check the preview and post.",
+          ],
+        },
+        {
+          heading: "Best FB font styles",
+          paragraphs: [],
+          list: [
+            "Bold: makes a heading or key line stand out in a long post.",
+            "Cursive: soft and stylish for bios and greetings.",
+            "Small caps: neat and easy to read for a whole intro line.",
+            "Strikethrough: for jokes, sale prices or “before and after” lines.",
+            "Old English: dramatic, best for one or two words.",
+          ],
+        },
         { heading: "Use it in moderation", paragraphs: [LIMITS] },
       ],
       faqs: [
+        { question: "How do I get different fonts on Facebook?", answer: "Type your text in the generator on this page, copy a style and paste it into your post, comment or bio. Facebook shows it because the styled letters are ordinary Unicode characters." },
+        { question: "Can I change the font Facebook uses for the whole app?", answer: "No. The app always uses its own font for menus and buttons. You can only paste styled characters into the text you write." },
         { question: "Can I make my Facebook name bold or cursive?", answer: "Facebook's name rules do not allow unusual characters in profile names, so a styled name will usually be rejected. Use it in your intro instead." },
         { question: "Does fancy text affect my post reach?", answer: "Facebook does not publish a rule about it, but styled words are not matched by search, so people may not find your post by those words." },
       ],

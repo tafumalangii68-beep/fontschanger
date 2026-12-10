@@ -15,9 +15,9 @@ export const fontPages: FontPage[] = [
   {
     slug: "instagram-fonts",
     name: "Instagram Fonts",
-    metaTitle: "Instagram Fonts: Copy and Paste Fonts for Your Bio and Captions",
+    metaTitle: "Instagram Fonts Generator: IG Fonts to Copy and Paste for Bio",
     metaDescription:
-      "Make Instagram fonts for your bio, name and captions. Type once, see 50+ styles, and copy the one you like. Free, no sign-up, works in your browser.",
+      "Free Instagram fonts generator: type once, see 50+ IG fonts and copy one for your bio, name and captions. Cursive, bold, aesthetic and more. No sign-up.",
     h1: "Instagram Fonts for Your Bio, Name and Captions",
     intro:
       "Instagram does not let you pick a font for your bio or captions. You can still stand out by pasting text made from special Unicode characters. Type below, then copy a style.",
@@ -161,9 +161,9 @@ export const fontPages: FontPage[] = [
   {
     slug: "bold-text",
     name: "Bold Text",
-    metaTitle: "Bold Text Generator: Copy and Paste Bold Fonts",
+    metaTitle: "Bold Text Generator: Bold Font and Letters to Copy and Paste",
     metaDescription:
-      "Make bold text for places that have no bold button, such as social media posts, bios and comments. Bold serif, bold sans and bold italic styles.",
+      "Free bold text generator: turn words into 𝐛𝐨𝐥𝐝 letters for posts, bios and comments with no bold button. Bold serif, bold sans and bold italic fonts.",
     h1: "Bold Text Generator",
     intro:
       "Many apps have no bold button. This generator converts your words into bold Unicode letters that keep their weight wherever you paste them.",
@@ -303,9 +303,9 @@ export const fontPages: FontPage[] = [
   {
     slug: "small-text",
     name: "Small Text",
-    metaTitle: "Small Text Generator: Tiny Text and Small Caps to Copy",
+    metaTitle: "Small Text Generator: Small Font and Tiny Letters to Copy",
     metaDescription:
-      "Create tiny superscript text and small caps you can copy and paste. Learn which letters have small versions and why some stay the same.",
+      "Free small text generator: turn words into small font and tiny letters (ᵗⁱⁿʸ, ꜱᴍᴀʟʟ ᴄᴀᴘꜱ) to copy and paste in bios, names and chats. Works in any app.",
     h1: "Small Text Generator: Tiny Text and Small Caps",
     intro:
       "Make your text look smaller with small capitals or raised tiny letters. Type below, then copy the version that fits.",
@@ -538,9 +538,9 @@ export const fontPages: FontPage[] = [
   {
     slug: "old-english-font",
     name: "Old English Font",
-    metaTitle: "Old English Font Generator: Gothic Text to Copy and Paste",
+    metaTitle: "Old English Font Generator: Copy and Paste Old English Text",
     metaDescription:
-      "Turn text into Old English (gothic, blackletter) letters you can copy and paste. Regular and bold Fraktur styles for names, captions and titles.",
+      "Free Old English font generator: turn text into 𝔒𝔩𝔡 𝔈𝔫𝔤𝔩𝔦𝔰𝔥 (gothic, blackletter) letters to copy and paste. Regular and bold styles for names and titles.",
     h1: "Old English (Gothic) Font Generator",
     intro:
       "Write in Old English, also called gothic or blackletter, and copy it for names, captions and titles. Choose regular or bold.",
