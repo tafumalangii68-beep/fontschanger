@@ -52,8 +52,16 @@ const NETWORKS: { id: Network; name: string; icon: React.ReactNode }[] = [
   },
 ];
 
+/** Grey circle. The gradient sits in a ::before layer so it can fade in and out smoothly. */
 const tile =
-  "grid size-9 shrink-0 place-items-center rounded-xl border lg:size-8 xl:size-9 border-[#8b5cf6]/35 bg-[#1c1440] text-white transition-[box-shadow,border-color,background-color] duration-200";
+  "relative isolate grid size-9 shrink-0 place-items-center rounded-full bg-[#E5E7EB] text-[#6B7280] outline-4 outline-solid outline-transparent transition-[color,outline-color,transform] duration-250 ease-out lg:size-8 xl:size-9 before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-linear-to-br before:from-[#7C3AED] before:to-[#C026D3] before:opacity-0 before:transition-opacity before:duration-250";
+
+/**
+ * Hover, keyboard focus and tap (active) all show the same purple state.
+ * The `!` focus rules override the site-wide :focus-visible ring for these buttons only.
+ */
+const active =
+  "hover:scale-108 hover:text-white hover:outline-[#0a0614] hover:before:opacity-100 focus-visible:scale-108 focus-visible:text-white focus-visible:rounded-full! focus-visible:outline-4! focus-visible:outline-solid! focus-visible:outline-[#0a0614]! focus-visible:outline-offset-0! focus-visible:before:opacity-100 active:scale-108 active:text-white active:outline-[#0a0614] active:before:opacity-100 motion-reduce:transition-none motion-reduce:hover:scale-100";
 
 /**
  * "Follow Us" row for the footer. URLs come from siteConfig.social; a network without a URL
@@ -67,7 +75,7 @@ export default function SocialLinks() {
         {NETWORKS.map(({ id, name, icon }) => {
           const url = siteConfig.social[id];
           const svg = (
-            <svg viewBox="0 0 24 24" fill="currentColor" className="size-[1.05rem]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="relative size-[1.05rem]" aria-hidden="true">
               {icon}
             </svg>
           );
@@ -80,7 +88,7 @@ export default function SocialLinks() {
                   rel="noopener noreferrer me"
                   aria-label={`Fonts Changer on ${name}`}
                   title={name}
-                  className={`${tile} hover:border-[#a78bfa] hover:bg-[#2a1b5e] hover:shadow-[0_0_18px_-2px_rgb(168_85_247/0.75)] focus-visible:shadow-[0_0_18px_-2px_rgb(168_85_247/0.75)]`}
+                  className={`${tile} ${active} [-webkit-tap-highlight-color:transparent]`}
                 >
                   {svg}
                 </a>
@@ -89,7 +97,7 @@ export default function SocialLinks() {
                   role="img"
                   aria-label={`${name} (coming soon)`}
                   title={`${name}: coming soon`}
-                  className={`${tile} cursor-not-allowed opacity-45`}
+                  className={`${tile} cursor-not-allowed opacity-55`}
                 >
                   {svg}
                 </span>
