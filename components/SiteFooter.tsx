@@ -1,47 +1,34 @@
 import Link from "next/link";
 import {
   Bold,
-  Bookmark,
   Camera,
   ChevronRight,
-  CircleHelp,
   Cookie,
   FileText,
   Info,
   Layers,
   type LucideIcon,
   Mail,
-  Newspaper,
   RotateCcw,
   Settings,
   ShieldCheck,
   Sparkles,
-  Star,
   Strikethrough,
   TriangleAlert,
   Type,
   Users,
-  WandSparkles,
   Zap,
 } from "lucide-react";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 import Logo from "@/components/Logo";
 import { fontPages } from "@/data/font-pages";
+import { FONTS_MENU, type MegaSection, type NavLink, TEXT_TOOLS_MENU } from "@/lib/navigation";
 import { legalNav, siteConfig } from "@/lib/site-config";
 
 /** An icon is either a lucide icon or a short Unicode glyph that shows the style itself. */
 type RowIcon = LucideIcon | string;
-
-const tools: { label: string; href: string; icon: RowIcon }[] = [
-  { label: "Font Generator", href: "/", icon: Settings },
-  { label: "All Font Styles", href: "/fonts", icon: Layers },
-  { label: "Text Decorator", href: "/text-decorator", icon: Type },
-  { label: "Bio Generator", href: "/#bio-generator", icon: "Ⓑ" },
-  { label: "Symbol Text Generator", href: "/#text-generator", icon: Star },
-  { label: "Saved Styles", href: "/#saved", icon: Bookmark },
-  { label: "Blog", href: "/blog", icon: Newspaper },
-  { label: "FAQ", href: "/faq", icon: CircleHelp },
-];
+type Row = { label: string; href: string; icon?: RowIcon };
+type Category = { title: string; icon: RowIcon; tone: string; rows: Row[] };
 
 const FONT_ICONS: Record<string, RowIcon> = {
   "instagram-fonts": Camera,
@@ -55,6 +42,11 @@ const FONT_ICONS: Record<string, RowIcon> = {
   "old-english-font": "𝕭",
   "bubble-letters": "ⓑ",
   "double-struck": "𝔹",
+  "gothic-fonts": "𝔊",
+  "tiny-text": "ᵃ",
+  "outline-fonts": "𝕆",
+  "italic-text": "𝘐",
+  "underline-text": "U̲",
 };
 
 const LEGAL_ICONS: Record<string, LucideIcon> = {
@@ -66,124 +58,175 @@ const LEGAL_ICONS: Record<string, LucideIcon> = {
   "/disclaimer": TriangleAlert,
 };
 
-const rowClass =
-  "group flex w-full items-center gap-3 border-b border-white/[0.08] py-1 text-left text-sm leading-[1.2rem] text-white/80 transition-colors hover:text-white";
+/** Footer labels that differ from the shared legal navigation. */
+const LEGAL_LABELS: Record<string, string> = { "/contact": "Contact" };
 
-function RowContent({ icon: Icon, label }: { icon: RowIcon; label: string }) {
+/** Shorter footer labels for long page names, so rows stay on one line. */
+const SHORT_LABELS: Record<string, string> = {
+  "/fonts/double-struck": "Double Struck",
+  "/fonts/underline-text": "Underline Text",
+};
+
+const fontIcon = (href: string): RowIcon => FONT_ICONS[href.replace("/fonts/", "")] ?? Type;
+const toRows = (links: NavLink[]): Row[] =>
+  links.filter((l) => !l.soon).map(({ label, href }) => ({ label: SHORT_LABELS[href] ?? label, href }));
+const menu = (id: string) => FONTS_MENU.find((s) => s.id === id);
+
+function fromMenu(section: MegaSection | undefined, tone: string): Category {
+  return { title: section?.label ?? "", icon: section?.icon ?? Type, tone, rows: toRows(section?.links ?? []) };
+}
+
+/**
+ * Font Styles: the header's list, then every other font page that no other footer category
+ * already links to. Each font page keeps a site-wide link, and none is listed twice.
+ */
+function fontStyles(): Category {
+  const section = menu("font-styles");
+  const others = [TEXT_TOOLS_MENU.generators, TEXT_TOOLS_MENU.utilities, TEXT_TOOLS_MENU.formatting, ...FONTS_MENU];
+  const linkedElsewhere = new Set(
+    others.filter((s) => s.id !== "font-styles").flatMap((s) => s.links.map((l) => l.href.split("#")[0])),
+  );
+  const listed = toRows(section?.links ?? []).map((r) => ({ ...r, icon: fontIcon(r.href) }));
+  const listedHrefs = new Set(listed.map((r) => r.href));
+  const extra = fontPages
+    .map((p) => ({ label: SHORT_LABELS[`/fonts/${p.slug}`] ?? p.name, href: `/fonts/${p.slug}` }))
+    .filter((r) => !listedHrefs.has(r.href) && !linkedElsewhere.has(r.href))
+    .map((r) => ({ ...r, icon: fontIcon(r.href) }));
+  return {
+    title: section?.label ?? "Font Styles",
+    icon: "A",
+    tone: "from-[#6d28d9] to-[#a855f7]",
+    rows: [{ label: "All Font Styles", href: "/fonts", icon: Layers }, ...listed, ...extra],
+  };
+}
+
+const information: Category = {
+  title: "Information",
+  icon: Info,
+  tone: "from-[#7c3aed] to-[#c026d3]",
+  rows: legalNav.map((l) => ({ label: LEGAL_LABELS[l.href] ?? l.label, href: l.href, icon: LEGAL_ICONS[l.href] ?? FileText })),
+};
+
+/**
+ * Cards grouped into the six desktop columns; short cards share a column so the footer stays low.
+ * Below the xl breakpoint the groups dissolve and the cards flow as a masonry of 2–4 columns.
+ */
+const GROUPS: Category[][] = [
+  [fromMenu(TEXT_TOOLS_MENU.generators, "from-[#4f46e5] to-[#7c3aed]"), fromMenu(TEXT_TOOLS_MENU.utilities, "from-[#6d28d9] to-[#9333ea]")],
+  [fromMenu(TEXT_TOOLS_MENU.formatting, "from-[#7c3aed] to-[#a855f7]")],
+  [fontStyles()],
+  [fromMenu(menu("social-fonts"), "from-[#9333ea] to-[#c026d3]")],
+  [fromMenu(menu("symbols"), "from-[#7c3aed] to-[#c026d3]")],
+  [fromMenu(menu("gaming-names"), "from-[#4f46e5] to-[#9333ea]"), information],
+];
+
+const rowClass =
+  "group flex w-full items-center gap-1.5 py-[2px] text-left text-xs leading-[15px] text-white/75 transition-colors hover:text-white";
+
+function RowContent({ icon: Icon, label }: { icon?: RowIcon; label: string }) {
   return (
     <>
-      <span className="grid w-5 shrink-0 place-items-center text-white/85" aria-hidden="true">
-        {typeof Icon === "string" ? (
-          <span className="text-base leading-none font-semibold">{Icon}</span>
-        ) : (
-          <Icon className="size-[1.05rem]" strokeWidth={1.75} />
-        )}
-      </span>
-      <span className="flex-1">{label}</span>
+      {Icon && (
+        <span className="grid w-4 shrink-0 place-items-center text-white/80" aria-hidden="true">
+          {typeof Icon === "string" ? (
+            <span className="text-xs leading-none font-semibold">{Icon}</span>
+          ) : (
+            <Icon className="size-3.5" strokeWidth={1.75} />
+          )}
+        </span>
+      )}
+      <span className="min-w-0 flex-1">{label}</span>
       <ChevronRight
-        className="size-4 shrink-0 text-[#a78bfa] transition-transform group-hover:translate-x-0.5"
+        className="size-3 shrink-0 text-[#a78bfa] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
         aria-hidden="true"
       />
     </>
   );
 }
 
-function Card({
-  title,
-  icon: Icon,
-  tone,
-  className = "",
-  children,
-}: {
-  title: string;
-  icon: LucideIcon | string;
-  tone: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
+function Card({ category, children }: { category: Category; children?: React.ReactNode }) {
+  const { title, icon: Icon, tone, rows } = category;
   return (
     <nav
       aria-label={title}
-      className={`overflow-hidden rounded-[1.25rem] border border-[#8b5cf6]/45 bg-white/[0.03] shadow-[0_0_28px_-10px_rgb(139_92_246/0.65),inset_0_1px_0_rgb(255_255_255/0.06)] ${className}`}
+      className="mb-2 break-inside-avoid overflow-hidden rounded-2xl border border-[#8b5cf6]/40 bg-white/[0.03] shadow-[0_0_22px_-12px_rgb(139_92_246/0.7),inset_0_1px_0_rgb(255_255_255/0.06)] xl:last:mb-0"
     >
-      <div className={`flex items-center gap-3 rounded-br-[2rem] py-1.5 pr-6 pl-2.5 ${tone}`}>
-        <span className="grid size-7 place-items-center rounded-lg bg-white/15 text-white ring-1 ring-white/25">
+      <div className={`flex items-center gap-1.5 rounded-br-[1.25rem] bg-gradient-to-r py-[2px] pr-2 pl-1.5 ${tone}`}>
+        <span className="grid size-[18px] shrink-0 place-items-center rounded-md bg-white/15 text-white ring-1 ring-white/25">
           {typeof Icon === "string" ? (
-            <span className="text-lg leading-none font-bold">{Icon}</span>
+            <span className="text-xs leading-none font-bold">{Icon}</span>
           ) : (
-            <Icon className="size-[1.1rem]" aria-hidden="true" />
+            <Icon className="size-3" aria-hidden="true" />
           )}
         </span>
-        <p className="text-base font-bold text-white">{title}</p>
+        <p className="text-xs leading-tight font-bold tracking-tight text-white">{title}</p>
       </div>
-      <ul className="px-4 pt-1 pb-2 [&>li:last-child>*]:border-b-0">{children}</ul>
+      <ul className="px-2.5 pt-1 pb-1.5">
+        {rows.map((r) => (
+          <li key={r.href}>
+            <Link href={r.href} className={rowClass}>
+              <RowContent icon={r.icon} label={r.label} />
+            </Link>
+          </li>
+        ))}
+        {children}
+      </ul>
     </nav>
+  );
+}
+
+/** "Your text stays on your device." pill; shown at the top on wider screens and in the bottom bar on phones. */
+function PrivacyBadge({ className }: { className: string }) {
+  return (
+    <p
+      className={`shrink-0 items-center gap-2 rounded-full border border-[#8b5cf6]/60 bg-[#7c3aed]/15 px-3 py-1 text-xs text-white/90 shadow-[0_0_16px_-8px_rgb(139_92_246/0.9)] ${className}`}
+    >
+      <ShieldCheck className="size-3.5 shrink-0 text-[#c4abff]" aria-hidden="true" />
+      Your text stays on your device.
+    </p>
   );
 }
 
 export default function SiteFooter() {
   return (
-    <footer className="relative mt-14 overflow-hidden bg-[#110d2b] text-white dark:bg-[#0a0819]">
+    <footer className="relative mt-10 overflow-hidden bg-[#110d2b] text-white dark:bg-[#0a0819]">
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_70%_0%,rgb(124_58_237/0.18),transparent_70%)]"
         aria-hidden="true"
       />
-      <div className="relative mx-auto grid max-w-6xl gap-5 px-4 pt-6 pb-3 sm:grid-cols-2 sm:items-start sm:px-6 lg:grid-cols-3 xl:grid-cols-[1.05fr_1fr_1fr_1fr]">
-        <div className="sm:col-span-2 lg:col-span-3 lg:flex lg:flex-wrap lg:items-center lg:gap-x-8 lg:gap-y-3 xl:col-span-1 xl:block xl:pt-2">
-          <Link href="/" className="inline-block rounded-xl" aria-label="Fonts Changer home">
+      <div className="relative mx-auto max-w-6xl px-4 pt-4 pb-1.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 border-b border-white/10 pb-3 md:flex-nowrap">
+          <Link href="/" className="inline-block shrink-0 rounded-xl" aria-label="Fonts Changer home">
             <Logo inverted />
           </Link>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75 lg:mt-0 xl:mt-3">
+          <p className="order-last basis-full text-xs leading-snug text-white/70 md:order-none md:basis-auto md:flex-1">
             A free, browser-based font generator that turns plain text into fancy Unicode styles you can copy and paste.
           </p>
-          <p className="mt-4 inline-flex items-center gap-2.5 lg:mt-0 xl:mt-4 rounded-full border border-[#8b5cf6]/60 bg-[#7c3aed]/15 px-4 py-2 text-sm text-white/90 shadow-[0_0_20px_-8px_rgb(139_92_246/0.9)]">
-            <ShieldCheck className="size-4 shrink-0 text-[#c4abff]" aria-hidden="true" />
-            Your text stays on your device.
-          </p>
+          <PrivacyBadge className="hidden md:inline-flex" />
         </div>
 
-        <Card title="Font Styles" icon="A" tone="bg-gradient-to-r from-[#6d28d9] to-[#a855f7]" className="sm:row-span-2 lg:row-span-1">
-          {fontPages.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/fonts/${p.slug}`} className={rowClass}>
-                <RowContent icon={FONT_ICONS[p.slug] ?? Type} label={p.name} />
-              </Link>
-            </li>
+        <div className="columns-2 gap-2 pt-3 sm:columns-3 md:columns-4 xl:grid xl:grid-cols-6 xl:items-start xl:gap-2.5">
+          {GROUPS.map((group) => (
+            <div key={group[0].title} className="contents xl:block">
+              {group.map((c) =>
+                c === information ? (
+                  <Card key={c.title} category={c}>
+                    <li>
+                      <CookieSettingsButton className={`${rowClass} cursor-pointer`}>
+                        <RowContent icon={Settings} label="Cookie Settings" />
+                      </CookieSettingsButton>
+                    </li>
+                  </Card>
+                ) : (
+                  <Card key={c.title} category={c} />
+                ),
+              )}
+            </div>
           ))}
-        </Card>
-
-        <Card title="Tools" icon={WandSparkles} tone="bg-gradient-to-r from-[#4f46e5] to-[#7c3aed]">
-          {tools.map((t) => (
-            <li key={t.href}>
-              <Link href={t.href} className={rowClass}>
-                <RowContent icon={t.icon} label={t.label} />
-              </Link>
-            </li>
-          ))}
-        </Card>
-
-        <Card title="Information" icon={Info} tone="bg-gradient-to-r from-[#7c3aed] to-[#c026d3]">
-          {legalNav.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className={rowClass}>
-                <RowContent icon={LEGAL_ICONS[l.href] ?? FileText} label={l.label} />
-              </Link>
-            </li>
-          ))}
-          <li>
-            <CookieSettingsButton className={`${rowClass} cursor-pointer`}>
-              <RowContent icon={Settings} label="Cookie Settings" />
-            </CookieSettingsButton>
-          </li>
-        </Card>
+        </div>
       </div>
 
-      <svg
-        className="relative block h-4 w-full"
-        viewBox="0 0 1440 16"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
+      <svg className="relative block h-3 w-full" viewBox="0 0 1440 16" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="footer-wave" x1="0" x2="1">
             <stop offset="0" stopColor="#a855f7" />
@@ -195,10 +238,21 @@ export default function SiteFooter() {
       </svg>
 
       <div className="relative border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-3 text-xs leading-relaxed text-white/55 sm:px-6">
-          © {new Date().getFullYear()} {siteConfig.name}. Not affiliated with Instagram, TikTok, Meta, Discord or any other
-          platform named on this site.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-0.5 px-4 py-2 text-xs leading-relaxed text-white/55 sm:px-6">
+          <p>
+            © {new Date().getFullYear()} {siteConfig.name}. Not affiliated with Instagram, TikTok, Meta, Discord or any other
+            platform named on this site.
+          </p>
+          <p className="flex shrink-0 gap-3">
+            <Link href="/blog" className="hover:text-white">
+              Blog
+            </Link>
+            <Link href="/faq" className="hover:text-white">
+              FAQ
+            </Link>
+          </p>
+          <PrivacyBadge className="inline-flex md:hidden" />
+        </div>
       </div>
     </footer>
   );
