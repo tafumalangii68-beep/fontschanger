@@ -75,11 +75,9 @@ function InfoRowContent({ icon: Icon, label, last = false }: { icon: LucideIcon;
 
 export default function SiteFooter() {
   return (
-    <footer className="relative mt-10 overflow-hidden bg-[#110d2b] text-white dark:bg-[#0a0819]">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,rgb(124_58_237/0.16),transparent_70%)]"
-        aria-hidden="true"
-      />
+    // Same colours as the header (components/SiteHeader.tsx), light and dark. 90deg instead of the
+    // header's 100deg keeps the colours level across this much taller box, so both look the same.
+    <footer className="relative mt-10 overflow-hidden bg-[linear-gradient(90deg,#1c0a4a_0%,#2b0f6b_45%,#3a1590_100%)] text-white dark:bg-[linear-gradient(90deg,#0f0726_0%,#1a0b45_50%,#26106a_100%)]">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-0 lg:py-9">
           {/* Brand */}
