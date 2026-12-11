@@ -18,6 +18,15 @@ const pillOn =
 const pillOff =
   "text-white/85 hover:bg-gradient-to-r hover:from-[#6d28d9] hover:to-[#9333ea] hover:text-white hover:shadow-[0_8px_20px_-10px_rgb(168_85_247/0.9)]";
 
+/**
+ * Home link: the same purple pill colours, kept crisp (no glow shadow). The gradient sits in a
+ * ::before layer so it can fade over 200ms; the text stays a separate, unblurred layer on top.
+ */
+const homePill =
+  "relative isolate duration-200 before:absolute before:inset-0 before:-z-10 before:rounded-xl before:bg-gradient-to-r before:transition-opacity before:duration-200 before:content-['']";
+const homeOn = `${homePill} text-white before:from-[#7c3aed] before:to-[#a855f7] before:opacity-100`;
+const homeOff = `${homePill} text-white/85 before:from-[#6d28d9] before:to-[#9333ea] before:opacity-0 hover:text-white hover:before:opacity-100 focus-visible:text-white focus-visible:before:opacity-100 active:text-white active:before:opacity-100`;
+
 /** Pages a menu covers, so its trigger is highlighted while you are on one of them. */
 const MENU_PATHS: Record<MenuId, string[]> = {
   fonts: FONTS_MENU.flatMap((s) => [s.href ?? "", ...s.links.map((l) => l.href)]),
@@ -162,7 +171,7 @@ export default function DesktopNav() {
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
-            className={`${topLink} gap-1.5 ${pathname === "/" ? pillOn : pillOff}`}
+            className={`${topLink} gap-1.5 ${pathname === "/" ? homeOn : homeOff}`}
           >
             <House className="size-[1.1rem]" aria-hidden="true" />
             Home

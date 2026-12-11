@@ -49,7 +49,7 @@ const LEGAL_ICONS: Record<string, LucideIcon> = {
 /** Gradient pill used for the "Tools" and "Information" headings. */
 function Pill({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7] px-4 py-1.5 text-base font-bold text-white shadow-[0_0_24px_-6px_rgb(168_85_247/0.8)]">
+    <p className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7] px-4 py-1.5 text-base font-bold text-white">
       <Icon className="size-[1.1rem]" aria-hidden="true" />
       {children}
     </p>
