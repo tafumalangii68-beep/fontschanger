@@ -33,12 +33,12 @@ const MENU_PATHS: Record<MenuId, string[]> = {
   tools: Object.values(TEXT_TOOLS_MENU).flatMap((s) => s.links.map((l) => l.href)),
 };
 
-/** One row of the mega menu: two columns with a thin vertical divider between them. */
-function Row({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-2 divide-x divide-line [&>*]:min-w-0 [&>*]:px-5 [&>*]:py-4">{children}</div>;
+/** The mega menu body: one column per section, with thin vertical dividers between them. */
+function Columns({ count, children }: { count: 3 | 4; children: ReactNode }) {
+  // Four columns get slightly less side padding so every heading fits on one line.
+  const cols = count === 4 ? "grid-cols-4 [&>*]:px-4" : "grid-cols-3 [&>*]:px-5";
+  return <div className={`grid ${cols} divide-x divide-line [&>*]:min-w-0 [&>*]:py-3`}>{children}</div>;
 }
-/** Thin horizontal divider between rows. */
-const RowDivider = () => <hr className="mx-5 border-line" />;
 
 /** Desktop navigation (xl and up): Home, the Fonts and Text Tools mega menus, then plain links. */
 export default function DesktopNav() {
@@ -102,30 +102,39 @@ export default function DesktopNav() {
     // The home page belongs to Home, so it never lights up a menu trigger.
     const active = MENU_PATHS[id].some((h) => h && h !== "/" && isCurrent(pathname, h));
     return (
-      <li className="relative" onMouseEnter={() => hoverOpen(id)} onMouseLeave={hoverClose}>
-        <button
-          type="button"
-          id={btnId(id)}
-          aria-expanded={isOpen}
-          aria-controls={panelId(id)}
-          aria-haspopup="true"
-          onClick={() => setOpen(isOpen ? null : id)}
-          onKeyDown={onTriggerKey(id)}
-          className={`${topLink} ${isOpen || active ? pillOn : pillOff}`}
-        >
-          {label}
-          <ChevronDown className={`size-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-        </button>
+      // The <li> is not positioned, so the wide panel is placed against the whole nav instead.
+      <li onMouseEnter={() => hoverOpen(id)} onMouseLeave={hoverClose}>
+        <span className="relative inline-flex">
+          <button
+            type="button"
+            id={btnId(id)}
+            aria-expanded={isOpen}
+            aria-controls={panelId(id)}
+            aria-haspopup="true"
+            onClick={() => setOpen(isOpen ? null : id)}
+            onKeyDown={onTriggerKey(id)}
+            className={`${topLink} ${isOpen || active ? pillOn : pillOff}`}
+          >
+            {label}
+            <ChevronDown className={`size-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+          {/* Small notch pointing up at the open menu button, drawn over the panel's top edge. */}
+          {isOpen && (
+            <span
+              aria-hidden="true"
+              className="fc-menu-panel absolute top-[calc(100%+0.75rem-7px)] left-1/2 z-[60] size-4 -translate-x-1/2 rotate-45 rounded-tl-[3px] border-t border-l border-line bg-surface"
+            />
+          )}
+        </span>
         {isOpen && (
           <div
             id={panelId(id)}
             role="region"
             aria-labelledby={btnId(id)}
+            // Centred under the nav so the wide multi-column panel stays on screen.
             // The invisible ::before strip bridges the gap under the trigger so hover is not lost.
-            className={`fc-menu-panel absolute left-0 top-[calc(100%+0.75rem)] z-50 ${width} max-w-[calc(100vw-2rem)] before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']`}
+            className={`fc-menu-panel absolute left-1/2 top-[calc(100%+0.75rem)] z-50 -translate-x-1/2 ${width} max-w-[calc(100vw-2rem)] before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']`}
           >
-            {/* Small notch pointing up at the open menu button. */}
-            <span aria-hidden="true" className="absolute -top-[7px] left-10 size-4 rotate-45 rounded-tl-[3px] border-l border-t border-line bg-surface" />
             <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] border border-line bg-surface py-3 shadow-[0_30px_70px_-24px_rgb(109_40_217/0.5),0_12px_28px_-16px_rgb(124_58_237/0.3)] [scrollbar-width:thin]">
               {content}
             </div>
@@ -137,35 +146,25 @@ export default function DesktopNav() {
 
   const t = TEXT_TOOLS_MENU;
   const id = (menu: MenuId) => `${baseId}-${menu}`;
+  // Fonts: Font Styles | Social Media Fonts | Symbols & Copy-Paste | Gaming & Names.
   const fonts = (
-    <div>
-      <Row>
-        <MegaSection section={FONTS_MENU[0]} onNavigate={close} idPrefix={id("fonts")} />
-        <MegaSection section={FONTS_MENU[1]} onNavigate={close} idPrefix={id("fonts")} />
-      </Row>
-      <RowDivider />
-      <Row>
-        <MegaSection section={FONTS_MENU[2]} onNavigate={close} idPrefix={id("fonts")} />
-        <MegaSection section={FONTS_MENU[3]} onNavigate={close} idPrefix={id("fonts")} />
-      </Row>
-    </div>
+    <Columns count={4}>
+      {FONTS_MENU.map((s) => (
+        <MegaSection key={s.id} section={s} onNavigate={close} idPrefix={id("fonts")} />
+      ))}
+    </Columns>
   );
+  // Text Tools: Text Generators | Text Utilities | Text Formatting.
   const tools = (
-    <div>
-      <Row>
-        <MegaSection section={t.generators} onNavigate={close} idPrefix={id("tools")} />
-        <MegaSection section={t.utilities} onNavigate={close} idPrefix={id("tools")} />
-      </Row>
-      <RowDivider />
-      {/* Formatting sits under the generators, as in the reference; the right side stays open. */}
-      <div className="grid grid-cols-2 [&>*]:min-w-0 [&>*]:px-5 [&>*]:py-4">
-        <MegaSection section={t.formatting} onNavigate={close} idPrefix={id("tools")} />
-      </div>
-    </div>
+    <Columns count={3}>
+      <MegaSection section={t.generators} onNavigate={close} idPrefix={id("tools")} />
+      <MegaSection section={t.utilities} onNavigate={close} idPrefix={id("tools")} />
+      <MegaSection section={t.formatting} onNavigate={close} idPrefix={id("tools")} />
+    </Columns>
   );
 
   return (
-    <nav aria-label="Main" ref={rootRef} className="hidden xl:block">
+    <nav aria-label="Main" ref={rootRef} className="relative hidden xl:block">
       <ul className="flex items-center gap-0.5">
         <li>
           <Link
@@ -177,8 +176,8 @@ export default function DesktopNav() {
             Home
           </Link>
         </li>
-        {item("fonts", "Fonts", fonts, "w-[46rem]")}
-        {item("tools", "Text Tools", tools, "w-[44rem]")}
+        {item("fonts", "Fonts", fonts, "w-[74rem]")}
+        {item("tools", "Text Tools", tools, "w-[57rem]")}
         {HEADER_LINKS.map((l) => {
           const current = isCurrent(pathname, l.href);
           return (
