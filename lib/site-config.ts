@@ -21,6 +21,18 @@ export const siteConfig = {
   contactEmail: "worldwebsites906@gmail.com",
   /** Date the legal pages were last reviewed (YYYY-MM-DD). */
   legalUpdated: "2026-11-14",
+  /**
+   * Social profile URLs shown under "Follow Us" in the footer.
+   * Paste the full profile URL (https://…) to turn an icon on. Empty values stay disabled.
+   */
+  social: {
+    facebook: "",
+    instagram: "",
+    pinterest: "",
+    x: "",
+    youtube: "",
+    tiktok: "",
+  },
 } as const;
 
 export type NavItem = { label: string; href: string };

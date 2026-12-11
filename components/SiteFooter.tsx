@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 import Logo from "@/components/Logo";
+import SocialLinks from "@/components/SocialLinks";
 import { legalNav, siteConfig } from "@/lib/site-config";
 
 /** An icon is either a lucide icon or a short text glyph. */
@@ -89,6 +90,7 @@ export default function SiteFooter() {
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/80">
               A free, browser-based font generator that turns plain text into fancy Unicode styles you can copy and paste.
             </p>
+            <SocialLinks />
           </div>
 
           {/* Tools: the seven categories */}
