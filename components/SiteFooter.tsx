@@ -1,22 +1,27 @@
 import Link from "next/link";
 import {
   Bold,
+  Bookmark,
   Camera,
   ChevronRight,
+  CircleHelp,
   Cookie,
   FileText,
   Info,
   Layers,
   type LucideIcon,
   Mail,
+  Newspaper,
   RotateCcw,
   Settings,
   ShieldCheck,
   Sparkles,
+  Star,
   Strikethrough,
   TriangleAlert,
   Type,
   Users,
+  WandSparkles,
   Zap,
 } from "lucide-react";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
@@ -58,9 +63,6 @@ const LEGAL_ICONS: Record<string, LucideIcon> = {
   "/disclaimer": TriangleAlert,
 };
 
-/** Footer labels that differ from the shared legal navigation. */
-const LEGAL_LABELS: Record<string, string> = { "/contact": "Contact" };
-
 /** Shorter footer labels for long page names, so rows stay on one line. */
 const SHORT_LABELS: Record<string, string> = {
   "/fonts/double-struck": "Double Struck",
@@ -96,28 +98,49 @@ function fontStyles(): Category {
     title: section?.label ?? "Font Styles",
     icon: "A",
     tone: "from-[#6d28d9] to-[#a855f7]",
-    rows: [{ label: "All Font Styles", href: "/fonts", icon: Layers }, ...listed, ...extra],
+    rows: [...listed, ...extra],
   };
 }
+
+/** The footer's own Tools list (Blog sits under Information). */
+const tools: Category = {
+  title: "Tools",
+  icon: WandSparkles,
+  tone: "from-[#4f46e5] to-[#7c3aed]",
+  rows: [
+    { label: "Font Generator", href: "/", icon: Settings },
+    { label: "All Font Styles", href: "/fonts", icon: Layers },
+    { label: "Text Decorator", href: "/text-decorator", icon: Type },
+    { label: "Bio Generator", href: "/#bio-generator", icon: "Ⓑ" },
+    { label: "Symbol Generator", href: "/#text-generator", icon: Star },
+    { label: "Saved Styles", href: "/#saved", icon: Bookmark },
+    { label: "FAQ", href: "/faq", icon: CircleHelp },
+  ],
+};
 
 const information: Category = {
   title: "Information",
   icon: Info,
   tone: "from-[#7c3aed] to-[#c026d3]",
-  rows: legalNav.map((l) => ({ label: LEGAL_LABELS[l.href] ?? l.label, href: l.href, icon: LEGAL_ICONS[l.href] ?? FileText })),
+  rows: [
+    ...legalNav.map((l) => ({ label: l.label, href: l.href, icon: LEGAL_ICONS[l.href] ?? FileText })),
+    { label: "Blog", href: "/blog", icon: Newspaper },
+  ],
 };
+
+const FONT_STYLES_CARD = fontStyles();
 
 /**
  * Cards grouped into the six desktop columns; short cards share a column so the footer stays low.
  * Below the xl breakpoint the groups dissolve and the cards flow as a masonry of 2–4 columns.
  */
 const GROUPS: Category[][] = [
-  [fromMenu(TEXT_TOOLS_MENU.generators, "from-[#4f46e5] to-[#7c3aed]"), fromMenu(TEXT_TOOLS_MENU.utilities, "from-[#6d28d9] to-[#9333ea]")],
-  [fromMenu(TEXT_TOOLS_MENU.formatting, "from-[#7c3aed] to-[#a855f7]")],
-  [fontStyles()],
+  [tools, fromMenu(TEXT_TOOLS_MENU.generators, "from-[#6d28d9] to-[#9333ea]")],
+  [fromMenu(TEXT_TOOLS_MENU.utilities, "from-[#4f46e5] to-[#7c3aed]"), fromMenu(TEXT_TOOLS_MENU.formatting, "from-[#7c3aed] to-[#a855f7]")],
+  [FONT_STYLES_CARD],
   [fromMenu(menu("social-fonts"), "from-[#9333ea] to-[#c026d3]")],
-  [fromMenu(menu("symbols"), "from-[#7c3aed] to-[#c026d3]")],
-  [fromMenu(menu("gaming-names"), "from-[#4f46e5] to-[#9333ea]"), information],
+  [fromMenu(menu("symbols"), "from-[#7c3aed] to-[#c026d3]"), fromMenu(menu("gaming-names"), "from-[#4f46e5] to-[#9333ea]")],
+  [information],
 ];
 
 const rowClass =
@@ -144,12 +167,13 @@ function RowContent({ icon: Icon, label }: { icon?: RowIcon; label: string }) {
   );
 }
 
-function Card({ category, children }: { category: Category; children?: React.ReactNode }) {
+function Card({ category, wide = false, children }: { category: Category; wide?: boolean; children?: React.ReactNode }) {
   const { title, icon: Icon, tone, rows } = category;
   return (
     <nav
       aria-label={title}
-      className="mb-2 break-inside-avoid overflow-hidden rounded-2xl border border-[#8b5cf6]/40 bg-white/[0.03] shadow-[0_0_22px_-12px_rgb(139_92_246/0.7),inset_0_1px_0_rgb(255_255_255/0.06)] xl:last:mb-0"
+      // `wide`: on phones the card spans both masonry columns and splits its list in two.
+      className={`mb-1.5 break-inside-avoid overflow-hidden rounded-2xl border border-[#8b5cf6]/40 bg-white/[0.03] shadow-[0_0_22px_-12px_rgb(139_92_246/0.7),inset_0_1px_0_rgb(255_255_255/0.06)] xl:last:mb-0 ${wide ? "[column-span:all] sm:[column-span:none]" : ""}`}
     >
       <div className={`flex items-center gap-1.5 rounded-br-[1.25rem] bg-gradient-to-r py-[2px] pr-2 pl-1.5 ${tone}`}>
         <span className="grid size-[18px] shrink-0 place-items-center rounded-md bg-white/15 text-white ring-1 ring-white/25">
@@ -161,9 +185,9 @@ function Card({ category, children }: { category: Category; children?: React.Rea
         </span>
         <p className="text-xs leading-tight font-bold tracking-tight text-white">{title}</p>
       </div>
-      <ul className="px-2.5 pt-1 pb-1.5">
+      <ul className={`px-2.5 pt-0.5 pb-1 ${wide ? "columns-2 gap-x-4 sm:columns-1" : ""}`}>
         {rows.map((r) => (
-          <li key={r.href}>
+          <li key={r.href} className="break-inside-avoid">
             <Link href={r.href} className={rowClass}>
               <RowContent icon={r.icon} label={r.label} />
             </Link>
@@ -179,7 +203,7 @@ function Card({ category, children }: { category: Category; children?: React.Rea
 function PrivacyBadge({ className }: { className: string }) {
   return (
     <p
-      className={`shrink-0 items-center gap-2 rounded-full border border-[#8b5cf6]/60 bg-[#7c3aed]/15 px-3 py-1 text-xs text-white/90 shadow-[0_0_16px_-8px_rgb(139_92_246/0.9)] ${className}`}
+      className={`shrink-0 items-center gap-2 rounded-full border border-[#8b5cf6]/60 bg-[#7c3aed]/15 px-3 py-0.5 text-xs text-white/90 md:py-1 shadow-[0_0_16px_-8px_rgb(139_92_246/0.9)] ${className}`}
     >
       <ShieldCheck className="size-3.5 shrink-0 text-[#c4abff]" aria-hidden="true" />
       Your text stays on your device.
@@ -194,8 +218,8 @@ export default function SiteFooter() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_70%_0%,rgb(124_58_237/0.18),transparent_70%)]"
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-6xl px-4 pt-4 pb-1.5 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 border-b border-white/10 pb-3 md:flex-nowrap">
+      <div className="relative mx-auto max-w-6xl px-4 pt-3.5 pb-1.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-white/10 pb-2 md:pb-2.5 md:flex-nowrap">
           <Link href="/" className="inline-block shrink-0 rounded-xl" aria-label="Fonts Changer home">
             <Logo inverted />
           </Link>
@@ -205,7 +229,7 @@ export default function SiteFooter() {
           <PrivacyBadge className="hidden md:inline-flex" />
         </div>
 
-        <div className="columns-2 gap-2 pt-3 sm:columns-3 md:columns-4 xl:grid xl:grid-cols-6 xl:items-start xl:gap-2.5">
+        <div className="columns-2 gap-2 pt-2 sm:columns-3 md:pt-2.5 md:columns-4 xl:grid xl:grid-cols-6 xl:items-start xl:gap-2.5">
           {GROUPS.map((group) => (
             <div key={group[0].title} className="contents xl:block">
               {group.map((c) =>
@@ -218,7 +242,7 @@ export default function SiteFooter() {
                     </li>
                   </Card>
                 ) : (
-                  <Card key={c.title} category={c} />
+                  <Card key={c.title} category={c} wide={c === FONT_STYLES_CARD} />
                 ),
               )}
             </div>
@@ -238,18 +262,10 @@ export default function SiteFooter() {
       </svg>
 
       <div className="relative border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-0.5 px-4 py-2 text-xs leading-relaxed text-white/55 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-0.5 px-4 py-1.5 text-xs leading-relaxed text-white/55 sm:px-6 sm:py-2">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. Not affiliated with Instagram, TikTok, Meta, Discord or any other
             platform named on this site.
-          </p>
-          <p className="flex shrink-0 gap-3">
-            <Link href="/blog" className="hover:text-white">
-              Blog
-            </Link>
-            <Link href="/faq" className="hover:text-white">
-              FAQ
-            </Link>
           </p>
           <PrivacyBadge className="inline-flex md:hidden" />
         </div>
