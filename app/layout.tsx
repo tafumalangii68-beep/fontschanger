@@ -22,9 +22,14 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: { type: "website", siteName: siteConfig.name, locale: siteConfig.locale },
   twitter: { card: "summary_large_image" },
-  // One code per Search Console property (with and without www).
+  // One code per Search Console property and owner account.
+  // The first two are the original codes (with and without www); the third is the new owner account.
   verification: {
-    google: ["MEkuCPceO_XddPG7rgJ9rWdlgBdKmOG6WVq1LlmtF3Q", "LWrh-okgRAs8rgylqSetSawfGeJYkhM21XY5Z7p75B0"],
+    google: [
+      "MEkuCPceO_XddPG7rgJ9rWdlgBdKmOG6WVq1LlmtF3Q",
+      "LWrh-okgRAs8rgylqSetSawfGeJYkhM21XY5Z7p75B0",
+      "koaStxpDFy2DYQ6fAO4JBA3Y4qoH-vkM40a8HA8pdr4",
+    ],
   },
 };
 
