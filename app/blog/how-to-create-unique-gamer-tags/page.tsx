@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight, CalendarDays, Clock, Gamepad2, Lightbulb, UserRound } from "lucide-react";
@@ -8,6 +9,10 @@ import { formatPostDate, getPost } from "@/data/blog";
 import { boldFraktur, boldScript, doubleStruck, monospace, sansBold, smallCaps, superscript } from "@/lib/fonts";
 import { blogPostingJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import examplesArt from "@/public/images/blog/gamertag-examples.webp";
+import ideasArt from "@/public/images/blog/gamertag-ideas.webp";
+import platformsArt from "@/public/images/blog/gamertag-platforms.webp";
+import stylesArt from "@/public/images/blog/gamertag-styles.webp";
 
 const SLUG = "how-to-create-unique-gamer-tags";
 const post = getPost(SLUG);
@@ -22,6 +27,39 @@ export const metadata = post
       image: post.shareImage ? { url: post.shareImage, width: 1200, height: 630, alt: post.coverAlt ?? post.title } : undefined,
     })
   : {};
+
+/** An illustration inside the article, full width of the text column. */
+function Figure({
+  src,
+  alt,
+  priority,
+  caption,
+}: {
+  src: StaticImageData;
+  alt: string;
+  priority?: boolean;
+  caption?: React.ReactNode;
+}) {
+  return (
+    <figure className="not-prose my-7">
+      <Image
+        src={src}
+        alt={alt}
+        placeholder="blur"
+        priority={priority}
+        sizes="(min-width: 800px) 768px, 100vw"
+        // Never stretch a small image past its real size; it would look blurry.
+        style={{ maxWidth: src.width }}
+        className="mx-auto h-auto w-full rounded-[1.25rem] border border-line shadow-[var(--shadow-card)]"
+      />
+      {caption && (
+        <figcaption className="mt-2.5 text-center text-sm text-muted [&_a]:font-semibold [&_a]:text-accent-strong [&_a]:underline [&_a]:underline-offset-2">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 function Callout({ icon: Icon, title, children }: { icon: typeof Lightbulb; title: string; children: React.ReactNode }) {
   return (
@@ -117,6 +155,7 @@ export default function GamerTagsPost() {
 
       <Container className="pt-6">
         <article className="prose-fc max-w-3xl">
+          {post.cover && <Figure src={post.cover} alt={post.coverAlt ?? ""} priority />}
           <p>
             Your gamer tag shows up in the lobby, the kill feed, the scoreboard and every clip you share. Thousands of players
             are called &ldquo;Shadow&rdquo; or &ldquo;Sniper&rdquo;, so a plain name gets lost. A font generator helps you
@@ -147,6 +186,15 @@ export default function GamerTagsPost() {
           </ul>
 
           <h2 id="step-1">Step 1: Choose a strong base name</h2>
+          <Figure
+            src={ideasArt}
+            alt="Five glowing puzzle pieces showing a wolf, a sword, a raven, a storm cloud and a fox, ideas that combine into gamer tag names"
+            caption={
+              <>
+                Get name ideas from the <Link href="/gaming-names">gaming name generators</Link>
+              </>
+            }
+          />
           <p>Start with plain letters. These simple formulas make it easy to find a name that sounds good:</p>
           <div className={table}>
             <table className="w-full text-[0.9rem] sm:text-[0.95rem]">
@@ -174,6 +222,15 @@ export default function GamerTagsPost() {
           </p>
 
           <h2 id="step-2">Step 2: Pick a font style that fits your vibe</h2>
+          <Figure
+            src={stylesArt}
+            alt="Six glass tiles showing the letter G in different styles: gothic, double struck, cursive, bold sans, serif and pixel"
+            caption={
+              <>
+                Compare every style at once in the <Link href="/">font generator</Link>
+              </>
+            }
+          />
           <p>
             Now type your base name into the <Link href="/">font generator</Link>. Every style appears at once, so you can
             compare them side by side. Pick the one that matches how you play:
@@ -227,6 +284,15 @@ export default function GamerTagsPost() {
           </p>
 
           <h2 id="step-4">Step 4: Check your platform&apos;s rules</h2>
+          <Figure
+            src={platformsArt}
+            alt="A monitor, a game console, a phone and a chat bubble, each with a name bar marked by a green check or a yellow warning sign"
+            caption={
+              <>
+                Check the real length with the <Link href="/text-tools/character-counter">character counter</Link>
+              </>
+            }
+          />
           <p>
             Styled letters are Unicode characters, and every platform treats them differently. Most games have two name
             fields: a display name that accepts styled text, and a username or ID that only takes plain letters.
@@ -271,6 +337,15 @@ export default function GamerTagsPost() {
           </p>
 
           <h2 id="examples">Gamer tag ideas to copy</h2>
+          <Figure
+            src={examplesArt}
+            alt="An empty winged name frame with a crown above a glowing game controller, surrounded by a skull, crossed swords and lightning bolts"
+            caption={
+              <>
+                Frame your tag with <Link href="/symbols/name-symbols">name symbols ꧁꧂</Link>
+              </>
+            }
+          />
           <p>Swap in your own word and keep the style:</p>
           <Example>꧁☠ {boldFraktur("Reaper")} ☠꧂</Example>
           <Example>⚡ {doubleStruck("VOLT")} ⚡</Example>

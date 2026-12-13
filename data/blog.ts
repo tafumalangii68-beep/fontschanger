@@ -5,6 +5,7 @@ import type { StaticImageData } from "next/image";
 import aestheticCover from "@/public/images/blog/aesthetic-cover.webp";
 import coupleCover from "@/public/images/blog/couple-cover.webp";
 import freeFireCover from "@/public/images/blog/freefire-cover.webp";
+import gamerTagCover from "@/public/images/blog/gamertag-cover.webp";
 import fancyFontsCover from "@/public/images/blog/fancy-fonts-cover.webp";
 import gamingCover from "@/public/images/blog/gaming-cover.webp";
 import guideCover from "@/public/images/blog/guide-cover.webp";
@@ -36,6 +37,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: "2026-12-13",
     readingMinutes: 7,
     tags: ["Gaming", "How to"],
+    cover: gamerTagCover,
+    coverAlt:
+      "A glowing purple game controller under a winged name card with a crown on top, surrounded by a skull, crossed swords, a lightning bolt and stars",
+    shareImage: "/images/blog/gamertag-og.jpg",
   },
   {
     slug: "how-to-change-free-fire-name",
