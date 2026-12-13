@@ -367,6 +367,7 @@ export const SOCIAL_SECTION: LandingSection = {
       related: ["twitter-x", "youtube", "tiktok"],
       seeAlso: [
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "How to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
         { label: "Gaming names", href: "/gaming-names" },
       ],
     },

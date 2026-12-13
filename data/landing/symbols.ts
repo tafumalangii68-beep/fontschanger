@@ -406,6 +406,7 @@ export const SYMBOLS_SECTION: LandingSection = {
         { label: "PUBG / BGMI names", href: "/gaming-names/pubg-bgmi" },
         { label: "How to change your Free Fire name", href: "/blog/how-to-change-free-fire-name" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "How to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
       ],
     },
     {

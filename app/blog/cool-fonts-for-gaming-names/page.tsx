@@ -406,7 +406,7 @@ export default function GamingNamesPost() {
               { href: "/gaming-names/free-fire", label: "Free Fire stylish names" },
               { href: "/gaming-names/fortnite", label: "Fortnite usernames" },
               { href: "/blog/how-to-change-free-fire-name", label: "How to change your Free Fire name" },
-              { href: "/blog/fonts-changer-guide", label: "Fonts Changer guide" },
+              { href: "/blog/how-to-create-unique-gamer-tags", label: "How to create unique gamer tags" },
               { href: "/blog", label: "All blog posts" },
             ].map((l) => (
               <li key={l.href}>

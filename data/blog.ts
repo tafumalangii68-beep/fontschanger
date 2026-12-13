@@ -29,6 +29,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-create-unique-gamer-tags",
+    title: "How to Create Unique Gamer Tags Using a Font Generator",
+    description:
+      "Make a unique gamer tag in five steps: pick a strong base name, style it with a font generator, add symbols, check each platform's rules and test it.",
+    published: "2026-12-13",
+    readingMinutes: 7,
+    tags: ["Gaming", "How to"],
+  },
+  {
     slug: "how-to-change-free-fire-name",
     title: "How to Change Your Free Fire Name (and Make It Stylish)",
     description:

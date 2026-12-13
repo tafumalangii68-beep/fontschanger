@@ -350,7 +350,7 @@ export default function FreeFireNamePost() {
               { href: "/symbols/name-symbols", label: "Name symbols ꧁꧂" },
               { href: "/gaming-names/pubg-bgmi", label: "PUBG / BGMI names" },
               { href: "/blog/cool-fonts-for-gaming-names", label: "Cool fonts for gaming names" },
-              { href: "/symbols/invisible-character", label: "Invisible character" },
+              { href: "/blog/how-to-create-unique-gamer-tags", label: "How to create unique gamer tags" },
               { href: "/blog", label: "All blog posts" },
             ].map((l) => (
               <li key={l.href}>
