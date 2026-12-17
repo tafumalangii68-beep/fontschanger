@@ -3,6 +3,7 @@
  */
 import type { StaticImageData } from "next/image";
 import aestheticCover from "@/public/images/blog/aesthetic-cover.webp";
+import charactersCover from "@/public/images/blog/characters-cover.webp";
 import coupleCover from "@/public/images/blog/couple-cover.webp";
 import freeFireCover from "@/public/images/blog/freefire-cover.webp";
 import gamerTagCover from "@/public/images/blog/gamertag-cover.webp";
@@ -37,6 +38,10 @@ export const BLOG_POSTS: BlogPost[] = [
     published: "2026-12-17",
     readingMinutes: 6,
     tags: ["Guide", "Unicode"],
+    cover: charactersCover,
+    coverAlt:
+      "A phone showing a bio box whose character counter jumps from 138/150 in green to 152/150 in red, surrounded by styled letter blocks, some split in two",
+    shareImage: "/images/blog/characters-og.jpg",
   },
   {
     slug: "how-to-create-unique-gamer-tags",

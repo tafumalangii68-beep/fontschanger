@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, Calculator, Clock, Lightbulb, UserRound } from "lucide-react";
@@ -8,6 +9,9 @@ import { formatPostDate, getPost } from "@/data/blog";
 import { FONT_STYLES, bold, boldScript, bubbles, doubleStruck, smallCaps, vaporwave } from "@/lib/fonts";
 import { blogPostingJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import emojiArt from "@/public/images/blog/characters-emoji.webp";
+import stylesArt from "@/public/images/blog/characters-styles.webp";
+import tipsArt from "@/public/images/blog/characters-tips.webp";
 
 const SLUG = "why-styled-names-use-more-characters";
 const post = getPost(SLUG);
@@ -52,6 +56,39 @@ const EXTRA_ROWS: { label: string; text: string }[] = [
   { label: "Family emoji", text: "👨‍👩‍👧" },
   { label: "Name frame", text: "꧁ ꧂" },
 ];
+
+/** An illustration inside the article, full width of the text column. */
+function Figure({
+  src,
+  alt,
+  priority,
+  caption,
+}: {
+  src: StaticImageData;
+  alt: string;
+  priority?: boolean;
+  caption?: React.ReactNode;
+}) {
+  return (
+    <figure className="not-prose my-7">
+      <Image
+        src={src}
+        alt={alt}
+        placeholder="blur"
+        priority={priority}
+        sizes="(min-width: 800px) 768px, 100vw"
+        // Never stretch a small image past its real size; it would look blurry.
+        style={{ maxWidth: src.width }}
+        className="mx-auto h-auto w-full rounded-[1.25rem] border border-line shadow-[var(--shadow-card)]"
+      />
+      {caption && (
+        <figcaption className="mt-2.5 text-center text-sm text-muted [&_a]:font-semibold [&_a]:text-accent-strong [&_a]:underline [&_a]:underline-offset-2">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 function Callout({ icon: Icon, title, children }: { icon: typeof Lightbulb; title: string; children: React.ReactNode }) {
   return (
@@ -146,6 +183,7 @@ export default function StyledCharactersPost() {
 
       <Container className="pt-6">
         <article className="prose-fc max-w-3xl">
+          {post.cover && <Figure src={post.cover} alt={post.coverAlt ?? ""} priority />}
           <p>
             Bios and names have strict limits: 150 characters for an Instagram bio, 80 for a TikTok bio, 32 for a Discord
             display name, and even fewer in many games. Plain text fits exactly as you expect. Styled text often does not.
@@ -187,6 +225,15 @@ export default function StyledCharactersPost() {
           </ul>
 
           <h2 id="which-styles-cost-more">Which styles cost more</h2>
+          <Figure
+            src={stylesArt}
+            alt="A golden balance scale with four plain letter blocks on the light side and four ornate bold and cursive letter blocks weighing down the other side"
+            caption={
+              <>
+                Try one-unit styles in the <Link href="/fonts/small-text">small text generator</Link>
+              </>
+            }
+          />
           <p>
             Here is the name &ldquo;{NAME}&rdquo; in different styles. The numbers are worked out by this page from the
             real characters, so they are exact:
@@ -209,6 +256,16 @@ export default function StyledCharactersPost() {
           </ul>
 
           <h2 id="symbols-and-emoji">Symbols, emoji and hidden extras</h2>
+          <Figure
+            src={emojiArt}
+            alt="A red heart emoji and a family emoji pulled apart into their separate pieces, showing one emoji can be built from several parts"
+            caption={
+              <>
+                Cheaper text symbols: <Link href="/symbols/hearts">hearts</Link> and{" "}
+                <Link href="/symbols/stars-arrows">stars</Link>
+              </>
+            }
+          />
           <p>Decorations can cost even more than letters, because many emoji are built from several characters:</p>
           <CountTable rows={EXTRA_ROWS} firstHeading="Symbol" />
           <ul>
@@ -259,6 +316,15 @@ export default function StyledCharactersPost() {
           </ol>
 
           <h2 id="tips">Tips to fit more into a bio or name</h2>
+          <Figure
+            src={tipsArt}
+            alt="An almost full purple progress bar above scissors trimming a long ribbon of ornate letters down to a short ribbon of two plain letters"
+            caption={
+              <>
+                Check your length with the <Link href="/text-tools/character-counter">character counter</Link>
+              </>
+            }
+          />
           <Callout icon={Calculator} title="Save characters without losing the style">
             <ul className="list-disc space-y-1.5 pl-5">
               <li>
