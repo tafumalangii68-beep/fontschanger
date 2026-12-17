@@ -313,6 +313,7 @@ export const SOCIAL_SECTION: LandingSection = {
       related: ["whatsapp", "snapchat-telegram", "youtube"],
       seeAlso: [
         { label: "Character counter", href: "/text-tools/character-counter" },
+        { label: "Why styled names use more characters", href: "/blog/why-styled-names-use-more-characters" },
         { label: "Aesthetic fonts for names, bios and captions", href: "/blog/aesthetic-fonts-for-names-bios-captions" },
       ],
     },

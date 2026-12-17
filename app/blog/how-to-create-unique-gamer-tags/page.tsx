@@ -319,7 +319,9 @@ export default function GamerTagsPost() {
           </div>
           <p>
             Rules change with updates, so treat this as a guide and check the name screen before you confirm. Length matters
-            too: some styled letters and symbols count as two characters. Paste your tag into the{" "}
+            too: some styled letters and symbols count as two characters (here is{" "}
+            <Link href="/blog/why-styled-names-use-more-characters">why styled names use more characters</Link>). Paste
+            your tag into the{" "}
             <Link href="/text-tools/character-counter">character counter</Link> to see how long it really is.
           </p>
 

@@ -401,7 +401,7 @@ export default function FancyFontGeneratorsPost() {
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {[
               { href: "/blog/fonts-changer-guide", label: "Fonts Changer guide" },
-              { href: "/blog/fancy-text-for-youtube", label: "Fancy text for YouTube" },
+              { href: "/blog/why-styled-names-use-more-characters", label: "Why styled names use more characters" },
               { href: "/blog/cool-fonts-for-gaming-names", label: "Cool fonts for gaming names" },
               { href: "/text-decorator", label: "Text Decorator: symbols and frames" },
               { href: "/blog/aesthetic-fonts-for-names-bios-captions", label: "Aesthetic fonts for names and bios" },

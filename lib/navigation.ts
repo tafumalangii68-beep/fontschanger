@@ -156,6 +156,7 @@ export const EXPLORE_GROUPS: NavGroup[] = [
       { label: "Cool Fonts for Gaming Names", href: "/blog/cool-fonts-for-gaming-names" },
       { label: "How to Change Your Free Fire Name", href: "/blog/how-to-change-free-fire-name" },
       { label: "How to Create Unique Gamer Tags", href: "/blog/how-to-create-unique-gamer-tags" },
+      { label: "Why Styled Names Use More Characters", href: "/blog/why-styled-names-use-more-characters" },
       { label: "Fancy Text for YouTube", href: "/blog/fancy-text-for-youtube" },
     ],
   },

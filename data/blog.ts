@@ -30,6 +30,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "why-styled-names-use-more-characters",
+    title: "Why Your Styled Name Uses Up More Characters Than Expected",
+    description:
+      "Why fancy fonts, symbols and emoji eat into bio and name limits faster than plain text, which styles cost the most, and how to fit more in.",
+    published: "2026-12-17",
+    readingMinutes: 6,
+    tags: ["Guide", "Unicode"],
+  },
+  {
     slug: "how-to-create-unique-gamer-tags",
     title: "How to Create Unique Gamer Tags Using a Font Generator",
     description:
