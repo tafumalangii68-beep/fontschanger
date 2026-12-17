@@ -333,6 +333,25 @@ body {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/*
+ * Blog posts (an .fc-blog page that contains an article): centred title, intro, author line and
+ * headings. The hero text block takes the article column's width (48rem, like max-w-3xl) so the
+ * title and the section headings share one centre line. Breadcrumbs, body text, lists, tables
+ * and info boxes stay left-aligned.
+ */
+.fc-blog:has(.prose-fc) .fc-hero-text {
+  max-width: 48rem;
+}
+.fc-blog:has(.prose-fc) .fc-hero-text h1,
+.fc-blog:has(.prose-fc) .fc-hero-intro,
+.fc-blog .prose-fc :is(h2, h3, h4),
+.fc-blog #keep-reading {
+  text-align: center;
+}
+.fc-blog:has(.prose-fc) .fc-hero-text > p {
+  justify-content: center;
+}
+
 .prose-fc a:hover {
   color: var(--color-ink);
 }
