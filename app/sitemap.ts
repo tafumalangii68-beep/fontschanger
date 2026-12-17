@@ -27,7 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...core.map((c) => ({ url: absoluteUrl(c.path), priority: c.priority })),
     ...fontPages.map((p) => ({ url: absoluteUrl(`/fonts/${p.slug}`), priority: 0.8 })),
     ...TEXT_TOOLS.map((t) => ({ url: absoluteUrl(`${TEXT_TOOLS_BASE}/${t.slug}`), priority: 0.7 })),
-    ...BLOG_POSTS.map((p) => ({ url: absoluteUrl(`/blog/${p.slug}`), lastModified: p.updated ?? p.published, priority: 0.6 })),
+    ...BLOG_POSTS.map((p) => ({
+      url: absoluteUrl(`/blog/${p.slug}`),
+      lastModified: p.updated ?? p.published,
+      priority: 0.6,
+      // Cover and share images, so they can show up in Google Images.
+      images: [p.cover && absoluteUrl(p.cover.src), p.shareImage && absoluteUrl(p.shareImage)].filter((u): u is string => Boolean(u)),
+    })),
     ...LANDING_SECTIONS.flatMap((s) => [
       { url: absoluteUrl(s.basePath), priority: 0.7 },
       ...s.pages.map((p) => ({ url: absoluteUrl(`${s.basePath}/${p.slug}`), priority: 0.7 })),

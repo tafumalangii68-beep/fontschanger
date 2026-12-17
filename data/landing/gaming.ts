@@ -70,6 +70,7 @@ export const GAMING_SECTION: LandingSection = {
         { label: "Name symbols ꧁꧂ ༒ ࿐", href: "/symbols/name-symbols" },
         { label: "How to change your Free Fire name", href: "/blog/how-to-change-free-fire-name" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "How to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
       ],
     },
     {
@@ -106,6 +107,7 @@ export const GAMING_SECTION: LandingSection = {
       seeAlso: [
         { label: "Name symbols ꧁꧂ ༒ ࿐", href: "/symbols/name-symbols" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "How to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
       ],
     },
     {
@@ -134,6 +136,7 @@ export const GAMING_SECTION: LandingSection = {
       seeAlso: [
         { label: "Aesthetic usernames", href: "/names/aesthetic-usernames" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "How to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
       ],
     },
     {
@@ -162,6 +165,7 @@ export const GAMING_SECTION: LandingSection = {
       seeAlso: [
         { label: "Discord fonts", href: "/social-media/discord" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "How to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
       ],
     },
     {
@@ -194,6 +198,7 @@ export const GAMING_SECTION: LandingSection = {
       seeAlso: [
         { label: "Discord fonts", href: "/social-media/discord" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "How to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
       ],
     },
     {
@@ -226,6 +231,7 @@ export const GAMING_SECTION: LandingSection = {
       seeAlso: [
         { label: "Discord fonts", href: "/social-media/discord" },
         { label: "Cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+        { label: "How to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
       ],
     },
   ],

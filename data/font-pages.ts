@@ -227,7 +227,7 @@ export const fontPages: FontPage[] = [
       },
     ],
     related: ["instagram-fonts", "cursive-fonts", "italic-text", "double-struck", "strikethrough-text"],
-    guide: { label: "cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+    guide: { label: "why styled names use more characters", href: "/blog/why-styled-names-use-more-characters" },
   },
   {
     slug: "aesthetic-fonts",
@@ -647,6 +647,7 @@ export const fontPages: FontPage[] = [
       },
     ],
     related: ["outline-fonts", "double-struck", "aesthetic-fonts", "small-text"],
+    guide: { label: "why styled names use more characters", href: "/blog/why-styled-names-use-more-characters" },
   },
   {
     slug: "double-struck",
@@ -688,7 +689,7 @@ export const fontPages: FontPage[] = [
       },
     ],
     related: ["outline-fonts", "bold-text", "old-english-font", "bubble-letters"],
-    guide: { label: "cool fonts for gaming names", href: "/blog/cool-fonts-for-gaming-names" },
+    guide: { label: "how to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
   },
   {
     slug: "gothic-fonts",
@@ -859,6 +860,7 @@ export const fontPages: FontPage[] = [
       },
     ],
     related: ["double-struck", "bubble-letters", "bold-text"],
+    guide: { label: "how to create unique gamer tags", href: "/blog/how-to-create-unique-gamer-tags" },
   },
   {
     slug: "italic-text",

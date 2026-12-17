@@ -16,6 +16,8 @@ export type TextToolPage = {
   faqs: Faq[];
   /** Slugs of other text tools. */
   related: string[];
+  /** Optional blog guide shown with the related tools. */
+  guide?: { label: string; href: string };
 };
 
 export const TEXT_TOOLS_BASE = "/text-tools";
@@ -192,6 +194,7 @@ export const TEXT_TOOLS: TextToolPage[] = [
       { question: "Why does an app say my text is longer than this counter?", answer: "Some apps count emoji and styled letters as two characters each. Our count shows characters as you see them." },
     ],
     related: ["word-counter", "space-remover", "case-converter"],
+    guide: { label: "Why styled names use more characters", href: "/blog/why-styled-names-use-more-characters" },
   },
   {
     slug: "word-counter",

@@ -78,6 +78,14 @@ export default async function TextToolPage({ params }: { params: Promise<Params>
                 </Link>
               </li>
             ))}
+            {page.guide && (
+              <li>
+                <Link href={page.guide.href} className={card}>
+                  {page.guide.label}
+                  <ArrowRight className="size-4 text-muted group-hover:text-accent" aria-hidden="true" />
+                </Link>
+              </li>
+            )}
             <li>
               <Link href={TEXT_TOOLS_BASE} className={card}>
                 All text tools
